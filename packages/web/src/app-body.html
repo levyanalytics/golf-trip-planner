@@ -1,0 +1,406 @@
+<title>Fourball Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  :root {
+    --bg: #e9ebe6;
+    --surface: #f7f8f5;
+    --surface-2: #eff1ec;
+    --ink: #1a231f;
+    --ink-2: #46534c;
+    --muted: #6c7a72;
+    --line: #cdd4cd;
+    --line-strong: #aab4ac;
+    --accent: #8a6d24;
+    --accent-ink: #fff;
+    --accent-wash: #e6dcc2;
+    --ok: #2f6f4c;
+    --ok-wash: #d8e7dd;
+    --warn: #9a5520;
+    --warn-wash: #f0e0d0;
+    --crit: #8d3328;
+    --crit-wash: #f0d9d5;
+    --radius: 3px;
+    --rail: 340px;
+    --step-0: 0.95rem;
+    --step-1: 1.12rem;
+    --step-2: 1.45rem;
+    --step-3: 2.1rem;
+    --step-4: 3rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111613;
+      --surface: #1a211d;
+      --surface-2: #212925;
+      --ink: #e7ebe6;
+      --ink-2: #b3bdb6;
+      --muted: #8b9790;
+      --line: #2b342f;
+      --line-strong: #3d4842;
+      --accent: #cfa953;
+      --accent-ink: #161104;
+      --accent-wash: #3a2f14;
+      --ok: #6cb98c;
+      --ok-wash: #1d3327;
+      --warn: #d1854a;
+      --warn-wash: #38251494;
+      --crit: #dd7a6c;
+      --crit-wash: #3a1f1a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111613;
+    --surface: #1a211d;
+    --surface-2: #212925;
+    --ink: #e7ebe6;
+    --ink-2: #b3bdb6;
+    --muted: #8b9790;
+    --line: #2b342f;
+    --line-strong: #3d4842;
+    --accent: #cfa953;
+    --accent-ink: #161104;
+    --accent-wash: #3a2f14;
+    --ok: #6cb98c;
+    --ok-wash: #1d3327;
+    --warn: #d1854a;
+    --warn-wash: #382514;
+    --crit: #dd7a6c;
+    --crit-wash: #3a1f1a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+  .mono, .num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- shell ---------- */
+  .wrap { max-width: 1380px; margin: 0 auto; padding-inline: 20px; padding-block: 0 64px; }
+
+  .masthead {
+    border-bottom: 1px solid var(--line-strong);
+    padding-block: 28px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .masthead h1 { font-size: var(--step-3); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+  .masthead p { margin: 6px 0 0; color: var(--ink-2); max-width: 46ch; }
+
+  /* funnel: the four cuts, in order. numbering is the pipeline, not decoration */
+  .funnel { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; }
+  .funnel div {
+    padding: 4px 16px 4px 0;
+    margin-right: 16px;
+    border-right: 1px solid var(--line);
+  }
+  .funnel div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .funnel b { display: block; font-size: var(--step-2); font-weight: 600; letter-spacing: -0.01em; }
+  .funnel span { display: block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .funnel div:last-child b { color: var(--accent); }
+
+  .layout { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 28px; }
+  @media (max-width: 940px) { .layout { grid-template-columns: 1fr; gap: 28px; } }
+
+  /* ---------- control rail ---------- */
+  .rail { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 22px; }
+  @media (max-width: 940px) { .rail { position: static; } }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field > label, .group > .eyebrow { font-weight: 600; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { padding: 0; }
+
+  .group {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .group:first-child { border-top: 0; padding-top: 0; }
+
+  input[type="number"], input[type="date"], select {
+    width: 100%;
+    padding: 7px 9px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font: inherit;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.86rem;
+  }
+  select { font-family: "Source Sans 3", sans-serif; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* budget ledger - one line per contributor */
+  .budgets { display: flex; flex-direction: column; gap: 5px; max-height: 210px; overflow-y: auto; padding-right: 4px; }
+  .budget-row { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: center; }
+  .budget-row span { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--muted); }
+  .binding {
+    margin-top: 4px;
+    padding: 8px 10px;
+    background: var(--accent-wash);
+    border-left: 3px solid var(--accent);
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+  .binding b { font-family: "IBM Plex Mono", monospace; }
+
+  .checks { display: flex; flex-direction: column; gap: 8px; }
+  .check { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+  .check input { margin: 3px 0 0; accent-color: var(--accent); }
+  .check em { font-style: normal; display: block; font-size: 0.78rem; color: var(--muted); }
+
+  /* ---------- results ---------- */
+  .results-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+  }
+  .results-head h2 { font-size: var(--step-1); font-weight: 700; }
+
+  .dest {
+    display: grid;
+    grid-template-columns: 4px minmax(0, 1fr) auto;
+    gap: 0 20px;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  @media (max-width: 700px) { .dest { grid-template-columns: 4px minmax(0, 1fr); } }
+  .stripe { background: var(--ok); border-radius: 2px; }
+  .stripe.off { background: var(--line-strong); }
+  .stripe.over { background: var(--warn); }
+
+  .dest-main { min-width: 0; }
+  .dest-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .dest-title h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.015em; }
+  .dest-title .state { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--muted); }
+
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .badge {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem; letter-spacing: 0.04em;
+    padding: 2px 7px; border-radius: 2px;
+    border: 1px solid var(--line-strong); color: var(--ink-2);
+    background: var(--surface);
+  }
+  .badge.ok { background: var(--ok-wash); border-color: transparent; color: var(--ok); }
+  .badge.warn { background: var(--warn-wash); border-color: transparent; color: var(--warn); }
+  .badge.air { background: var(--surface-2); }
+
+  .courses { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .courses li { display: grid; grid-template-columns: 42px minmax(0, 1fr) 54px 60px; gap: 10px; align-items: baseline; font-size: 0.87rem; }
+  .courses .rk { font-family: "IBM Plex Mono", monospace; font-size: 0.73rem; color: var(--muted); }
+  .courses .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .courses .ac {
+    font-size: 0.64rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--muted); text-align: left;
+  }
+  .courses .ac.resort { color: var(--warn); }
+  .courses .ac.phone { color: var(--crit); }
+  .badge.onsite { background: var(--accent-wash); border-color: transparent; color: var(--accent); }
+  .courses .sc { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; text-align: right; color: var(--ink-2); }
+  .more { font-size: 0.78rem; color: var(--muted); margin-top: 5px; }
+
+  /* the cost scorecard */
+  .card { min-width: 232px; }
+  @media (max-width: 700px) { .card { grid-column: 2; margin-top: 14px; } }
+  .total { text-align: right; }
+  .total .amt { font-family: "IBM Plex Mono", monospace; font-size: var(--step-3); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .total .per { font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+  .total .grp { font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+
+  .ledger { margin-top: 10px; border-top: 1px solid var(--line); }
+  .ledger div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 0.78rem; border-bottom: 1px solid var(--line); }
+  .ledger dt, .ledger span:first-child { color: var(--muted); }
+  .ledger span:last-child { font-family: "IBM Plex Mono", monospace; color: var(--ink-2); }
+  .headroom { margin-top: 8px; font-size: 0.76rem; font-family: "IBM Plex Mono", monospace; }
+  .headroom.ok { color: var(--ok); }
+  .headroom.over { color: var(--warn); }
+
+  .pricing {
+    margin: 12px 0 0; padding: 7px 0 7px 11px;
+    border-left: 3px solid var(--line-strong);
+    font-size: 0.79rem; color: var(--muted); max-width: 70ch;
+  }
+  .pricing.live { border-left-color: var(--ok); color: var(--ink-2); }
+  .pricing.sample { border-left-color: var(--warn); color: var(--ink-2); }
+  .src {
+    font-style: normal; font-family: "IBM Plex Mono", monospace;
+    font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-left: 6px; padding: 1px 4px; border-radius: 2px;
+    background: var(--surface-2); color: var(--muted);
+  }
+  .src.live { background: var(--ok-wash); color: var(--ok); }
+  .src.sample { background: var(--warn-wash); color: var(--warn); }
+
+  .empty { padding: 44px 0; color: var(--muted); max-width: 52ch; }
+  .empty b { color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; display: block; font-size: var(--step-1); margin-bottom: 6px; }
+
+  .note {
+    margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 0.8rem; max-width: 74ch;
+  }
+  .note b { color: var(--ink-2); }
+  .cut { margin-top: 14px; }
+  .cut summary { cursor: pointer; color: var(--ink-2); font-size: 0.82rem; }
+  .cut ul { margin: 10px 0 0; padding-left: 18px; columns: 2; column-gap: 28px; font-size: 0.8rem; color: var(--muted); }
+  @media (max-width: 600px) { .cut ul { columns: 1; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div>
+      <h1>Fourball Field Guide</h1>
+      <p>Every destination below clears the quality floor, sits inside a drivable airport radius, and can house the group. Nothing under the floor is reachable from here.</p>
+    </div>
+    <div class="funnel" id="funnel"></div>
+  </header>
+
+  <div class="layout">
+    <form class="rail" id="controls" autocomplete="off">
+      <fieldset class="group">
+        <div class="row2">
+          <div class="field">
+            <label for="groupSize">Golfers</label>
+            <select id="groupSize"></select>
+          </div>
+          <div class="field">
+            <label for="origin">Flying from</label>
+            <select id="origin"></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="eyebrow">Dates</legend>
+        <div class="row2">
+          <div class="field"><label for="start">Arrive</label><input type="date" id="start"></div>
+          <div class="field"><label for="end">Depart</label><input type="date" id="end"></div>
+        </div>
+        <label class="check" for="hideOffSeason">
+          <input type="checkbox" id="hideOffSeason">
+          <span>Hide out-of-season<em>Courses closed or off their best in these weeks</em></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="eyebrow">Per-person budget</legend>
+        <div class="budgets" id="budgets"></div>
+        <div class="binding" id="binding"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="eyebrow">Loyalty status</legend>
+        <div class="row2">
+          <div class="field">
+            <label for="airline">Airline</label>
+            <select id="airline">
+              <option value="">No preference</option>
+              <option value="AA">American</option>
+              <option value="DL">Delta</option>
+              <option value="UA">United</option>
+              <option value="WN">Southwest</option>
+              <option value="AS">Alaska</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="airlineStatus">Tier</label>
+            <select id="airlineStatus">
+              <option value="none">None</option>
+              <option value="mid">Mid</option>
+              <option value="top">Top</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="hotel">Hotel</label>
+            <select id="hotel">
+              <option value="">No preference</option>
+              <option value="marriott">Marriott Bonvoy</option>
+              <option value="hilton">Hilton Honors</option>
+              <option value="hyatt">World of Hyatt</option>
+              <option value="ihg">IHG One</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hotelStatus">Tier</label>
+            <select id="hotelStatus">
+              <option value="none">None</option>
+              <option value="base">Base</option>
+              <option value="mid">Mid</option>
+              <option value="top">Top</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="eyebrow">Tee time booking</legend>
+        <div class="checks" id="booking"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="eyebrow">Where you'll stay</legend>
+        <div class="checks" id="lodgingStyle"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="eyebrow">Must have nearby</legend>
+        <div class="checks" id="amenities"></div>
+      </fieldset>
+    </form>
+
+    <main>
+      <div class="results-head">
+        <h2 id="resultCount">—</h2>
+        <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+          <label for="sort" class="eyebrow">Sort</label>
+          <select id="sort" style="width:auto">
+            <option value="quality">Best course</option>
+            <option value="price">Cheapest</option>
+            <option value="depth">Most courses</option>
+            <option value="drive">Shortest transfer</option>
+          </select>
+        </div>
+      </div>
+      <p class="pricing est" id="pricing"></p>
+      <div id="results"></div>
+
+      <p class="note" id="note"></p>
+      <details class="cut">
+        <summary>Destinations the filters removed</summary>
+        <ul id="rejected"></ul>
+      </details>
+    </main>
+  </div>
+</div>

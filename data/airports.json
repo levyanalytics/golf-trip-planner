@@ -1,0 +1,1866 @@
+{
+ "$schema": "airport-service-dataset/v1",
+ "notes": "US commercial-service airports. tier: L=large hub, M=medium hub, S=small hub, N=nonhub primary. Coordinates are airport reference points to ~0.01 deg.",
+ "airports": [
+  {
+   "iata": "ATL",
+   "name": "Hartsfield-Jackson Atlanta Intl",
+   "city": "Atlanta",
+   "state": "GA",
+   "lat": 33.6407,
+   "lon": -84.4277,
+   "tier": "L"
+  },
+  {
+   "iata": "DFW",
+   "name": "Dallas/Fort Worth Intl",
+   "city": "Dallas",
+   "state": "TX",
+   "lat": 32.8998,
+   "lon": -97.0403,
+   "tier": "L"
+  },
+  {
+   "iata": "DAL",
+   "name": "Dallas Love Field",
+   "city": "Dallas",
+   "state": "TX",
+   "lat": 32.8471,
+   "lon": -96.8518,
+   "tier": "M"
+  },
+  {
+   "iata": "DEN",
+   "name": "Denver Intl",
+   "city": "Denver",
+   "state": "CO",
+   "lat": 39.8561,
+   "lon": -104.6737,
+   "tier": "L"
+  },
+  {
+   "iata": "ORD",
+   "name": "Chicago O'Hare Intl",
+   "city": "Chicago",
+   "state": "IL",
+   "lat": 41.9742,
+   "lon": -87.9073,
+   "tier": "L"
+  },
+  {
+   "iata": "MDW",
+   "name": "Chicago Midway Intl",
+   "city": "Chicago",
+   "state": "IL",
+   "lat": 41.7868,
+   "lon": -87.7522,
+   "tier": "M"
+  },
+  {
+   "iata": "LAX",
+   "name": "Los Angeles Intl",
+   "city": "Los Angeles",
+   "state": "CA",
+   "lat": 33.9416,
+   "lon": -118.4085,
+   "tier": "L"
+  },
+  {
+   "iata": "JFK",
+   "name": "John F. Kennedy Intl",
+   "city": "New York",
+   "state": "NY",
+   "lat": 40.6413,
+   "lon": -73.7781,
+   "tier": "L"
+  },
+  {
+   "iata": "LGA",
+   "name": "LaGuardia",
+   "city": "New York",
+   "state": "NY",
+   "lat": 40.7769,
+   "lon": -73.874,
+   "tier": "L"
+  },
+  {
+   "iata": "EWR",
+   "name": "Newark Liberty Intl",
+   "city": "Newark",
+   "state": "NJ",
+   "lat": 40.6895,
+   "lon": -74.1745,
+   "tier": "L"
+  },
+  {
+   "iata": "SFO",
+   "name": "San Francisco Intl",
+   "city": "San Francisco",
+   "state": "CA",
+   "lat": 37.6213,
+   "lon": -122.379,
+   "tier": "L"
+  },
+  {
+   "iata": "SEA",
+   "name": "Seattle-Tacoma Intl",
+   "city": "Seattle",
+   "state": "WA",
+   "lat": 47.4502,
+   "lon": -122.3088,
+   "tier": "L"
+  },
+  {
+   "iata": "LAS",
+   "name": "Harry Reid Intl",
+   "city": "Las Vegas",
+   "state": "NV",
+   "lat": 36.084,
+   "lon": -115.1537,
+   "tier": "L"
+  },
+  {
+   "iata": "MCO",
+   "name": "Orlando Intl",
+   "city": "Orlando",
+   "state": "FL",
+   "lat": 28.4312,
+   "lon": -81.3081,
+   "tier": "L"
+  },
+  {
+   "iata": "MIA",
+   "name": "Miami Intl",
+   "city": "Miami",
+   "state": "FL",
+   "lat": 25.7959,
+   "lon": -80.287,
+   "tier": "L"
+  },
+  {
+   "iata": "FLL",
+   "name": "Fort Lauderdale-Hollywood Intl",
+   "city": "Fort Lauderdale",
+   "state": "FL",
+   "lat": 26.0742,
+   "lon": -80.1506,
+   "tier": "L"
+  },
+  {
+   "iata": "PBI",
+   "name": "Palm Beach Intl",
+   "city": "West Palm Beach",
+   "state": "FL",
+   "lat": 26.6832,
+   "lon": -80.0956,
+   "tier": "M"
+  },
+  {
+   "iata": "CLT",
+   "name": "Charlotte Douglas Intl",
+   "city": "Charlotte",
+   "state": "NC",
+   "lat": 35.2144,
+   "lon": -80.9473,
+   "tier": "L"
+  },
+  {
+   "iata": "PHX",
+   "name": "Phoenix Sky Harbor Intl",
+   "city": "Phoenix",
+   "state": "AZ",
+   "lat": 33.4343,
+   "lon": -112.0116,
+   "tier": "L"
+  },
+  {
+   "iata": "AZA",
+   "name": "Phoenix-Mesa Gateway",
+   "city": "Mesa",
+   "state": "AZ",
+   "lat": 33.3078,
+   "lon": -111.6555,
+   "tier": "S"
+  },
+  {
+   "iata": "IAH",
+   "name": "George Bush Intercontinental",
+   "city": "Houston",
+   "state": "TX",
+   "lat": 29.9902,
+   "lon": -95.3368,
+   "tier": "L"
+  },
+  {
+   "iata": "HOU",
+   "name": "William P. Hobby",
+   "city": "Houston",
+   "state": "TX",
+   "lat": 29.6454,
+   "lon": -95.2789,
+   "tier": "M"
+  },
+  {
+   "iata": "BOS",
+   "name": "Boston Logan Intl",
+   "city": "Boston",
+   "state": "MA",
+   "lat": 42.3656,
+   "lon": -71.0096,
+   "tier": "L"
+  },
+  {
+   "iata": "MSP",
+   "name": "Minneapolis-St Paul Intl",
+   "city": "Minneapolis",
+   "state": "MN",
+   "lat": 44.8848,
+   "lon": -93.2223,
+   "tier": "L"
+  },
+  {
+   "iata": "DTW",
+   "name": "Detroit Metro Wayne County",
+   "city": "Detroit",
+   "state": "MI",
+   "lat": 42.2124,
+   "lon": -83.3534,
+   "tier": "L"
+  },
+  {
+   "iata": "PHL",
+   "name": "Philadelphia Intl",
+   "city": "Philadelphia",
+   "state": "PA",
+   "lat": 39.8729,
+   "lon": -75.2437,
+   "tier": "L"
+  },
+  {
+   "iata": "LGB",
+   "name": "Long Beach",
+   "city": "Long Beach",
+   "state": "CA",
+   "lat": 33.8177,
+   "lon": -118.1516,
+   "tier": "S"
+  },
+  {
+   "iata": "SAN",
+   "name": "San Diego Intl",
+   "city": "San Diego",
+   "state": "CA",
+   "lat": 32.7338,
+   "lon": -117.1933,
+   "tier": "L"
+  },
+  {
+   "iata": "TPA",
+   "name": "Tampa Intl",
+   "city": "Tampa",
+   "state": "FL",
+   "lat": 27.9755,
+   "lon": -82.5332,
+   "tier": "L"
+  },
+  {
+   "iata": "BWI",
+   "name": "Baltimore/Washington Intl",
+   "city": "Baltimore",
+   "state": "MD",
+   "lat": 39.1754,
+   "lon": -76.6683,
+   "tier": "L"
+  },
+  {
+   "iata": "DCA",
+   "name": "Ronald Reagan Washington National",
+   "city": "Washington",
+   "state": "DC",
+   "lat": 38.8512,
+   "lon": -77.0402,
+   "tier": "L"
+  },
+  {
+   "iata": "IAD",
+   "name": "Washington Dulles Intl",
+   "city": "Washington",
+   "state": "DC",
+   "lat": 38.9531,
+   "lon": -77.4565,
+   "tier": "L"
+  },
+  {
+   "iata": "SLC",
+   "name": "Salt Lake City Intl",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "lat": 40.7884,
+   "lon": -111.9778,
+   "tier": "L"
+  },
+  {
+   "iata": "PDX",
+   "name": "Portland Intl",
+   "city": "Portland",
+   "state": "OR",
+   "lat": 45.5887,
+   "lon": -122.5975,
+   "tier": "L"
+  },
+  {
+   "iata": "STL",
+   "name": "St. Louis Lambert Intl",
+   "city": "St. Louis",
+   "state": "MO",
+   "lat": 38.7487,
+   "lon": -90.37,
+   "tier": "M"
+  },
+  {
+   "iata": "MCI",
+   "name": "Kansas City Intl",
+   "city": "Kansas City",
+   "state": "MO",
+   "lat": 39.2976,
+   "lon": -94.7139,
+   "tier": "M"
+  },
+  {
+   "iata": "BNA",
+   "name": "Nashville Intl",
+   "city": "Nashville",
+   "state": "TN",
+   "lat": 36.1245,
+   "lon": -86.6782,
+   "tier": "L"
+  },
+  {
+   "iata": "AUS",
+   "name": "Austin-Bergstrom Intl",
+   "city": "Austin",
+   "state": "TX",
+   "lat": 30.1945,
+   "lon": -97.6699,
+   "tier": "L"
+  },
+  {
+   "iata": "SAT",
+   "name": "San Antonio Intl",
+   "city": "San Antonio",
+   "state": "TX",
+   "lat": 29.5337,
+   "lon": -98.4698,
+   "tier": "M"
+  },
+  {
+   "iata": "RDU",
+   "name": "Raleigh-Durham Intl",
+   "city": "Raleigh",
+   "state": "NC",
+   "lat": 35.8776,
+   "lon": -78.7875,
+   "tier": "M"
+  },
+  {
+   "iata": "MSY",
+   "name": "Louis Armstrong New Orleans Intl",
+   "city": "New Orleans",
+   "state": "LA",
+   "lat": 29.9934,
+   "lon": -90.2581,
+   "tier": "M"
+  },
+  {
+   "iata": "CLE",
+   "name": "Cleveland Hopkins Intl",
+   "city": "Cleveland",
+   "state": "OH",
+   "lat": 41.4117,
+   "lon": -81.8498,
+   "tier": "M"
+  },
+  {
+   "iata": "CMH",
+   "name": "John Glenn Columbus Intl",
+   "city": "Columbus",
+   "state": "OH",
+   "lat": 39.998,
+   "lon": -82.8919,
+   "tier": "M"
+  },
+  {
+   "iata": "CVG",
+   "name": "Cincinnati/Northern Kentucky Intl",
+   "city": "Cincinnati",
+   "state": "OH",
+   "lat": 39.0489,
+   "lon": -84.6678,
+   "tier": "M"
+  },
+  {
+   "iata": "IND",
+   "name": "Indianapolis Intl",
+   "city": "Indianapolis",
+   "state": "IN",
+   "lat": 39.7173,
+   "lon": -86.2944,
+   "tier": "M"
+  },
+  {
+   "iata": "PIT",
+   "name": "Pittsburgh Intl",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "lat": 40.4915,
+   "lon": -80.2329,
+   "tier": "M"
+  },
+  {
+   "iata": "MKE",
+   "name": "Milwaukee Mitchell Intl",
+   "city": "Milwaukee",
+   "state": "WI",
+   "lat": 42.9472,
+   "lon": -87.8966,
+   "tier": "M"
+  },
+  {
+   "iata": "JAX",
+   "name": "Jacksonville Intl",
+   "city": "Jacksonville",
+   "state": "FL",
+   "lat": 30.4941,
+   "lon": -81.6879,
+   "tier": "M"
+  },
+  {
+   "iata": "RSW",
+   "name": "Southwest Florida Intl",
+   "city": "Fort Myers",
+   "state": "FL",
+   "lat": 26.5362,
+   "lon": -81.7552,
+   "tier": "M"
+  },
+  {
+   "iata": "SRQ",
+   "name": "Sarasota-Bradenton Intl",
+   "city": "Sarasota",
+   "state": "FL",
+   "lat": 27.3954,
+   "lon": -82.5544,
+   "tier": "S"
+  },
+  {
+   "iata": "PIE",
+   "name": "St. Pete-Clearwater Intl",
+   "city": "Clearwater",
+   "state": "FL",
+   "lat": 27.9106,
+   "lon": -82.6874,
+   "tier": "S"
+  },
+  {
+   "iata": "SAV",
+   "name": "Savannah/Hilton Head Intl",
+   "city": "Savannah",
+   "state": "GA",
+   "lat": 32.1276,
+   "lon": -81.2021,
+   "tier": "S"
+  },
+  {
+   "iata": "HHH",
+   "name": "Hilton Head Island",
+   "city": "Hilton Head Island",
+   "state": "SC",
+   "lat": 32.2244,
+   "lon": -80.6975,
+   "tier": "N"
+  },
+  {
+   "iata": "CHS",
+   "name": "Charleston Intl",
+   "city": "Charleston",
+   "state": "SC",
+   "lat": 32.8986,
+   "lon": -80.0405,
+   "tier": "S"
+  },
+  {
+   "iata": "MYR",
+   "name": "Myrtle Beach Intl",
+   "city": "Myrtle Beach",
+   "state": "SC",
+   "lat": 33.6797,
+   "lon": -78.9283,
+   "tier": "S"
+  },
+  {
+   "iata": "GSP",
+   "name": "Greenville-Spartanburg Intl",
+   "city": "Greer",
+   "state": "SC",
+   "lat": 34.8957,
+   "lon": -82.2189,
+   "tier": "S"
+  },
+  {
+   "iata": "CAE",
+   "name": "Columbia Metropolitan",
+   "city": "Columbia",
+   "state": "SC",
+   "lat": 33.9388,
+   "lon": -81.1195,
+   "tier": "N"
+  },
+  {
+   "iata": "ILM",
+   "name": "Wilmington Intl",
+   "city": "Wilmington",
+   "state": "NC",
+   "lat": 34.2706,
+   "lon": -77.9026,
+   "tier": "N"
+  },
+  {
+   "iata": "FAY",
+   "name": "Fayetteville Regional",
+   "city": "Fayetteville",
+   "state": "NC",
+   "lat": 34.9912,
+   "lon": -78.8803,
+   "tier": "N"
+  },
+  {
+   "iata": "GSO",
+   "name": "Piedmont Triad Intl",
+   "city": "Greensboro",
+   "state": "NC",
+   "lat": 36.0978,
+   "lon": -79.9373,
+   "tier": "N"
+  },
+  {
+   "iata": "AVL",
+   "name": "Asheville Regional",
+   "city": "Asheville",
+   "state": "NC",
+   "lat": 35.4362,
+   "lon": -82.5418,
+   "tier": "S"
+  },
+  {
+   "iata": "TRI",
+   "name": "Tri-Cities",
+   "city": "Blountville",
+   "state": "TN",
+   "lat": 36.4752,
+   "lon": -82.4074,
+   "tier": "N"
+  },
+  {
+   "iata": "CHA",
+   "name": "Chattanooga Metropolitan",
+   "city": "Chattanooga",
+   "state": "TN",
+   "lat": 35.0353,
+   "lon": -85.2038,
+   "tier": "N"
+  },
+  {
+   "iata": "TYS",
+   "name": "McGhee Tyson",
+   "city": "Knoxville",
+   "state": "TN",
+   "lat": 35.811,
+   "lon": -83.994,
+   "tier": "S"
+  },
+  {
+   "iata": "MEM",
+   "name": "Memphis Intl",
+   "city": "Memphis",
+   "state": "TN",
+   "lat": 35.0424,
+   "lon": -89.9767,
+   "tier": "S"
+  },
+  {
+   "iata": "BHM",
+   "name": "Birmingham-Shuttlesworth Intl",
+   "city": "Birmingham",
+   "state": "AL",
+   "lat": 33.5629,
+   "lon": -86.7535,
+   "tier": "N"
+  },
+  {
+   "iata": "HSV",
+   "name": "Huntsville Intl",
+   "city": "Huntsville",
+   "state": "AL",
+   "lat": 34.6372,
+   "lon": -86.7751,
+   "tier": "N"
+  },
+  {
+   "iata": "MOB",
+   "name": "Mobile Regional",
+   "city": "Mobile",
+   "state": "AL",
+   "lat": 30.6912,
+   "lon": -88.2428,
+   "tier": "N"
+  },
+  {
+   "iata": "PNS",
+   "name": "Pensacola Intl",
+   "city": "Pensacola",
+   "state": "FL",
+   "lat": 30.4734,
+   "lon": -87.1866,
+   "tier": "S"
+  },
+  {
+   "iata": "VPS",
+   "name": "Destin-Fort Walton Beach",
+   "city": "Valparaiso",
+   "state": "FL",
+   "lat": 30.4832,
+   "lon": -86.5254,
+   "tier": "S"
+  },
+  {
+   "iata": "ECP",
+   "name": "Northwest Florida Beaches Intl",
+   "city": "Panama City",
+   "state": "FL",
+   "lat": 30.3417,
+   "lon": -85.7973,
+   "tier": "S"
+  },
+  {
+   "iata": "TLH",
+   "name": "Tallahassee Intl",
+   "city": "Tallahassee",
+   "state": "FL",
+   "lat": 30.3965,
+   "lon": -84.3503,
+   "tier": "N"
+  },
+  {
+   "iata": "GPT",
+   "name": "Gulfport-Biloxi Intl",
+   "city": "Gulfport",
+   "state": "MS",
+   "lat": 30.4073,
+   "lon": -89.0701,
+   "tier": "N"
+  },
+  {
+   "iata": "JAN",
+   "name": "Jackson-Medgar Wiley Evers Intl",
+   "city": "Jackson",
+   "state": "MS",
+   "lat": 32.3112,
+   "lon": -90.0759,
+   "tier": "N"
+  },
+  {
+   "iata": "SHV",
+   "name": "Shreveport Regional",
+   "city": "Shreveport",
+   "state": "LA",
+   "lat": 32.4466,
+   "lon": -93.8256,
+   "tier": "N"
+  },
+  {
+   "iata": "BTR",
+   "name": "Baton Rouge Metropolitan",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "lat": 30.5332,
+   "lon": -91.1496,
+   "tier": "N"
+  },
+  {
+   "iata": "LIT",
+   "name": "Clinton National",
+   "city": "Little Rock",
+   "state": "AR",
+   "lat": 34.7294,
+   "lon": -92.2243,
+   "tier": "N"
+  },
+  {
+   "iata": "XNA",
+   "name": "Northwest Arkansas National",
+   "city": "Bentonville",
+   "state": "AR",
+   "lat": 36.2819,
+   "lon": -94.3068,
+   "tier": "S"
+  },
+  {
+   "iata": "SGF",
+   "name": "Springfield-Branson National",
+   "city": "Springfield",
+   "state": "MO",
+   "lat": 37.2457,
+   "lon": -93.3886,
+   "tier": "N"
+  },
+  {
+   "iata": "BKG",
+   "name": "Branson",
+   "city": "Branson",
+   "state": "MO",
+   "lat": 36.532,
+   "lon": -93.2005,
+   "tier": "N"
+  },
+  {
+   "iata": "OKC",
+   "name": "Will Rogers World",
+   "city": "Oklahoma City",
+   "state": "OK",
+   "lat": 35.3931,
+   "lon": -97.6007,
+   "tier": "S"
+  },
+  {
+   "iata": "TUL",
+   "name": "Tulsa Intl",
+   "city": "Tulsa",
+   "state": "OK",
+   "lat": 36.1984,
+   "lon": -95.8881,
+   "tier": "S"
+  },
+  {
+   "iata": "ICT",
+   "name": "Wichita Dwight D. Eisenhower National",
+   "city": "Wichita",
+   "state": "KS",
+   "lat": 37.6499,
+   "lon": -97.4331,
+   "tier": "N"
+  },
+  {
+   "iata": "OMA",
+   "name": "Eppley Airfield",
+   "city": "Omaha",
+   "state": "NE",
+   "lat": 41.3032,
+   "lon": -95.8941,
+   "tier": "S"
+  },
+  {
+   "iata": "LNK",
+   "name": "Lincoln",
+   "city": "Lincoln",
+   "state": "NE",
+   "lat": 40.851,
+   "lon": -96.7592,
+   "tier": "N"
+  },
+  {
+   "iata": "GRI",
+   "name": "Central Nebraska Regional",
+   "city": "Grand Island",
+   "state": "NE",
+   "lat": 40.9675,
+   "lon": -98.3096,
+   "tier": "N"
+  },
+  {
+   "iata": "DSM",
+   "name": "Des Moines Intl",
+   "city": "Des Moines",
+   "state": "IA",
+   "lat": 41.5341,
+   "lon": -93.6631,
+   "tier": "N"
+  },
+  {
+   "iata": "CID",
+   "name": "Eastern Iowa",
+   "city": "Cedar Rapids",
+   "state": "IA",
+   "lat": 41.8847,
+   "lon": -91.7108,
+   "tier": "N"
+  },
+  {
+   "iata": "FSD",
+   "name": "Sioux Falls Regional",
+   "city": "Sioux Falls",
+   "state": "SD",
+   "lat": 43.582,
+   "lon": -96.7419,
+   "tier": "N"
+  },
+  {
+   "iata": "RAP",
+   "name": "Rapid City Regional",
+   "city": "Rapid City",
+   "state": "SD",
+   "lat": 44.0453,
+   "lon": -103.0574,
+   "tier": "N"
+  },
+  {
+   "iata": "FAR",
+   "name": "Hector Intl",
+   "city": "Fargo",
+   "state": "ND",
+   "lat": 46.9207,
+   "lon": -96.8158,
+   "tier": "N"
+  },
+  {
+   "iata": "BIS",
+   "name": "Bismarck Municipal",
+   "city": "Bismarck",
+   "state": "ND",
+   "lat": 46.7727,
+   "lon": -100.7457,
+   "tier": "N"
+  },
+  {
+   "iata": "BIL",
+   "name": "Billings Logan Intl",
+   "city": "Billings",
+   "state": "MT",
+   "lat": 45.8077,
+   "lon": -108.5429,
+   "tier": "N"
+  },
+  {
+   "iata": "BZN",
+   "name": "Bozeman Yellowstone Intl",
+   "city": "Bozeman",
+   "state": "MT",
+   "lat": 45.7776,
+   "lon": -111.153,
+   "tier": "S"
+  },
+  {
+   "iata": "MSO",
+   "name": "Missoula Montana",
+   "city": "Missoula",
+   "state": "MT",
+   "lat": 46.9163,
+   "lon": -114.0906,
+   "tier": "N"
+  },
+  {
+   "iata": "FCA",
+   "name": "Glacier Park Intl",
+   "city": "Kalispell",
+   "state": "MT",
+   "lat": 48.3105,
+   "lon": -114.256,
+   "tier": "N"
+  },
+  {
+   "iata": "BOI",
+   "name": "Boise Airport",
+   "city": "Boise",
+   "state": "ID",
+   "lat": 43.5644,
+   "lon": -116.2228,
+   "tier": "S"
+  },
+  {
+   "iata": "SUN",
+   "name": "Friedman Memorial",
+   "city": "Hailey",
+   "state": "ID",
+   "lat": 43.5044,
+   "lon": -114.2965,
+   "tier": "N"
+  },
+  {
+   "iata": "GEG",
+   "name": "Spokane Intl",
+   "city": "Spokane",
+   "state": "WA",
+   "lat": 47.6199,
+   "lon": -117.5338,
+   "tier": "S"
+  },
+  {
+   "iata": "PSC",
+   "name": "Tri-Cities",
+   "city": "Pasco",
+   "state": "WA",
+   "lat": 46.2647,
+   "lon": -119.119,
+   "tier": "N"
+  },
+  {
+   "iata": "ALW",
+   "name": "Walla Walla Regional",
+   "city": "Walla Walla",
+   "state": "WA",
+   "lat": 46.0949,
+   "lon": -118.288,
+   "tier": "N"
+  },
+  {
+   "iata": "EAT",
+   "name": "Pangborn Memorial",
+   "city": "Wenatchee",
+   "state": "WA",
+   "lat": 47.3988,
+   "lon": -120.2074,
+   "tier": "N"
+  },
+  {
+   "iata": "BLI",
+   "name": "Bellingham Intl",
+   "city": "Bellingham",
+   "state": "WA",
+   "lat": 48.7928,
+   "lon": -122.5375,
+   "tier": "N"
+  },
+  {
+   "iata": "RDM",
+   "name": "Roberts Field",
+   "city": "Redmond",
+   "state": "OR",
+   "lat": 44.2541,
+   "lon": -121.1499,
+   "tier": "N"
+  },
+  {
+   "iata": "EUG",
+   "name": "Eugene Airport",
+   "city": "Eugene",
+   "state": "OR",
+   "lat": 44.1246,
+   "lon": -123.212,
+   "tier": "N"
+  },
+  {
+   "iata": "MFR",
+   "name": "Rogue Valley Intl-Medford",
+   "city": "Medford",
+   "state": "OR",
+   "lat": 42.3742,
+   "lon": -122.8735,
+   "tier": "N"
+  },
+  {
+   "iata": "OTH",
+   "name": "Southwest Oregon Regional",
+   "city": "North Bend",
+   "state": "OR",
+   "lat": 43.4171,
+   "lon": -124.246,
+   "tier": "N"
+  },
+  {
+   "iata": "RNO",
+   "name": "Reno-Tahoe Intl",
+   "city": "Reno",
+   "state": "NV",
+   "lat": 39.4991,
+   "lon": -119.7681,
+   "tier": "S"
+  },
+  {
+   "iata": "SMF",
+   "name": "Sacramento Intl",
+   "city": "Sacramento",
+   "state": "CA",
+   "lat": 38.6954,
+   "lon": -121.5908,
+   "tier": "M"
+  },
+  {
+   "iata": "OAK",
+   "name": "Oakland Intl",
+   "city": "Oakland",
+   "state": "CA",
+   "lat": 37.7213,
+   "lon": -122.221,
+   "tier": "M"
+  },
+  {
+   "iata": "SJC",
+   "name": "Norman Y. Mineta San Jose Intl",
+   "city": "San Jose",
+   "state": "CA",
+   "lat": 37.3639,
+   "lon": -121.9289,
+   "tier": "M"
+  },
+  {
+   "iata": "MRY",
+   "name": "Monterey Regional",
+   "city": "Monterey",
+   "state": "CA",
+   "lat": 36.587,
+   "lon": -121.8429,
+   "tier": "N"
+  },
+  {
+   "iata": "SBA",
+   "name": "Santa Barbara Municipal",
+   "city": "Santa Barbara",
+   "state": "CA",
+   "lat": 34.4262,
+   "lon": -119.8415,
+   "tier": "N"
+  },
+  {
+   "iata": "SNA",
+   "name": "John Wayne",
+   "city": "Santa Ana",
+   "state": "CA",
+   "lat": 33.6757,
+   "lon": -117.8682,
+   "tier": "M"
+  },
+  {
+   "iata": "ONT",
+   "name": "Ontario Intl",
+   "city": "Ontario",
+   "state": "CA",
+   "lat": 34.056,
+   "lon": -117.6012,
+   "tier": "M"
+  },
+  {
+   "iata": "BUR",
+   "name": "Hollywood Burbank",
+   "city": "Burbank",
+   "state": "CA",
+   "lat": 34.2007,
+   "lon": -118.3585,
+   "tier": "M"
+  },
+  {
+   "iata": "PSP",
+   "name": "Palm Springs Intl",
+   "city": "Palm Springs",
+   "state": "CA",
+   "lat": 33.8297,
+   "lon": -116.5067,
+   "tier": "S"
+  },
+  {
+   "iata": "FAT",
+   "name": "Fresno Yosemite Intl",
+   "city": "Fresno",
+   "state": "CA",
+   "lat": 36.7762,
+   "lon": -119.7181,
+   "tier": "N"
+  },
+  {
+   "iata": "SBP",
+   "name": "San Luis Obispo County Regional",
+   "city": "San Luis Obispo",
+   "state": "CA",
+   "lat": 35.2368,
+   "lon": -120.6424,
+   "tier": "N"
+  },
+  {
+   "iata": "TUS",
+   "name": "Tucson Intl",
+   "city": "Tucson",
+   "state": "AZ",
+   "lat": 32.1161,
+   "lon": -110.941,
+   "tier": "S"
+  },
+  {
+   "iata": "FLG",
+   "name": "Flagstaff Pulliam",
+   "city": "Flagstaff",
+   "state": "AZ",
+   "lat": 35.1385,
+   "lon": -111.6713,
+   "tier": "N"
+  },
+  {
+   "iata": "ABQ",
+   "name": "Albuquerque Intl Sunport",
+   "city": "Albuquerque",
+   "state": "NM",
+   "lat": 35.0402,
+   "lon": -106.6092,
+   "tier": "S"
+  },
+  {
+   "iata": "SAF",
+   "name": "Santa Fe Regional",
+   "city": "Santa Fe",
+   "state": "NM",
+   "lat": 35.6171,
+   "lon": -106.0894,
+   "tier": "N"
+  },
+  {
+   "iata": "ELP",
+   "name": "El Paso Intl",
+   "city": "El Paso",
+   "state": "TX",
+   "lat": 31.8072,
+   "lon": -106.3781,
+   "tier": "S"
+  },
+  {
+   "iata": "LBB",
+   "name": "Lubbock Preston Smith Intl",
+   "city": "Lubbock",
+   "state": "TX",
+   "lat": 33.6636,
+   "lon": -101.8228,
+   "tier": "N"
+  },
+  {
+   "iata": "CRP",
+   "name": "Corpus Christi Intl",
+   "city": "Corpus Christi",
+   "state": "TX",
+   "lat": 27.7704,
+   "lon": -97.5012,
+   "tier": "N"
+  },
+  {
+   "iata": "HRL",
+   "name": "Valley Intl",
+   "city": "Harlingen",
+   "state": "TX",
+   "lat": 26.2285,
+   "lon": -97.6544,
+   "tier": "N"
+  },
+  {
+   "iata": "MAF",
+   "name": "Midland Intl Air and Space Port",
+   "city": "Midland",
+   "state": "TX",
+   "lat": 31.9425,
+   "lon": -102.2019,
+   "tier": "N"
+  },
+  {
+   "iata": "GJT",
+   "name": "Grand Junction Regional",
+   "city": "Grand Junction",
+   "state": "CO",
+   "lat": 39.1224,
+   "lon": -108.5267,
+   "tier": "N"
+  },
+  {
+   "iata": "COS",
+   "name": "Colorado Springs",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "lat": 38.8058,
+   "lon": -104.7008,
+   "tier": "N"
+  },
+  {
+   "iata": "EGE",
+   "name": "Eagle County Regional",
+   "city": "Eagle",
+   "state": "CO",
+   "lat": 39.6426,
+   "lon": -106.9177,
+   "tier": "N"
+  },
+  {
+   "iata": "ASE",
+   "name": "Aspen/Pitkin County",
+   "city": "Aspen",
+   "state": "CO",
+   "lat": 39.2232,
+   "lon": -106.8687,
+   "tier": "N"
+  },
+  {
+   "iata": "DRO",
+   "name": "Durango-La Plata County",
+   "city": "Durango",
+   "state": "CO",
+   "lat": 37.1515,
+   "lon": -107.7538,
+   "tier": "N"
+  },
+  {
+   "iata": "MTJ",
+   "name": "Montrose Regional",
+   "city": "Montrose",
+   "state": "CO",
+   "lat": 38.5098,
+   "lon": -107.8937,
+   "tier": "N"
+  },
+  {
+   "iata": "JAC",
+   "name": "Jackson Hole",
+   "city": "Jackson",
+   "state": "WY",
+   "lat": 43.6073,
+   "lon": -110.7377,
+   "tier": "N"
+  },
+  {
+   "iata": "CPR",
+   "name": "Casper/Natrona County Intl",
+   "city": "Casper",
+   "state": "WY",
+   "lat": 42.908,
+   "lon": -106.4644,
+   "tier": "N"
+  },
+  {
+   "iata": "CYS",
+   "name": "Cheyenne Regional",
+   "city": "Cheyenne",
+   "state": "WY",
+   "lat": 41.1557,
+   "lon": -104.812,
+   "tier": "N"
+  },
+  {
+   "iata": "SGU",
+   "name": "St. George Regional",
+   "city": "St. George",
+   "state": "UT",
+   "lat": 37.0906,
+   "lon": -113.593,
+   "tier": "N"
+  },
+  {
+   "iata": "PVU",
+   "name": "Provo Municipal",
+   "city": "Provo",
+   "state": "UT",
+   "lat": 40.2192,
+   "lon": -111.7235,
+   "tier": "N"
+  },
+  {
+   "iata": "OGD",
+   "name": "Ogden-Hinckley",
+   "city": "Ogden",
+   "state": "UT",
+   "lat": 41.1959,
+   "lon": -112.0122,
+   "tier": "N"
+  },
+  {
+   "iata": "MSN",
+   "name": "Dane County Regional",
+   "city": "Madison",
+   "state": "WI",
+   "lat": 43.1399,
+   "lon": -89.3375,
+   "tier": "N"
+  },
+  {
+   "iata": "GRB",
+   "name": "Green Bay Austin Straubel Intl",
+   "city": "Green Bay",
+   "state": "WI",
+   "lat": 44.4851,
+   "lon": -88.1296,
+   "tier": "N"
+  },
+  {
+   "iata": "ATW",
+   "name": "Appleton Intl",
+   "city": "Appleton",
+   "state": "WI",
+   "lat": 44.2581,
+   "lon": -88.5191,
+   "tier": "N"
+  },
+  {
+   "iata": "CWA",
+   "name": "Central Wisconsin",
+   "city": "Mosinee",
+   "state": "WI",
+   "lat": 44.7776,
+   "lon": -89.6668,
+   "tier": "N"
+  },
+  {
+   "iata": "RHI",
+   "name": "Rhinelander-Oneida County",
+   "city": "Rhinelander",
+   "state": "WI",
+   "lat": 45.6312,
+   "lon": -89.4675,
+   "tier": "N"
+  },
+  {
+   "iata": "GRR",
+   "name": "Gerald R. Ford Intl",
+   "city": "Grand Rapids",
+   "state": "MI",
+   "lat": 42.8808,
+   "lon": -85.5228,
+   "tier": "S"
+  },
+  {
+   "iata": "TVC",
+   "name": "Cherry Capital",
+   "city": "Traverse City",
+   "state": "MI",
+   "lat": 44.7414,
+   "lon": -85.5822,
+   "tier": "N"
+  },
+  {
+   "iata": "MBS",
+   "name": "MBS Intl",
+   "city": "Freeland",
+   "state": "MI",
+   "lat": 43.5329,
+   "lon": -84.0796,
+   "tier": "N"
+  },
+  {
+   "iata": "LAN",
+   "name": "Capital Region Intl",
+   "city": "Lansing",
+   "state": "MI",
+   "lat": 42.7787,
+   "lon": -84.5874,
+   "tier": "N"
+  },
+  {
+   "iata": "AZO",
+   "name": "Kalamazoo/Battle Creek Intl",
+   "city": "Kalamazoo",
+   "state": "MI",
+   "lat": 42.2349,
+   "lon": -85.5521,
+   "tier": "N"
+  },
+  {
+   "iata": "PLN",
+   "name": "Pellston Regional",
+   "city": "Pellston",
+   "state": "MI",
+   "lat": 45.5709,
+   "lon": -84.7967,
+   "tier": "N"
+  },
+  {
+   "iata": "APN",
+   "name": "Alpena County Regional",
+   "city": "Alpena",
+   "state": "MI",
+   "lat": 45.0781,
+   "lon": -83.5603,
+   "tier": "N"
+  },
+  {
+   "iata": "MQT",
+   "name": "Sawyer Intl",
+   "city": "Marquette",
+   "state": "MI",
+   "lat": 46.3536,
+   "lon": -87.3954,
+   "tier": "N"
+  },
+  {
+   "iata": "ESC",
+   "name": "Delta County",
+   "city": "Escanaba",
+   "state": "MI",
+   "lat": 45.7227,
+   "lon": -87.0937,
+   "tier": "N"
+  },
+  {
+   "iata": "DLH",
+   "name": "Duluth Intl",
+   "city": "Duluth",
+   "state": "MN",
+   "lat": 46.842,
+   "lon": -92.1936,
+   "tier": "N"
+  },
+  {
+   "iata": "BJI",
+   "name": "Bemidji Regional",
+   "city": "Bemidji",
+   "state": "MN",
+   "lat": 47.5094,
+   "lon": -94.9343,
+   "tier": "N"
+  },
+  {
+   "iata": "BRD",
+   "name": "Brainerd Lakes Regional",
+   "city": "Brainerd",
+   "state": "MN",
+   "lat": 46.3983,
+   "lon": -94.1381,
+   "tier": "N"
+  },
+  {
+   "iata": "INL",
+   "name": "Falls Intl",
+   "city": "International Falls",
+   "state": "MN",
+   "lat": 48.5662,
+   "lon": -93.4031,
+   "tier": "N"
+  },
+  {
+   "iata": "HIB",
+   "name": "Range Regional",
+   "city": "Hibbing",
+   "state": "MN",
+   "lat": 47.3866,
+   "lon": -92.839,
+   "tier": "N"
+  },
+  {
+   "iata": "PIA",
+   "name": "General Downing Peoria Intl",
+   "city": "Peoria",
+   "state": "IL",
+   "lat": 40.6642,
+   "lon": -89.6933,
+   "tier": "N"
+  },
+  {
+   "iata": "SPI",
+   "name": "Abraham Lincoln Capital",
+   "city": "Springfield",
+   "state": "IL",
+   "lat": 39.8441,
+   "lon": -89.6779,
+   "tier": "N"
+  },
+  {
+   "iata": "MLI",
+   "name": "Quad City Intl",
+   "city": "Moline",
+   "state": "IL",
+   "lat": 41.4485,
+   "lon": -90.5075,
+   "tier": "N"
+  },
+  {
+   "iata": "RFD",
+   "name": "Chicago Rockford Intl",
+   "city": "Rockford",
+   "state": "IL",
+   "lat": 42.1954,
+   "lon": -89.0972,
+   "tier": "N"
+  },
+  {
+   "iata": "SBN",
+   "name": "South Bend Intl",
+   "city": "South Bend",
+   "state": "IN",
+   "lat": 41.7087,
+   "lon": -86.3173,
+   "tier": "N"
+  },
+  {
+   "iata": "FWA",
+   "name": "Fort Wayne Intl",
+   "city": "Fort Wayne",
+   "state": "IN",
+   "lat": 40.9785,
+   "lon": -85.1951,
+   "tier": "N"
+  },
+  {
+   "iata": "EVV",
+   "name": "Evansville Regional",
+   "city": "Evansville",
+   "state": "IN",
+   "lat": 38.037,
+   "lon": -87.5324,
+   "tier": "N"
+  },
+  {
+   "iata": "SDF",
+   "name": "Louisville Muhammad Ali Intl",
+   "city": "Louisville",
+   "state": "KY",
+   "lat": 38.1744,
+   "lon": -85.736,
+   "tier": "S"
+  },
+  {
+   "iata": "LEX",
+   "name": "Blue Grass",
+   "city": "Lexington",
+   "state": "KY",
+   "lat": 38.0365,
+   "lon": -84.6059,
+   "tier": "N"
+  },
+  {
+   "iata": "DAY",
+   "name": "Dayton Intl",
+   "city": "Dayton",
+   "state": "OH",
+   "lat": 39.9024,
+   "lon": -84.2194,
+   "tier": "N"
+  },
+  {
+   "iata": "CAK",
+   "name": "Akron-Canton",
+   "city": "North Canton",
+   "state": "OH",
+   "lat": 40.9161,
+   "lon": -81.4422,
+   "tier": "N"
+  },
+  {
+   "iata": "TOL",
+   "name": "Eugene F. Kranz Toledo Express",
+   "city": "Toledo",
+   "state": "OH",
+   "lat": 41.5868,
+   "lon": -83.8078,
+   "tier": "N"
+  },
+  {
+   "iata": "ERI",
+   "name": "Erie Intl",
+   "city": "Erie",
+   "state": "PA",
+   "lat": 42.0821,
+   "lon": -80.1762,
+   "tier": "N"
+  },
+  {
+   "iata": "AVP",
+   "name": "Wilkes-Barre/Scranton Intl",
+   "city": "Avoca",
+   "state": "PA",
+   "lat": 41.3385,
+   "lon": -75.7234,
+   "tier": "N"
+  },
+  {
+   "iata": "MDT",
+   "name": "Harrisburg Intl",
+   "city": "Middletown",
+   "state": "PA",
+   "lat": 40.1935,
+   "lon": -76.7634,
+   "tier": "N"
+  },
+  {
+   "iata": "ABE",
+   "name": "Lehigh Valley Intl",
+   "city": "Allentown",
+   "state": "PA",
+   "lat": 40.6521,
+   "lon": -75.4408,
+   "tier": "N"
+  },
+  {
+   "iata": "ACY",
+   "name": "Atlantic City Intl",
+   "city": "Egg Harbor Township",
+   "state": "NJ",
+   "lat": 39.4576,
+   "lon": -74.5772,
+   "tier": "N"
+  },
+  {
+   "iata": "ISP",
+   "name": "Long Island MacArthur",
+   "city": "Ronkonkoma",
+   "state": "NY",
+   "lat": 40.7952,
+   "lon": -73.1002,
+   "tier": "N"
+  },
+  {
+   "iata": "HPN",
+   "name": "Westchester County",
+   "city": "White Plains",
+   "state": "NY",
+   "lat": 41.067,
+   "lon": -73.7076,
+   "tier": "N"
+  },
+  {
+   "iata": "ALB",
+   "name": "Albany Intl",
+   "city": "Albany",
+   "state": "NY",
+   "lat": 42.7483,
+   "lon": -73.8017,
+   "tier": "N"
+  },
+  {
+   "iata": "SYR",
+   "name": "Syracuse Hancock Intl",
+   "city": "Syracuse",
+   "state": "NY",
+   "lat": 43.1112,
+   "lon": -76.1063,
+   "tier": "N"
+  },
+  {
+   "iata": "ROC",
+   "name": "Frederick Douglass Greater Rochester Intl",
+   "city": "Rochester",
+   "state": "NY",
+   "lat": 43.1189,
+   "lon": -77.6724,
+   "tier": "N"
+  },
+  {
+   "iata": "BUF",
+   "name": "Buffalo Niagara Intl",
+   "city": "Buffalo",
+   "state": "NY",
+   "lat": 42.9405,
+   "lon": -78.7322,
+   "tier": "S"
+  },
+  {
+   "iata": "BDL",
+   "name": "Bradley Intl",
+   "city": "Windsor Locks",
+   "state": "CT",
+   "lat": 41.9389,
+   "lon": -72.6832,
+   "tier": "S"
+  },
+  {
+   "iata": "HVN",
+   "name": "Tweed New Haven",
+   "city": "New Haven",
+   "state": "CT",
+   "lat": 41.2637,
+   "lon": -72.8868,
+   "tier": "N"
+  },
+  {
+   "iata": "PVD",
+   "name": "Rhode Island T.F. Green Intl",
+   "city": "Warwick",
+   "state": "RI",
+   "lat": 41.7267,
+   "lon": -71.4334,
+   "tier": "S"
+  },
+  {
+   "iata": "MHT",
+   "name": "Manchester-Boston Regional",
+   "city": "Manchester",
+   "state": "NH",
+   "lat": 42.9326,
+   "lon": -71.4357,
+   "tier": "N"
+  },
+  {
+   "iata": "PWM",
+   "name": "Portland Intl Jetport",
+   "city": "Portland",
+   "state": "ME",
+   "lat": 43.6462,
+   "lon": -70.3093,
+   "tier": "N"
+  },
+  {
+   "iata": "BGR",
+   "name": "Bangor Intl",
+   "city": "Bangor",
+   "state": "ME",
+   "lat": 44.8074,
+   "lon": -68.8281,
+   "tier": "N"
+  },
+  {
+   "iata": "BTV",
+   "name": "Patrick Leahy Burlington Intl",
+   "city": "Burlington",
+   "state": "VT",
+   "lat": 44.472,
+   "lon": -73.1533,
+   "tier": "N"
+  },
+  {
+   "iata": "ACK",
+   "name": "Nantucket Memorial",
+   "city": "Nantucket",
+   "state": "MA",
+   "lat": 41.2531,
+   "lon": -70.0602,
+   "tier": "N",
+   "island": "nantucket"
+  },
+  {
+   "iata": "RIC",
+   "name": "Richmond Intl",
+   "city": "Richmond",
+   "state": "VA",
+   "lat": 37.5052,
+   "lon": -77.3197,
+   "tier": "S"
+  },
+  {
+   "iata": "ORF",
+   "name": "Norfolk Intl",
+   "city": "Norfolk",
+   "state": "VA",
+   "lat": 36.8946,
+   "lon": -76.2012,
+   "tier": "S"
+  },
+  {
+   "iata": "PHF",
+   "name": "Newport News/Williamsburg Intl",
+   "city": "Newport News",
+   "state": "VA",
+   "lat": 37.1319,
+   "lon": -76.493,
+   "tier": "N"
+  },
+  {
+   "iata": "ROA",
+   "name": "Roanoke-Blacksburg Regional",
+   "city": "Roanoke",
+   "state": "VA",
+   "lat": 37.3255,
+   "lon": -79.9754,
+   "tier": "N"
+  },
+  {
+   "iata": "CHO",
+   "name": "Charlottesville-Albemarle",
+   "city": "Charlottesville",
+   "state": "VA",
+   "lat": 38.1386,
+   "lon": -78.4529,
+   "tier": "N"
+  },
+  {
+   "iata": "LWB",
+   "name": "Greenbrier Valley",
+   "city": "Lewisburg",
+   "state": "WV",
+   "lat": 37.8583,
+   "lon": -80.3994,
+   "tier": "N"
+  },
+  {
+   "iata": "CRW",
+   "name": "Yeager",
+   "city": "Charleston",
+   "state": "WV",
+   "lat": 38.3731,
+   "lon": -81.5932,
+   "tier": "N"
+  },
+  {
+   "iata": "AGS",
+   "name": "Augusta Regional",
+   "city": "Augusta",
+   "state": "GA",
+   "lat": 33.3699,
+   "lon": -81.9645,
+   "tier": "N"
+  },
+  {
+   "iata": "BQK",
+   "name": "Brunswick Golden Isles",
+   "city": "Brunswick",
+   "state": "GA",
+   "lat": 31.2588,
+   "lon": -81.4665,
+   "tier": "N"
+  },
+  {
+   "iata": "VLD",
+   "name": "Valdosta Regional",
+   "city": "Valdosta",
+   "state": "GA",
+   "lat": 30.7825,
+   "lon": -83.2767,
+   "tier": "N"
+  },
+  {
+   "iata": "HNL",
+   "name": "Daniel K. Inouye Intl",
+   "city": "Honolulu",
+   "state": "HI",
+   "lat": 21.3187,
+   "lon": -157.9224,
+   "tier": "L",
+   "island": "oahu"
+  },
+  {
+   "iata": "OGG",
+   "name": "Kahului",
+   "city": "Kahului",
+   "state": "HI",
+   "lat": 20.8986,
+   "lon": -156.4305,
+   "tier": "M",
+   "island": "maui"
+  },
+  {
+   "iata": "KOA",
+   "name": "Ellison Onizuka Kona Intl",
+   "city": "Kailua-Kona",
+   "state": "HI",
+   "lat": 19.7388,
+   "lon": -156.0456,
+   "tier": "S",
+   "island": "hawaii"
+  },
+  {
+   "iata": "LIH",
+   "name": "Lihue",
+   "city": "Lihue",
+   "state": "HI",
+   "lat": 21.976,
+   "lon": -159.339,
+   "tier": "S",
+   "island": "kauai"
+  },
+  {
+   "iata": "LNY",
+   "name": "Lanai",
+   "city": "Lanai City",
+   "state": "HI",
+   "lat": 20.7856,
+   "lon": -156.9514,
+   "tier": "N",
+   "island": "lanai"
+  },
+  {
+   "iata": "ANC",
+   "name": "Ted Stevens Anchorage Intl",
+   "city": "Anchorage",
+   "state": "AK",
+   "lat": 61.1743,
+   "lon": -149.9962,
+   "tier": "M"
+  }
+ ]
+}

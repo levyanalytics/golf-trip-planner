@@ -1,0 +1,1178 @@
+[
+{
+"name": "Pinehurst No. 2",
+"dest": "pinehurst",
+"access": "resort",
+"score": 96.5
+},
+{
+"name": "Pinehurst No. 4",
+"dest": "pinehurst",
+"access": "resort",
+"score": 87.0
+},
+{
+"name": "Pinehurst No. 10",
+"dest": "pinehurst",
+"access": "resort",
+"score": 88.0
+},
+{
+"name": "Pinehurst No. 8",
+"dest": "pinehurst",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Pinehurst No. 7",
+"dest": "pinehurst",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Pinehurst No. 3",
+"dest": "pinehurst",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "Pinehurst No. 5",
+"dest": "pinehurst",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Pinehurst No. 9",
+"dest": "pinehurst",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "The Cradle",
+"dest": "pinehurst",
+"access": "resort",
+"score": 79.0
+},
+{
+"name": "Pine Needles Lodge & Golf Club",
+"dest": "pinehurst",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "Mid Pines Inn & Golf Club",
+"dest": "pinehurst",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "Southern Pines Golf Club",
+"dest": "pinehurst",
+"access": "public",
+"score": 83.0
+},
+{
+"name": "Dormie Club",
+"dest": "pinehurst",
+"access": "private",
+"score": 87.0
+},
+{
+"name": "Tobacco Road Golf Club",
+"dest": "pinehurst",
+"access": "public",
+"score": 88.0
+},
+{
+"name": "Mid South Club",
+"dest": "pinehurst",
+"access": "semi",
+"score": 74.0
+},
+{
+"name": "Talamore Golf Resort",
+"dest": "pinehurst",
+"access": "resort",
+"score": 70.0
+},
+{
+"name": "Legacy Golf Links",
+"dest": "pinehurst",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "The Dunes Golf & Beach Club",
+"dest": "myrtle-beach",
+"access": "semi",
+"score": 82.0
+},
+{
+"name": "Caledonia Golf & Fish Club",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 84.0
+},
+{
+"name": "True Blue Golf Club",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 81.0
+},
+{
+"name": "Tidewater Golf Club",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 79.0
+},
+{
+"name": "Barefoot Resort (Love)",
+"dest": "myrtle-beach",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Barefoot Resort (Dye)",
+"dest": "myrtle-beach",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Barefoot Resort (Fazio)",
+"dest": "myrtle-beach",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Barefoot Resort (Norman)",
+"dest": "myrtle-beach",
+"access": "resort",
+"score": 75.0
+},
+{
+"name": "Pawleys Plantation",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "TPC Myrtle Beach",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Grande Dunes Resort Club",
+"dest": "myrtle-beach",
+"access": "resort",
+"score": 75.0
+},
+{
+"name": "Kings North at Myrtle Beach National",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Heritage Club",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Glen Dornoch Waterway Golf Links",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Thistle Golf Club",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Rivers Edge Golf Club",
+"dest": "myrtle-beach",
+"access": "public",
+"score": 69.0
+},
+{
+"name": "Harbour Town Golf Links",
+"dest": "hilton-head",
+"access": "resort",
+"score": 90.0
+},
+{
+"name": "Atlantic Dunes by Davis Love III",
+"dest": "hilton-head",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Heron Point by Pete Dye",
+"dest": "hilton-head",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "May River Golf Club at Palmetto Bluff",
+"dest": "hilton-head",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "Colleton River Club (Dye)",
+"dest": "hilton-head",
+"access": "private",
+"score": 86.0
+},
+{
+"name": "Colleton River Club (Nicklaus)",
+"dest": "hilton-head",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Belfair (East)",
+"dest": "hilton-head",
+"access": "private",
+"score": 80.0
+},
+{
+"name": "Oldfield Golf Club",
+"dest": "hilton-head",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "Robert Trent Jones at Palmetto Dunes",
+"dest": "hilton-head",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Arthur Hills at Palmetto Dunes",
+"dest": "hilton-head",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Ocean Course at Kiawah Island",
+"dest": "charleston",
+"access": "resort",
+"score": 95.0
+},
+{
+"name": "Cassique at Kiawah Island Club",
+"dest": "charleston",
+"access": "private",
+"score": 90.0
+},
+{
+"name": "The River Course at Kiawah Island Club",
+"dest": "charleston",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Turtle Point at Kiawah",
+"dest": "charleston",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Osprey Point at Kiawah",
+"dest": "charleston",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Cougar Point at Kiawah",
+"dest": "charleston",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Yeamans Hall Club",
+"dest": "charleston",
+"access": "private",
+"score": 91.0
+},
+{
+"name": "Bulls Bay Golf Club",
+"dest": "charleston",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "Charleston Municipal Golf Course",
+"dest": "charleston",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Wild Dunes (Links)",
+"dest": "charleston",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "RiverTowne Country Club",
+"dest": "charleston",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Sea Island (Seaside)",
+"dest": "sea-island",
+"access": "resort",
+"score": 89.0
+},
+{
+"name": "Sea Island (Plantation)",
+"dest": "sea-island",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "Sea Island (Retreat)",
+"dest": "sea-island",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Frederica Golf Club",
+"dest": "sea-island",
+"access": "private",
+"score": 84.0
+},
+{
+"name": "The Ocean Forest Golf Club",
+"dest": "sea-island",
+"access": "private",
+"score": 87.0
+},
+{
+"name": "Reynolds Lake Oconee (Great Waters)",
+"dest": "lake-oconee",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "Reynolds Lake Oconee (Oconee)",
+"dest": "lake-oconee",
+"access": "resort",
+"score": 79.0
+},
+{
+"name": "Reynolds Lake Oconee (Landing)",
+"dest": "lake-oconee",
+"access": "resort",
+"score": 75.0
+},
+{
+"name": "Reynolds Lake Oconee (National)",
+"dest": "lake-oconee",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Cuscowilla Golf Club",
+"dest": "lake-oconee",
+"access": "semi",
+"score": 83.0
+},
+{
+"name": "Augusta National Golf Club",
+"dest": "augusta",
+"access": "private",
+"score": 99.5
+},
+{
+"name": "Champions Retreat Golf Club",
+"dest": "augusta",
+"access": "private",
+"score": 80.0
+},
+{
+"name": "The Club at Rae's Creek",
+"dest": "augusta",
+"access": "private",
+"score": 70.0
+},
+{
+"name": "Forest Hills Golf Club",
+"dest": "augusta",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "The Ford Field & River Club",
+"dest": "savannah",
+"access": "private",
+"score": 81.0
+},
+{
+"name": "Savannah Golf Club",
+"dest": "savannah",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "The Club at Savannah Harbor",
+"dest": "savannah",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "East Lake Golf Club",
+"dest": "atlanta",
+"access": "private",
+"score": 90.0
+},
+{
+"name": "Peachtree Golf Club",
+"dest": "atlanta",
+"access": "private",
+"score": 89.0
+},
+{
+"name": "Atlanta Athletic Club (Highlands)",
+"dest": "atlanta",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "Hawks Ridge Golf Club",
+"dest": "atlanta",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Chateau Elan (Chateau)",
+"dest": "atlanta",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Bear's Best Atlanta",
+"dest": "atlanta",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "The Frog at The Georgian",
+"dest": "atlanta",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "McLemore Highlands Course",
+"dest": "chattanooga",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "The Honors Course",
+"dest": "chattanooga",
+"access": "private",
+"score": 92.0
+},
+{
+"name": "Sweetens Cove Golf Club",
+"dest": "chattanooga",
+"access": "public",
+"score": 86.0
+},
+{
+"name": "Black Creek Club",
+"dest": "chattanooga",
+"access": "private",
+"score": 82.0
+},
+{
+"name": "The Course at Sewanee",
+"dest": "chattanooga",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Gaylord Springs Golf Links",
+"dest": "nashville",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "The Golf Club of Tennessee",
+"dest": "nashville",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Belle Meade Country Club",
+"dest": "nashville",
+"access": "private",
+"score": 80.0
+},
+{
+"name": "Hermitage Golf Course (President's Reserve)",
+"dest": "nashville",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Troubadour Golf & Field Club",
+"dest": "nashville",
+"access": "private",
+"score": 84.0
+},
+{
+"name": "Tennessee National Golf Club",
+"dest": "knoxville",
+"access": "semi",
+"score": 74.0
+},
+{
+"name": "Holston Hills Country Club",
+"dest": "knoxville",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Gettysvue Country Club",
+"dest": "knoxville",
+"access": "private",
+"score": 72.0
+},
+{
+"name": "Bear Trace at Harrison Bay",
+"dest": "knoxville",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Mossy Oak Golf Club",
+"dest": "west-point-ms",
+"access": "public",
+"score": 86.0
+},
+{
+"name": "Old Waverly Golf Club",
+"dest": "west-point-ms",
+"access": "private",
+"score": 84.0
+},
+{
+"name": "Fallen Oak",
+"dest": "biloxi",
+"access": "resort",
+"score": 88.0
+},
+{
+"name": "Shell Landing Golf Club",
+"dest": "biloxi",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Grand Bear Golf Course",
+"dest": "biloxi",
+"access": "public",
+"score": 77.0
+},
+{
+"name": "The Preserve Golf Club",
+"dest": "biloxi",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "The Bridges Golf Club",
+"dest": "biloxi",
+"access": "public",
+"score": 65.0
+},
+{
+"name": "Peninsula Golf & Racquet Club",
+"dest": "gulf-shores",
+"access": "semi",
+"score": 72.0
+},
+{
+"name": "Kiva Dunes Golf Club",
+"dest": "gulf-shores",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Craft Farms (Cotton Creek)",
+"dest": "gulf-shores",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Lakewood Golf Club (Azalea)",
+"dest": "gulf-shores",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Ross Bridge (RTJ Trail)",
+"dest": "birmingham",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Oxmoor Valley (Ridge)",
+"dest": "birmingham",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Shoal Creek",
+"dest": "birmingham",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Grand National (Lake)",
+"dest": "birmingham",
+"access": "public",
+"score": 82.0
+},
+{
+"name": "Grand National (Links)",
+"dest": "birmingham",
+"access": "public",
+"score": 80.0
+},
+{
+"name": "Capitol Hill (Judge)",
+"dest": "birmingham",
+"access": "public",
+"score": 78.0
+},
+{
+"name": "TPC Louisiana",
+"dest": "new-orleans",
+"access": "public",
+"score": 78.0
+},
+{
+"name": "English Turn Golf & Country Club",
+"dest": "new-orleans",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "Money Hill Golf & Country Club",
+"dest": "new-orleans",
+"access": "semi",
+"score": 72.0
+},
+{
+"name": "Audubon Park Golf Course",
+"dest": "new-orleans",
+"access": "public",
+"score": 62.0
+},
+{
+"name": "Streamsong (Red)",
+"dest": "streamsong",
+"access": "resort",
+"score": 94.0
+},
+{
+"name": "Streamsong (Blue)",
+"dest": "streamsong",
+"access": "resort",
+"score": 92.0
+},
+{
+"name": "Streamsong (Black)",
+"dest": "streamsong",
+"access": "resort",
+"score": 89.0
+},
+{
+"name": "Streamsong (The Chain)",
+"dest": "streamsong",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "TPC Sawgrass (Stadium)",
+"dest": "jacksonville",
+"access": "resort",
+"score": 93.0
+},
+{
+"name": "TPC Sawgrass (Dye's Valley)",
+"dest": "jacksonville",
+"access": "resort",
+"score": 79.0
+},
+{
+"name": "Ponte Vedra Inn & Club (Ocean)",
+"dest": "jacksonville",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Amelia Island Plantation (Oak Marsh)",
+"dest": "jacksonville",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "The King & Bear",
+"dest": "jacksonville",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Slammer & Squire",
+"dest": "jacksonville",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Bay Hill Club & Lodge",
+"dest": "orlando",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "Lake Nona Golf & Country Club",
+"dest": "orlando",
+"access": "private",
+"score": 87.0
+},
+{
+"name": "Isleworth Golf & Country Club",
+"dest": "orlando",
+"access": "private",
+"score": 84.0
+},
+{
+"name": "Grand Cypress (New Course)",
+"dest": "orlando",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Waldorf Astoria Golf Club",
+"dest": "orlando",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Reunion Resort (Watson)",
+"dest": "orlando",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "ChampionsGate (National)",
+"dest": "orlando",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Orange County National (Panther Lake)",
+"dest": "orlando",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Shingle Creek Golf Club",
+"dest": "orlando",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Southern Dunes Golf & Country Club",
+"dest": "orlando",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Innisbrook (Copperhead)",
+"dest": "tampa",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "Innisbrook (Island)",
+"dest": "tampa",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "World Woods (Pine Barrens)",
+"dest": "tampa",
+"access": "resort",
+"score": 87.0
+},
+{
+"name": "World Woods (Rolling Oaks)",
+"dest": "tampa",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Cabot Citrus Farms (Karoo)",
+"dest": "tampa",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "Cabot Citrus Farms (Roost)",
+"dest": "tampa",
+"access": "resort",
+"score": 83.0
+},
+{
+"name": "Black Diamond Ranch (Quarry)",
+"dest": "tampa",
+"access": "private",
+"score": 84.0
+},
+{
+"name": "Old Memorial Golf Club",
+"dest": "tampa",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Calusa Pines Golf Club",
+"dest": "naples",
+"access": "private",
+"score": 90.0
+},
+{
+"name": "Naples National Golf Club",
+"dest": "naples",
+"access": "private",
+"score": 86.0
+},
+{
+"name": "Tiburon Golf Club (Gold)",
+"dest": "naples",
+"access": "resort",
+"score": 79.0
+},
+{
+"name": "Old Corkscrew Golf Club",
+"dest": "naples",
+"access": "public",
+"score": 77.0
+},
+{
+"name": "Lely Resort (Flamingo Island)",
+"dest": "naples",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Seminole Golf Club",
+"dest": "palm-beach",
+"access": "private",
+"score": 96.0
+},
+{
+"name": "The Park at West Palm Beach",
+"dest": "palm-beach",
+"access": "public",
+"score": 82.0
+},
+{
+"name": "PGA National (Champion)",
+"dest": "palm-beach",
+"access": "resort",
+"score": 83.0
+},
+{
+"name": "PGA National (Match)",
+"dest": "palm-beach",
+"access": "resort",
+"score": 75.0
+},
+{
+"name": "Medalist Golf Club",
+"dest": "palm-beach",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "Jupiter Hills Club (Hills)",
+"dest": "palm-beach",
+"access": "private",
+"score": 87.0
+},
+{
+"name": "Abacoa Golf Club",
+"dest": "palm-beach",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Trump National Doral (Blue Monster)",
+"dest": "miami",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "Crandon Golf at Key Biscayne",
+"dest": "miami",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Miami Beach Golf Club",
+"dest": "miami",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "The Biltmore Golf Course",
+"dest": "miami",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Camp Creek Golf Club",
+"dest": "destin",
+"access": "semi",
+"score": 80.0
+},
+{
+"name": "Shark's Tooth Golf Club",
+"dest": "destin",
+"access": "private",
+"score": 78.0
+},
+{
+"name": "Kelly Plantation Golf Club",
+"dest": "destin",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Regatta Bay Golf & Yacht Club",
+"dest": "destin",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Sandestin (Raven)",
+"dest": "destin",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "The Greenbrier (Old White)",
+"dest": "white-sulphur",
+"access": "resort",
+"score": 88.0
+},
+{
+"name": "The Greenbrier (Greenbrier Course)",
+"dest": "white-sulphur",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "The Greenbrier (Meadows)",
+"dest": "white-sulphur",
+"access": "resort",
+"score": 70.0
+},
+{
+"name": "Oakhurst Links",
+"dest": "white-sulphur",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "The Omni Homestead (Cascades)",
+"dest": "hot-springs-va",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "The Omni Homestead (Old Course)",
+"dest": "hot-springs-va",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "The Highland Course at Primland",
+"dest": "meadows-of-dan",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "Golden Horseshoe (Gold)",
+"dest": "williamsburg",
+"access": "resort",
+"score": 83.0
+},
+{
+"name": "Golden Horseshoe (Green)",
+"dest": "williamsburg",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Kingsmill Resort (River)",
+"dest": "williamsburg",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Royal New Kent Golf Club",
+"dest": "williamsburg",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Stonehouse Golf Club",
+"dest": "williamsburg",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Bay Creek (Palmer)",
+"dest": "virginia-beach",
+"access": "public",
+"score": 77.0
+},
+{
+"name": "Bay Creek (Nicklaus)",
+"dest": "virginia-beach",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Bald Head Island Club",
+"dest": "wilmington-nc",
+"access": "private",
+"score": 75.0
+},
+{
+"name": "Leopard's Chase Golf Club",
+"dest": "wilmington-nc",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Tiger's Eye Golf Links",
+"dest": "wilmington-nc",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Porters Neck Country Club",
+"dest": "wilmington-nc",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "Quail Hollow Club",
+"dest": "charlotte",
+"access": "private",
+"score": 91.0
+},
+{
+"name": "Charlotte Country Club",
+"dest": "charlotte",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Carolina Golf Club",
+"dest": "charlotte",
+"access": "private",
+"score": 82.0
+},
+{
+"name": "Ballantyne Country Club",
+"dest": "charlotte",
+"access": "resort",
+"score": 70.0
+},
+{
+"name": "Tot Hill Farm Golf Club",
+"dest": "charlotte",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Old Town Club",
+"dest": "raleigh",
+"access": "private",
+"score": 89.0
+},
+{
+"name": "Grandover Resort (East)",
+"dest": "raleigh",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "The Club at Longview",
+"dest": "raleigh",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "UNC Finley Golf Course",
+"dest": "raleigh",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Lonnie Poole Golf Course",
+"dest": "raleigh",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Duke University Golf Club",
+"dest": "raleigh",
+"access": "public",
+"score": 78.0
+},
+{
+"name": "Linville Golf Club",
+"dest": "asheville",
+"access": "private",
+"score": 86.0
+},
+{
+"name": "Mountain Air Country Club",
+"dest": "asheville",
+"access": "private",
+"score": 78.0
+},
+{
+"name": "The Cliffs at Walnut Cove",
+"dest": "asheville",
+"access": "private",
+"score": 82.0
+},
+{
+"name": "Grove Park Inn Golf Course",
+"dest": "asheville",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Balsam Mountain Preserve",
+"dest": "asheville",
+"access": "private",
+"score": 76.0
+}
+]

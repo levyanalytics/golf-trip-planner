@@ -1,0 +1,15 @@
+{
+  "name": "golf-trip-planner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build:index": "node scripts/build-index.mjs",
+    "build:index:live": "USE_LIVE_LODGING=true USE_LIVE_AMENITIES=true node scripts/build-index.mjs",
+    "test": "node --test packages/core/test/*.test.js",
+    "serve": "node packages/server/src/server.js",
+    "bundle:web": "node scripts/bundle-web.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

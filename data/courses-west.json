@@ -1,0 +1,890 @@
+[
+{
+"name": "Pacific Dunes",
+"dest": "bandon",
+"access": "resort",
+"score": 98.5
+},
+{
+"name": "Bandon Dunes",
+"dest": "bandon",
+"access": "resort",
+"score": 97.0
+},
+{
+"name": "Old Macdonald",
+"dest": "bandon",
+"access": "resort",
+"score": 95.5
+},
+{
+"name": "Bandon Trails",
+"dest": "bandon",
+"access": "resort",
+"score": 94.0
+},
+{
+"name": "Sheep Ranch",
+"dest": "bandon",
+"access": "resort",
+"score": 92.0
+},
+{
+"name": "Bandon Preserve",
+"dest": "bandon",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "Shorty's",
+"dest": "bandon",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Pebble Beach Golf Links",
+"dest": "monterey",
+"access": "resort",
+"score": 97.5
+},
+{
+"name": "Cypress Point Club",
+"dest": "monterey",
+"access": "private",
+"score": 99.0
+},
+{
+"name": "Spyglass Hill Golf Course",
+"dest": "monterey",
+"access": "resort",
+"score": 91.0
+},
+{
+"name": "The Links at Spanish Bay",
+"dest": "monterey",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "Monterey Peninsula CC (Shore)",
+"dest": "monterey",
+"access": "private",
+"score": 90.0
+},
+{
+"name": "Pasatiempo Golf Club",
+"dest": "monterey",
+"access": "semi",
+"score": 92.5
+},
+{
+"name": "Poppy Hills Golf Course",
+"dest": "monterey",
+"access": "public",
+"score": 79.0
+},
+{
+"name": "Bayonet Black Horse (Bayonet)",
+"dest": "monterey",
+"access": "public",
+"score": 77.0
+},
+{
+"name": "Carmel Valley Ranch",
+"dest": "monterey",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "Quail Lodge Golf Club",
+"dest": "monterey",
+"access": "resort",
+"score": 71.0
+},
+{
+"name": "Torrey Pines (South)",
+"dest": "san-diego",
+"access": "public",
+"score": 88.0
+},
+{
+"name": "Torrey Pines (North)",
+"dest": "san-diego",
+"access": "public",
+"score": 80.0
+},
+{
+"name": "The Grand Golf Club",
+"dest": "san-diego",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Aviara Golf Club",
+"dest": "san-diego",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Maderas Golf Club",
+"dest": "san-diego",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "The Journey at Pechanga",
+"dest": "san-diego",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Rams Hill Golf Club",
+"dest": "san-diego",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Barona Creek Golf Club",
+"dest": "san-diego",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Coronado Golf Course",
+"dest": "san-diego",
+"access": "public",
+"score": 65.0
+},
+{
+"name": "PGA West (Stadium)",
+"dest": "palm-springs",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "PGA West (Nicklaus Tournament)",
+"dest": "palm-springs",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "The Quarry at La Quinta",
+"dest": "palm-springs",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "La Quinta Resort (Mountain)",
+"dest": "palm-springs",
+"access": "resort",
+"score": 79.0
+},
+{
+"name": "SilverRock Resort",
+"dest": "palm-springs",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Desert Willow (Firecliff)",
+"dest": "palm-springs",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Indian Wells Golf Resort (Celebrity)",
+"dest": "palm-springs",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Classic Club",
+"dest": "palm-springs",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Escena Golf Club",
+"dest": "palm-springs",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Tahquitz Creek (Legend)",
+"dest": "palm-springs",
+"access": "public",
+"score": 64.0
+},
+{
+"name": "Riviera Country Club",
+"dest": "los-angeles",
+"access": "private",
+"score": 96.0
+},
+{
+"name": "Los Angeles Country Club (North)",
+"dest": "los-angeles",
+"access": "private",
+"score": 95.0
+},
+{
+"name": "Bel-Air Country Club",
+"dest": "los-angeles",
+"access": "private",
+"score": 89.0
+},
+{
+"name": "Rustic Canyon Golf Course",
+"dest": "los-angeles",
+"access": "public",
+"score": 81.0
+},
+{
+"name": "Pelican Hill (South)",
+"dest": "los-angeles",
+"access": "resort",
+"score": 83.0
+},
+{
+"name": "Pelican Hill (North)",
+"dest": "los-angeles",
+"access": "resort",
+"score": 79.0
+},
+{
+"name": "Monarch Beach Golf Links",
+"dest": "los-angeles",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "Trump National Los Angeles",
+"dest": "los-angeles",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Oak Quarry Golf Club",
+"dest": "los-angeles",
+"access": "public",
+"score": 69.0
+},
+{
+"name": "Tijeras Creek Golf Club",
+"dest": "los-angeles",
+"access": "public",
+"score": 64.0
+},
+{
+"name": "The Olympic Club (Lake)",
+"dest": "bay-area",
+"access": "private",
+"score": 94.0
+},
+{
+"name": "San Francisco Golf Club",
+"dest": "bay-area",
+"access": "private",
+"score": 95.0
+},
+{
+"name": "Harding Park Golf Course",
+"dest": "bay-area",
+"access": "public",
+"score": 82.0
+},
+{
+"name": "CordeValle Golf Club",
+"dest": "bay-area",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "The Course at Wente Vineyards",
+"dest": "bay-area",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Half Moon Bay (Ocean)",
+"dest": "bay-area",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Half Moon Bay (Old Course)",
+"dest": "bay-area",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Callippe Preserve Golf Course",
+"dest": "bay-area",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Poppy Ridge Golf Course",
+"dest": "bay-area",
+"access": "public",
+"score": 67.0
+},
+{
+"name": "Chardonnay Golf Club",
+"dest": "napa-sonoma",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Silverado Resort (North)",
+"dest": "napa-sonoma",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Sonoma Golf Club",
+"dest": "napa-sonoma",
+"access": "resort",
+"score": 79.0
+},
+{
+"name": "Mayacama Golf Club",
+"dest": "napa-sonoma",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "Eagle Vines Vineyards Golf Club",
+"dest": "napa-sonoma",
+"access": "public",
+"score": 65.0
+},
+{
+"name": "La Purisima Golf Course",
+"dest": "santa-barbara",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Sandpiper Golf Club",
+"dest": "santa-barbara",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Alisal Ranch Course",
+"dest": "santa-barbara",
+"access": "resort",
+"score": 70.0
+},
+{
+"name": "Hunter Ranch Golf Course",
+"dest": "santa-barbara",
+"access": "public",
+"score": 69.0
+},
+{
+"name": "Monarch Dunes (Old Course)",
+"dest": "santa-barbara",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Winchester Country Club",
+"dest": "sacramento",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Whitney Oaks Golf Club",
+"dest": "sacramento",
+"access": "public",
+"score": 64.0
+},
+{
+"name": "Teal Bend Golf Club",
+"dest": "sacramento",
+"access": "public",
+"score": 63.0
+},
+{
+"name": "Saddle Creek Resort",
+"dest": "sacramento",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Greenhorn Creek Resort",
+"dest": "sacramento",
+"access": "resort",
+"score": 66.0
+},
+{
+"name": "Chambers Bay",
+"dest": "seattle",
+"access": "public",
+"score": 87.0
+},
+{
+"name": "Aldarra Golf Club",
+"dest": "seattle",
+"access": "private",
+"score": 82.0
+},
+{
+"name": "Sahalee Country Club",
+"dest": "seattle",
+"access": "private",
+"score": 86.0
+},
+{
+"name": "The Home Course",
+"dest": "seattle",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Washington National Golf Club",
+"dest": "seattle",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Trophy Lake Golf & Casting",
+"dest": "seattle",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Salish Cliffs Golf Club",
+"dest": "seattle",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Gold Mountain (Olympic)",
+"dest": "seattle",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Gamble Sands",
+"dest": "brewster-wa",
+"access": "resort",
+"score": 90.0
+},
+{
+"name": "Quicksands at Gamble Sands",
+"dest": "brewster-wa",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Scarecrow at Gamble Sands",
+"dest": "brewster-wa",
+"access": "resort",
+"score": 85.0
+},
+{
+"name": "Wine Valley Golf Club",
+"dest": "walla-walla",
+"access": "public",
+"score": 82.0
+},
+{
+"name": "Circling Raven Golf Club",
+"dest": "spokane",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "The Coeur d'Alene Resort Golf Course",
+"dest": "spokane",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Palouse Ridge Golf Club",
+"dest": "spokane",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Indian Canyon Golf Course",
+"dest": "spokane",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Pronghorn (Nicklaus)",
+"dest": "bend",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "Pronghorn (Fazio)",
+"dest": "bend",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "Tetherow Golf Club",
+"dest": "bend",
+"access": "resort",
+"score": 81.0
+},
+{
+"name": "Crosswater Club at Sunriver",
+"dest": "bend",
+"access": "resort",
+"score": 83.0
+},
+{
+"name": "Sunriver Resort (Meadows)",
+"dest": "bend",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "Brasada Ranch Golf Course",
+"dest": "bend",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Black Butte Ranch (Big Meadow)",
+"dest": "bend",
+"access": "resort",
+"score": 71.0
+},
+{
+"name": "Widgi Creek Golf Club",
+"dest": "bend",
+"access": "public",
+"score": 67.0
+},
+{
+"name": "Pumpkin Ridge (Ghost Creek)",
+"dest": "portland",
+"access": "public",
+"score": 80.0
+},
+{
+"name": "The Reserve Vineyards (South)",
+"dest": "portland",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Langdon Farms Golf Club",
+"dest": "portland",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Oregon Golf Club",
+"dest": "portland",
+"access": "private",
+"score": 78.0
+},
+{
+"name": "Shadow Glen Golf Course",
+"dest": "portland",
+"access": "public",
+"score": 62.0
+},
+{
+"name": "Wolf Creek Golf Club",
+"dest": "mesquite-nv",
+"access": "public",
+"score": 83.0
+},
+{
+"name": "Conestoga Golf Club",
+"dest": "mesquite-nv",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Falcon Ridge Golf Course",
+"dest": "mesquite-nv",
+"access": "public",
+"score": 66.0
+},
+{
+"name": "Shadow Creek",
+"dest": "las-vegas",
+"access": "resort",
+"score": 92.0
+},
+{
+"name": "Wynn Golf Club",
+"dest": "las-vegas",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Cascata",
+"dest": "las-vegas",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "Southern Highlands Golf Club",
+"dest": "las-vegas",
+"access": "private",
+"score": 86.0
+},
+{
+"name": "Paiute Golf Resort (Snow Mountain)",
+"dest": "las-vegas",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Paiute Golf Resort (Wolf)",
+"dest": "las-vegas",
+"access": "public",
+"score": 77.0
+},
+{
+"name": "Bali Hai Golf Club",
+"dest": "las-vegas",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Rio Secco Golf Club",
+"dest": "las-vegas",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Reflection Bay Golf Club",
+"dest": "las-vegas",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Bear's Best Las Vegas",
+"dest": "las-vegas",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Edgewood Tahoe Golf Course",
+"dest": "reno-tahoe",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "Coyote Moon Golf Course",
+"dest": "reno-tahoe",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Old Greenwood",
+"dest": "reno-tahoe",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Grays Crossing",
+"dest": "reno-tahoe",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Genoa Lakes Golf Club (Resort)",
+"dest": "reno-tahoe",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Somersett Golf & Country Club",
+"dest": "reno-tahoe",
+"access": "private",
+"score": 72.0
+},
+{
+"name": "Black Desert Resort",
+"dest": "st-george",
+"access": "resort",
+"score": 87.0
+},
+{
+"name": "Sand Hollow Resort (Championship)",
+"dest": "st-george",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "Coral Canyon Golf Course",
+"dest": "st-george",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Entrada at Snow Canyon",
+"dest": "st-george",
+"access": "private",
+"score": 78.0
+},
+{
+"name": "Sky Mountain Golf Course",
+"dest": "st-george",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Victory Ranch Club",
+"dest": "salt-lake",
+"access": "private",
+"score": 84.0
+},
+{
+"name": "Red Ledges (Jack Nicklaus)",
+"dest": "salt-lake",
+"access": "private",
+"score": 82.0
+},
+{
+"name": "Soldier Hollow (Gold)",
+"dest": "salt-lake",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Wasatch Mountain (Mountain)",
+"dest": "salt-lake",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Talons Cove Golf Club",
+"dest": "salt-lake",
+"access": "public",
+"score": 69.0
+},
+{
+"name": "Glenwild Golf Club",
+"dest": "salt-lake",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "Promontory (Pete Dye Canyon)",
+"dest": "salt-lake",
+"access": "private",
+"score": 80.0
+},
+{
+"name": "Falcon Crest Golf Club",
+"dest": "boise",
+"access": "public",
+"score": 64.0
+},
+{
+"name": "Osprey Meadows at Tamarack",
+"dest": "boise",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "BanBury Golf Course",
+"dest": "boise",
+"access": "public",
+"score": 65.0
+},
+{
+"name": "The Idaho Club",
+"dest": "boise",
+"access": "private",
+"score": 74.0
+},
+{
+"name": "Sun Valley Resort (Trail Creek)",
+"dest": "sun-valley",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Bigwood Golf Course",
+"dest": "sun-valley",
+"access": "public",
+"score": 63.0
+},
+{
+"name": "Valley Club",
+"dest": "sun-valley",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Big Sky Resort Golf Course",
+"dest": "bozeman",
+"access": "resort",
+"score": 70.0
+},
+{
+"name": "Riverside Country Club",
+"dest": "bozeman",
+"access": "private",
+"score": 72.0
+},
+{
+"name": "Black Bull Golf Club",
+"dest": "bozeman",
+"access": "private",
+"score": 79.0
+},
+{
+"name": "Old Works Golf Course",
+"dest": "bozeman",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Wilderness Club",
+"dest": "whitefish",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "Whitefish Lake Golf Club (North)",
+"dest": "whitefish",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Iron Horse Golf Club",
+"dest": "whitefish",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "Jackson Hole Golf & Tennis",
+"dest": "jackson-hole",
+"access": "public",
+"score": 79.0
+},
+{
+"name": "Teton Pines Country Club",
+"dest": "jackson-hole",
+"access": "semi",
+"score": 76.0
+},
+{
+"name": "Snake River Sporting Club",
+"dest": "jackson-hole",
+"access": "private",
+"score": 81.0
+},
+{
+"name": "3 Creek Ranch Golf Club",
+"dest": "jackson-hole",
+"access": "private",
+"score": 83.0
+}
+]

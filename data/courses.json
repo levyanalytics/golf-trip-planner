@@ -1,0 +1,6236 @@
+{
+ "$schema": "golf-course-ranking/v1",
+ "methodology": "Composite quality score (0-100) curated from public architectural and playability consensus. NOT a reproduction of any single publisher's ranking. Replaceable via the RankingProvider interface.",
+ "universeSize": 900,
+ "enumerated": 622,
+ "note": "universeSize declares the full ranked population the quality floor is computed against. Courses below the enumerated set are excluded by rank and carry no records.",
+ "courses": [
+  {
+   "id": "augusta-national-golf-club-augusta",
+   "name": "Augusta National Golf Club",
+   "destinationId": "augusta",
+   "access": "private",
+   "score": 99.5,
+   "rank": 1,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "cypress-point-club-monterey",
+   "name": "Cypress Point Club",
+   "destinationId": "monterey",
+   "access": "private",
+   "score": 99.0,
+   "rank": 2,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pine-valley-golf-club-philadelphia",
+   "name": "Pine Valley Golf Club",
+   "destinationId": "philadelphia",
+   "access": "private",
+   "score": 99.0,
+   "rank": 3,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pacific-dunes-bandon",
+   "name": "Pacific Dunes",
+   "destinationId": "bandon",
+   "access": "resort",
+   "score": 98.5,
+   "rank": 4,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "fishers-island-club-connecticut",
+   "name": "Fishers Island Club",
+   "destinationId": "connecticut",
+   "access": "private",
+   "score": 98.0,
+   "rank": 5,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sand-hills-golf-club-mullen-ne",
+   "name": "Sand Hills Golf Club",
+   "destinationId": "mullen-ne",
+   "access": "private",
+   "score": 98.0,
+   "rank": 6,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "shinnecock-hills-golf-club-long-island",
+   "name": "Shinnecock Hills Golf Club",
+   "destinationId": "long-island",
+   "access": "private",
+   "score": 98.0,
+   "rank": 7,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pebble-beach-golf-links-monterey",
+   "name": "Pebble Beach Golf Links",
+   "destinationId": "monterey",
+   "access": "resort",
+   "score": 97.5,
+   "rank": 8,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bandon-dunes-bandon",
+   "name": "Bandon Dunes",
+   "destinationId": "bandon",
+   "access": "resort",
+   "score": 97.0,
+   "rank": 9,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "chicago-golf-club-chicago",
+   "name": "Chicago Golf Club",
+   "destinationId": "chicago",
+   "access": "private",
+   "score": 97.0,
+   "rank": 10,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "national-golf-links-of-america-long-island",
+   "name": "National Golf Links of America",
+   "destinationId": "long-island",
+   "access": "private",
+   "score": 97.0,
+   "rank": 11,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "oakmont-country-club-pittsburgh",
+   "name": "Oakmont Country Club",
+   "destinationId": "pittsburgh",
+   "access": "private",
+   "score": 97.0,
+   "rank": 12,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pinehurst-no-2-pinehurst",
+   "name": "Pinehurst No. 2",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 96.5,
+   "rank": 13,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "merion-golf-club-east-philadelphia",
+   "name": "Merion Golf Club (East)",
+   "destinationId": "philadelphia",
+   "access": "private",
+   "score": 96.0,
+   "rank": 14,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "riviera-country-club-los-angeles",
+   "name": "Riviera Country Club",
+   "destinationId": "los-angeles",
+   "access": "private",
+   "score": 96.0,
+   "rank": 15,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "seminole-golf-club-palm-beach",
+   "name": "Seminole Golf Club",
+   "destinationId": "palm-beach",
+   "access": "private",
+   "score": 96.0,
+   "rank": 16,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "whistling-straits-straits-kohler",
+   "name": "Whistling Straits (Straits)",
+   "destinationId": "kohler",
+   "access": "resort",
+   "score": 96.0,
+   "rank": 17,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "winged-foot-golf-club-west-new-york",
+   "name": "Winged Foot Golf Club (West)",
+   "destinationId": "new-york",
+   "access": "private",
+   "score": 96.0,
+   "rank": 18,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "old-macdonald-bandon",
+   "name": "Old Macdonald",
+   "destinationId": "bandon",
+   "access": "resort",
+   "score": 95.5,
+   "rank": 19,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "crystal-downs-country-club-traverse-city",
+   "name": "Crystal Downs Country Club",
+   "destinationId": "traverse-city",
+   "access": "private",
+   "score": 95.0,
+   "rank": 20,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "friar-s-head-long-island",
+   "name": "Friar's Head",
+   "destinationId": "long-island",
+   "access": "private",
+   "score": 95.0,
+   "rank": 21,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "los-angeles-country-club-north-los-angeles",
+   "name": "Los Angeles Country Club (North)",
+   "destinationId": "los-angeles",
+   "access": "private",
+   "score": 95.0,
+   "rank": 22,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "ocean-course-at-kiawah-island-charleston",
+   "name": "Ocean Course at Kiawah Island",
+   "destinationId": "charleston",
+   "access": "resort",
+   "score": 95.0,
+   "rank": 23,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "prairie-dunes-country-club-kansas-city",
+   "name": "Prairie Dunes Country Club",
+   "destinationId": "kansas-city",
+   "access": "private",
+   "score": 95.0,
+   "rank": 24,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "san-francisco-golf-club-bay-area",
+   "name": "San Francisco Golf Club",
+   "destinationId": "bay-area",
+   "access": "private",
+   "score": 95.0,
+   "rank": 25,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "bandon-trails-bandon",
+   "name": "Bandon Trails",
+   "destinationId": "bandon",
+   "access": "resort",
+   "score": 94.0,
+   "rank": 26,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bethpage-state-park-black-long-island",
+   "name": "Bethpage State Park (Black)",
+   "destinationId": "long-island",
+   "access": "public",
+   "score": 94.0,
+   "rank": 27,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "muirfield-village-golf-club-columbus-oh",
+   "name": "Muirfield Village Golf Club",
+   "destinationId": "columbus-oh",
+   "access": "private",
+   "score": 94.0,
+   "rank": 28,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "streamsong-red-streamsong",
+   "name": "Streamsong (Red)",
+   "destinationId": "streamsong",
+   "access": "resort",
+   "score": 94.0,
+   "rank": 29,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-country-club-brookline-boston",
+   "name": "The Country Club (Brookline)",
+   "destinationId": "boston",
+   "access": "private",
+   "score": 94.0,
+   "rank": 30,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-lido-sand-valley",
+   "name": "The Lido",
+   "destinationId": "sand-valley",
+   "access": "resort",
+   "score": 94.0,
+   "rank": 31,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-olympic-club-lake-bay-area",
+   "name": "The Olympic Club (Lake)",
+   "destinationId": "bay-area",
+   "access": "private",
+   "score": 94.0,
+   "rank": 32,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "ballyneal-golf-club-denver",
+   "name": "Ballyneal Golf Club",
+   "destinationId": "denver",
+   "access": "private",
+   "score": 93.0,
+   "rank": 33,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "tpc-sawgrass-stadium-jacksonville",
+   "name": "TPC Sawgrass (Stadium)",
+   "destinationId": "jacksonville",
+   "access": "resort",
+   "score": 93.0,
+   "rank": 34,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pasatiempo-golf-club-monterey",
+   "name": "Pasatiempo Golf Club",
+   "destinationId": "monterey",
+   "access": "semi",
+   "score": 92.5,
+   "rank": 35,
+   "booking": "phone",
+   "bookingNote": "Call the club directly. Access can depend on a member or hotel-guest connection."
+  },
+  {
+   "id": "baltusrol-golf-club-lower-new-york",
+   "name": "Baltusrol Golf Club (Lower)",
+   "destinationId": "new-york",
+   "access": "private",
+   "score": 92.0,
+   "rank": 36,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sand-valley-sand-valley",
+   "name": "Sand Valley",
+   "destinationId": "sand-valley",
+   "access": "resort",
+   "score": 92.0,
+   "rank": 37,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "shadow-creek-las-vegas",
+   "name": "Shadow Creek",
+   "destinationId": "las-vegas",
+   "access": "resort",
+   "score": 92.0,
+   "rank": 38,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sheep-ranch-bandon",
+   "name": "Sheep Ranch",
+   "destinationId": "bandon",
+   "access": "resort",
+   "score": 92.0,
+   "rank": 39,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "streamsong-blue-streamsong",
+   "name": "Streamsong (Blue)",
+   "destinationId": "streamsong",
+   "access": "resort",
+   "score": 92.0,
+   "rank": 40,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-golf-club-columbus-oh",
+   "name": "The Golf Club",
+   "destinationId": "columbus-oh",
+   "access": "private",
+   "score": 92.0,
+   "rank": 41,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-honors-course-chattanooga",
+   "name": "The Honors Course",
+   "destinationId": "chattanooga",
+   "access": "private",
+   "score": 92.0,
+   "rank": 42,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "arcadia-bluffs-bluffs-traverse-city",
+   "name": "Arcadia Bluffs (Bluffs)",
+   "destinationId": "traverse-city",
+   "access": "public",
+   "score": 91.0,
+   "rank": 43,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "camargo-club-cincinnati",
+   "name": "Camargo Club",
+   "destinationId": "cincinnati",
+   "access": "private",
+   "score": 91.0,
+   "rank": 44,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "mammoth-dunes-sand-valley",
+   "name": "Mammoth Dunes",
+   "destinationId": "sand-valley",
+   "access": "resort",
+   "score": 91.0,
+   "rank": 45,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "medinah-country-club-no-3-chicago",
+   "name": "Medinah Country Club (No. 3)",
+   "destinationId": "chicago",
+   "access": "private",
+   "score": 91.0,
+   "rank": 46,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "oak-hill-country-club-east-finger-lakes",
+   "name": "Oak Hill Country Club (East)",
+   "destinationId": "finger-lakes",
+   "access": "private",
+   "score": 91.0,
+   "rank": 47,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "quail-hollow-club-charlotte",
+   "name": "Quail Hollow Club",
+   "destinationId": "charlotte",
+   "access": "private",
+   "score": 91.0,
+   "rank": 48,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sebonack-golf-club-long-island",
+   "name": "Sebonack Golf Club",
+   "destinationId": "long-island",
+   "access": "private",
+   "score": 91.0,
+   "rank": 49,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "somerset-hills-country-club-new-york",
+   "name": "Somerset Hills Country Club",
+   "destinationId": "new-york",
+   "access": "private",
+   "score": 91.0,
+   "rank": 50,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "spyglass-hill-golf-course-monterey",
+   "name": "Spyglass Hill Golf Course",
+   "destinationId": "monterey",
+   "access": "resort",
+   "score": 91.0,
+   "rank": 51,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "yeamans-hall-club-charleston",
+   "name": "Yeamans Hall Club",
+   "destinationId": "charleston",
+   "access": "private",
+   "score": 91.0,
+   "rank": 52,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "blackwolf-run-river-kohler",
+   "name": "Blackwolf Run (River)",
+   "destinationId": "kohler",
+   "access": "resort",
+   "score": 90.0,
+   "rank": 53,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "calusa-pines-golf-club-naples",
+   "name": "Calusa Pines Golf Club",
+   "destinationId": "naples",
+   "access": "private",
+   "score": 90.0,
+   "rank": 54,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "cassique-at-kiawah-island-club-charleston",
+   "name": "Cassique at Kiawah Island Club",
+   "destinationId": "charleston",
+   "access": "private",
+   "score": 90.0,
+   "rank": 55,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "dallas-national-golf-club-dallas",
+   "name": "Dallas National Golf Club",
+   "destinationId": "dallas",
+   "access": "private",
+   "score": 90.0,
+   "rank": 56,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "east-lake-golf-club-atlanta",
+   "name": "East Lake Golf Club",
+   "destinationId": "atlanta",
+   "access": "private",
+   "score": 90.0,
+   "rank": 57,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "gamble-sands-brewster-wa",
+   "name": "Gamble Sands",
+   "destinationId": "brewster-wa",
+   "access": "resort",
+   "score": 90.0,
+   "rank": 58,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "garden-city-golf-club-long-island",
+   "name": "Garden City Golf Club",
+   "destinationId": "long-island",
+   "access": "private",
+   "score": 90.0,
+   "rank": 59,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "harbour-town-golf-links-hilton-head",
+   "name": "Harbour Town Golf Links",
+   "destinationId": "hilton-head",
+   "access": "resort",
+   "score": 90.0,
+   "rank": 60,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "kapalua-plantation-maui",
+   "name": "Kapalua (Plantation)",
+   "destinationId": "maui",
+   "access": "resort",
+   "score": 90.0,
+   "rank": 61,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "monterey-peninsula-cc-shore-monterey",
+   "name": "Monterey Peninsula CC (Shore)",
+   "destinationId": "monterey",
+   "access": "private",
+   "score": 90.0,
+   "rank": 62,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "myopia-hunt-club-boston",
+   "name": "Myopia Hunt Club",
+   "destinationId": "boston",
+   "access": "private",
+   "score": 90.0,
+   "rank": 63,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "victoria-national-golf-club-indianapolis",
+   "name": "Victoria National Golf Club",
+   "destinationId": "indianapolis",
+   "access": "private",
+   "score": 90.0,
+   "rank": 64,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "aronimink-golf-club-philadelphia",
+   "name": "Aronimink Golf Club",
+   "destinationId": "philadelphia",
+   "access": "private",
+   "score": 89.0,
+   "rank": 65,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "bel-air-country-club-los-angeles",
+   "name": "Bel-Air Country Club",
+   "destinationId": "los-angeles",
+   "access": "private",
+   "score": 89.0,
+   "rank": 66,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "colorado-golf-club-denver",
+   "name": "Colorado Golf Club",
+   "destinationId": "denver",
+   "access": "private",
+   "score": 89.0,
+   "rank": 67,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "erin-hills-madison-wi",
+   "name": "Erin Hills",
+   "destinationId": "madison-wi",
+   "access": "resort",
+   "score": 89.0,
+   "rank": 68,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "hazeltine-national-golf-club-minneapolis",
+   "name": "Hazeltine National Golf Club",
+   "destinationId": "minneapolis",
+   "access": "private",
+   "score": 89.0,
+   "rank": 69,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "kingsley-club-traverse-city",
+   "name": "Kingsley Club",
+   "destinationId": "traverse-city",
+   "access": "private",
+   "score": 89.0,
+   "rank": 70,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "maidstone-club-long-island",
+   "name": "Maidstone Club",
+   "destinationId": "long-island",
+   "access": "private",
+   "score": 89.0,
+   "rank": 71,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "newport-country-club-newport-ri",
+   "name": "Newport Country Club",
+   "destinationId": "newport-ri",
+   "access": "private",
+   "score": 89.0,
+   "rank": 72,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "old-sandwich-golf-club-boston",
+   "name": "Old Sandwich Golf Club",
+   "destinationId": "boston",
+   "access": "private",
+   "score": 89.0,
+   "rank": 73,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "old-town-club-raleigh",
+   "name": "Old Town Club",
+   "destinationId": "raleigh",
+   "access": "private",
+   "score": 89.0,
+   "rank": 74,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "peachtree-golf-club-atlanta",
+   "name": "Peachtree Golf Club",
+   "destinationId": "atlanta",
+   "access": "private",
+   "score": 89.0,
+   "rank": 75,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "quaker-ridge-golf-club-new-york",
+   "name": "Quaker Ridge Golf Club",
+   "destinationId": "new-york",
+   "access": "private",
+   "score": 89.0,
+   "rank": 76,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sea-island-seaside-sea-island",
+   "name": "Sea Island (Seaside)",
+   "destinationId": "sea-island",
+   "access": "resort",
+   "score": 89.0,
+   "rank": 77,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sedge-valley-sand-valley",
+   "name": "Sedge Valley",
+   "destinationId": "sand-valley",
+   "access": "resort",
+   "score": 89.0,
+   "rank": 78,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "streamsong-black-streamsong",
+   "name": "Streamsong (Black)",
+   "destinationId": "streamsong",
+   "access": "resort",
+   "score": 89.0,
+   "rank": 79,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "charlotte-country-club-charlotte",
+   "name": "Charlotte Country Club",
+   "destinationId": "charlotte",
+   "access": "private",
+   "score": 88.0,
+   "rank": 80,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "cherry-hills-country-club-denver",
+   "name": "Cherry Hills Country Club",
+   "destinationId": "denver",
+   "access": "private",
+   "score": 88.0,
+   "rank": 81,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "colonial-country-club-dallas",
+   "name": "Colonial Country Club",
+   "destinationId": "dallas",
+   "access": "private",
+   "score": 88.0,
+   "rank": 82,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "crooked-stick-golf-club-indianapolis",
+   "name": "Crooked Stick Golf Club",
+   "destinationId": "indianapolis",
+   "access": "private",
+   "score": 88.0,
+   "rank": 83,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "dismal-river-white-mullen-ne",
+   "name": "Dismal River (White)",
+   "destinationId": "mullen-ne",
+   "access": "private",
+   "score": 88.0,
+   "rank": 84,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "eastward-ho-country-club-cape-cod",
+   "name": "Eastward Ho! Country Club",
+   "destinationId": "cape-cod",
+   "access": "private",
+   "score": 88.0,
+   "rank": 85,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "fallen-oak-biloxi",
+   "name": "Fallen Oak",
+   "destinationId": "biloxi",
+   "access": "resort",
+   "score": 88.0,
+   "rank": 86,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "forest-dunes-gaylord",
+   "name": "Forest Dunes",
+   "destinationId": "gaylord",
+   "access": "resort",
+   "score": 88.0,
+   "rank": 87,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "french-lick-pete-dye-course-french-lick",
+   "name": "French Lick (Pete Dye Course)",
+   "destinationId": "french-lick",
+   "access": "resort",
+   "score": 88.0,
+   "rank": 88,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "landmand-golf-club-omaha",
+   "name": "Landmand Golf Club",
+   "destinationId": "omaha",
+   "access": "public",
+   "score": 88.0,
+   "rank": 89,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "mauna-kea-golf-course-big-island",
+   "name": "Mauna Kea Golf Course",
+   "destinationId": "big-island",
+   "access": "resort",
+   "score": 88.0,
+   "rank": 90,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "olympia-fields-north-chicago",
+   "name": "Olympia Fields (North)",
+   "destinationId": "chicago",
+   "access": "private",
+   "score": 88.0,
+   "rank": 91,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "ozarks-national-branson",
+   "name": "Ozarks National",
+   "destinationId": "branson",
+   "access": "resort",
+   "score": 88.0,
+   "rank": 92,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pinehurst-no-10-pinehurst",
+   "name": "Pinehurst No. 10",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 88.0,
+   "rank": 93,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "ridgewood-country-club-new-york",
+   "name": "Ridgewood Country Club",
+   "destinationId": "new-york",
+   "access": "private",
+   "score": 88.0,
+   "rank": 94,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "scioto-country-club-columbus-oh",
+   "name": "Scioto Country Club",
+   "destinationId": "columbus-oh",
+   "access": "private",
+   "score": 88.0,
+   "rank": 95,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "shoal-creek-birmingham",
+   "name": "Shoal Creek",
+   "destinationId": "birmingham",
+   "access": "private",
+   "score": 88.0,
+   "rank": 96,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sleepy-hollow-country-club-hudson-valley",
+   "name": "Sleepy Hollow Country Club",
+   "destinationId": "hudson-valley",
+   "access": "private",
+   "score": 88.0,
+   "rank": 97,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sutton-bay-black-hills",
+   "name": "Sutton Bay",
+   "destinationId": "black-hills",
+   "access": "private",
+   "score": 88.0,
+   "rank": 98,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-golf-club-of-tennessee-nashville",
+   "name": "The Golf Club of Tennessee",
+   "destinationId": "nashville",
+   "access": "private",
+   "score": 88.0,
+   "rank": 99,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-greenbrier-old-white-white-sulphur",
+   "name": "The Greenbrier (Old White)",
+   "destinationId": "white-sulphur",
+   "access": "resort",
+   "score": 88.0,
+   "rank": 100,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-quarry-at-la-quinta-palm-springs",
+   "name": "The Quarry at La Quinta",
+   "destinationId": "palm-springs",
+   "access": "private",
+   "score": 88.0,
+   "rank": 101,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-river-course-at-kiawah-island-club-charleston",
+   "name": "The River Course at Kiawah Island Club",
+   "destinationId": "charleston",
+   "access": "private",
+   "score": 88.0,
+   "rank": 102,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "tobacco-road-golf-club-pinehurst",
+   "name": "Tobacco Road Golf Club",
+   "destinationId": "pinehurst",
+   "access": "public",
+   "score": 88.0,
+   "rank": 103,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "torrey-pines-south-san-diego",
+   "name": "Torrey Pines (South)",
+   "destinationId": "san-diego",
+   "access": "public",
+   "score": 88.0,
+   "rank": 104,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "valhalla-golf-club-louisville",
+   "name": "Valhalla Golf Club",
+   "destinationId": "louisville",
+   "access": "private",
+   "score": 88.0,
+   "rank": 105,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "whispering-pines-golf-club-houston",
+   "name": "Whispering Pines Golf Club",
+   "destinationId": "houston",
+   "access": "private",
+   "score": 88.0,
+   "rank": 106,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "winged-foot-golf-club-east-new-york",
+   "name": "Winged Foot Golf Club (East)",
+   "destinationId": "new-york",
+   "access": "private",
+   "score": 88.0,
+   "rank": 107,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "yale-golf-course-connecticut",
+   "name": "Yale Golf Course",
+   "destinationId": "connecticut",
+   "access": "public",
+   "score": 88.0,
+   "rank": 108,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "bellerive-country-club-st-louis",
+   "name": "Bellerive Country Club",
+   "destinationId": "st-louis",
+   "access": "private",
+   "score": 87.0,
+   "rank": 109,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "black-desert-resort-st-george",
+   "name": "Black Desert Resort",
+   "destinationId": "st-george",
+   "access": "resort",
+   "score": 87.0,
+   "rank": 110,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "chambers-bay-seattle",
+   "name": "Chambers Bay",
+   "destinationId": "seattle",
+   "access": "public",
+   "score": 87.0,
+   "rank": 111,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "dormie-club-pinehurst",
+   "name": "Dormie Club",
+   "destinationId": "pinehurst",
+   "access": "private",
+   "score": 87.0,
+   "rank": 112,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "galloway-national-golf-club-atlantic-city",
+   "name": "Galloway National Golf Club",
+   "destinationId": "atlantic-city",
+   "access": "private",
+   "score": 87.0,
+   "rank": 113,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "interlachen-country-club-minneapolis",
+   "name": "Interlachen Country Club",
+   "destinationId": "minneapolis",
+   "access": "private",
+   "score": 87.0,
+   "rank": 114,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "jupiter-hills-club-hills-palm-beach",
+   "name": "Jupiter Hills Club (Hills)",
+   "destinationId": "palm-beach",
+   "access": "private",
+   "score": 87.0,
+   "rank": 115,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "lake-nona-golf-country-club-orlando",
+   "name": "Lake Nona Golf & Country Club",
+   "destinationId": "orlando",
+   "access": "private",
+   "score": 87.0,
+   "rank": 116,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "manele-golf-course-lanai",
+   "name": "Manele Golf Course",
+   "destinationId": "lanai",
+   "access": "resort",
+   "score": 87.0,
+   "rank": 117,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pga-frisco-fields-ranch-east-dallas",
+   "name": "PGA Frisco (Fields Ranch East)",
+   "destinationId": "dallas",
+   "access": "resort",
+   "score": 87.0,
+   "rank": 118,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pinehurst-no-4-pinehurst",
+   "name": "Pinehurst No. 4",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 87.0,
+   "rank": 119,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-broadmoor-east-colorado-springs",
+   "name": "The Broadmoor (East)",
+   "destinationId": "colorado-springs",
+   "access": "resort",
+   "score": 87.0,
+   "rank": 120,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-ocean-forest-golf-club-sea-island",
+   "name": "The Ocean Forest Golf Club",
+   "destinationId": "sea-island",
+   "access": "private",
+   "score": 87.0,
+   "rank": 121,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-prairie-club-dunes-valentine-ne",
+   "name": "The Prairie Club (Dunes)",
+   "destinationId": "valentine-ne",
+   "access": "resort",
+   "score": 87.0,
+   "rank": 122,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "world-woods-pine-barrens-tampa",
+   "name": "World Woods (Pine Barrens)",
+   "destinationId": "tampa",
+   "access": "resort",
+   "score": 87.0,
+   "rank": 123,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "austin-golf-club-austin",
+   "name": "Austin Golf Club",
+   "destinationId": "austin",
+   "access": "private",
+   "score": 86.0,
+   "rank": 124,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "bay-harbor-golf-club-links-quarry-harbor-springs",
+   "name": "Bay Harbor Golf Club (Links/Quarry)",
+   "destinationId": "harbor-springs",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 125,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bluejack-national-houston",
+   "name": "Bluejack National",
+   "destinationId": "houston",
+   "access": "private",
+   "score": 86.0,
+   "rank": 126,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "cabot-citrus-farms-karoo-tampa",
+   "name": "Cabot Citrus Farms (Karoo)",
+   "destinationId": "tampa",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 127,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "colleton-river-club-dye-hilton-head",
+   "name": "Colleton River Club (Dye)",
+   "destinationId": "hilton-head",
+   "access": "private",
+   "score": 86.0,
+   "rank": 128,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "ekwanok-country-club-vermont",
+   "name": "Ekwanok Country Club",
+   "destinationId": "vermont",
+   "access": "private",
+   "score": 86.0,
+   "rank": 129,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "essex-county-club-boston",
+   "name": "Essex County Club",
+   "destinationId": "boston",
+   "access": "private",
+   "score": 86.0,
+   "rank": 130,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "firestone-country-club-south-cleveland",
+   "name": "Firestone Country Club (South)",
+   "destinationId": "cleveland",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 131,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "fox-chapel-golf-club-pittsburgh",
+   "name": "Fox Chapel Golf Club",
+   "destinationId": "pittsburgh",
+   "access": "private",
+   "score": 86.0,
+   "rank": 132,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "linville-golf-club-asheville",
+   "name": "Linville Golf Club",
+   "destinationId": "asheville",
+   "access": "private",
+   "score": 86.0,
+   "rank": 133,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "mossy-oak-golf-club-west-point-ms",
+   "name": "Mossy Oak Golf Club",
+   "destinationId": "west-point-ms",
+   "access": "public",
+   "score": 86.0,
+   "rank": 134,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "naples-national-golf-club-naples",
+   "name": "Naples National Golf Club",
+   "destinationId": "naples",
+   "access": "private",
+   "score": 86.0,
+   "rank": 135,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pga-west-stadium-palm-springs",
+   "name": "PGA West (Stadium)",
+   "destinationId": "palm-springs",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 136,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "payne-s-valley-branson",
+   "name": "Payne's Valley",
+   "destinationId": "branson",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 137,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "philadelphia-cricket-club-wissahickon-philadelphia",
+   "name": "Philadelphia Cricket Club (Wissahickon)",
+   "destinationId": "philadelphia",
+   "access": "private",
+   "score": 86.0,
+   "rank": 138,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pine-needles-lodge-golf-club-pinehurst",
+   "name": "Pine Needles Lodge & Golf Club",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 139,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pronghorn-nicklaus-bend",
+   "name": "Pronghorn (Nicklaus)",
+   "destinationId": "bend",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 140,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "rich-harvest-farms-chicago",
+   "name": "Rich Harvest Farms",
+   "destinationId": "chicago",
+   "access": "private",
+   "score": 86.0,
+   "rank": 141,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sahalee-country-club-seattle",
+   "name": "Sahalee Country Club",
+   "destinationId": "seattle",
+   "access": "private",
+   "score": 86.0,
+   "rank": 142,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "southern-highlands-golf-club-las-vegas",
+   "name": "Southern Highlands Golf Club",
+   "destinationId": "las-vegas",
+   "access": "private",
+   "score": 86.0,
+   "rank": 143,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sweetens-cove-golf-club-chattanooga",
+   "name": "Sweetens Cove Golf Club",
+   "destinationId": "chattanooga",
+   "access": "public",
+   "score": 86.0,
+   "rank": 144,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-omni-homestead-cascades-hot-springs-va",
+   "name": "The Omni Homestead (Cascades)",
+   "destinationId": "hot-springs-va",
+   "access": "resort",
+   "score": 86.0,
+   "rank": 145,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wannamoisett-country-club-newport-ri",
+   "name": "Wannamoisett Country Club",
+   "destinationId": "newport-ri",
+   "access": "private",
+   "score": 86.0,
+   "rank": 146,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "windsong-farm-golf-club-minneapolis",
+   "name": "Windsong Farm Golf Club",
+   "destinationId": "minneapolis",
+   "access": "private",
+   "score": 86.0,
+   "rank": 147,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "arcadia-bluffs-south-traverse-city",
+   "name": "Arcadia Bluffs (South)",
+   "destinationId": "traverse-city",
+   "access": "public",
+   "score": 85.0,
+   "rank": 148,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "atlanta-athletic-club-highlands-atlanta",
+   "name": "Atlanta Athletic Club (Highlands)",
+   "destinationId": "atlanta",
+   "access": "private",
+   "score": 85.0,
+   "rank": 149,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "bandon-preserve-bandon",
+   "name": "Bandon Preserve",
+   "destinationId": "bandon",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 150,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bay-hill-club-lodge-orlando",
+   "name": "Bay Hill Club & Lodge",
+   "destinationId": "orlando",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 151,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bulls-bay-golf-club-charleston",
+   "name": "Bulls Bay Golf Club",
+   "destinationId": "charleston",
+   "access": "private",
+   "score": 85.0,
+   "rank": 152,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "canterbury-golf-club-cleveland",
+   "name": "Canterbury Golf Club",
+   "destinationId": "cleveland",
+   "access": "private",
+   "score": 85.0,
+   "rank": 153,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "cog-hill-dubsdread-chicago",
+   "name": "Cog Hill (Dubsdread)",
+   "destinationId": "chicago",
+   "access": "public",
+   "score": 85.0,
+   "rank": 154,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "dismal-river-red-mullen-ne",
+   "name": "Dismal River (Red)",
+   "destinationId": "mullen-ne",
+   "access": "private",
+   "score": 85.0,
+   "rank": 155,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "flint-hills-national-golf-club-kansas-city",
+   "name": "Flint Hills National Golf Club",
+   "destinationId": "kansas-city",
+   "access": "private",
+   "score": 85.0,
+   "rank": 156,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "glenwild-golf-club-salt-lake",
+   "name": "Glenwild Golf Club",
+   "destinationId": "salt-lake",
+   "access": "private",
+   "score": 85.0,
+   "rank": 157,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "greywalls-at-marquette-golf-club-marquette",
+   "name": "Greywalls at Marquette Golf Club",
+   "destinationId": "marquette",
+   "access": "public",
+   "score": 85.0,
+   "rank": 158,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "hualalai-golf-course-big-island",
+   "name": "Hualalai Golf Course",
+   "destinationId": "big-island",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 159,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "hudson-national-golf-club-hudson-valley",
+   "name": "Hudson National Golf Club",
+   "destinationId": "hudson-valley",
+   "access": "private",
+   "score": 85.0,
+   "rank": 160,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "innisbrook-copperhead-tampa",
+   "name": "Innisbrook (Copperhead)",
+   "destinationId": "tampa",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 161,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "lawsonia-links-madison-wi",
+   "name": "Lawsonia (Links)",
+   "destinationId": "madison-wi",
+   "access": "public",
+   "score": 85.0,
+   "rank": 162,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "may-river-golf-club-at-palmetto-bluff-hilton-head",
+   "name": "May River Golf Club at Palmetto Bluff",
+   "destinationId": "hilton-head",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 163,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "mayacama-golf-club-napa-sonoma",
+   "name": "Mayacama Golf Club",
+   "destinationId": "napa-sonoma",
+   "access": "private",
+   "score": 85.0,
+   "rank": 164,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "mclemore-highlands-course-chattanooga",
+   "name": "McLemore Highlands Course",
+   "destinationId": "chattanooga",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 165,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "medalist-golf-club-palm-beach",
+   "name": "Medalist Golf Club",
+   "destinationId": "palm-beach",
+   "access": "private",
+   "score": 85.0,
+   "rank": 166,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "mid-pines-inn-golf-club-pinehurst",
+   "name": "Mid Pines Inn & Golf Club",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 167,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sankaty-head-golf-club-cape-cod",
+   "name": "Sankaty Head Golf Club",
+   "destinationId": "cape-cod",
+   "access": "private",
+   "score": 85.0,
+   "rank": 168,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "scarecrow-at-gamble-sands-brewster-wa",
+   "name": "Scarecrow at Gamble Sands",
+   "destinationId": "brewster-wa",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 169,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-highland-course-at-primland-meadows-of-dan",
+   "name": "The Highland Course at Primland",
+   "destinationId": "meadows-of-dan",
+   "access": "resort",
+   "score": 85.0,
+   "rank": 170,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "waialae-country-club-oahu",
+   "name": "Waialae Country Club",
+   "destinationId": "oahu",
+   "access": "private",
+   "score": 85.0,
+   "rank": 171,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "black-diamond-ranch-quarry-tampa",
+   "name": "Black Diamond Ranch (Quarry)",
+   "destinationId": "tampa",
+   "access": "private",
+   "score": 84.0,
+   "rank": 172,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "caledonia-golf-fish-club-myrtle-beach",
+   "name": "Caledonia Golf & Fish Club",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 84.0,
+   "rank": 173,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cordevalle-golf-club-bay-area",
+   "name": "CordeValle Golf Club",
+   "destinationId": "bay-area",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 174,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "frederica-golf-club-sea-island",
+   "name": "Frederica Golf Club",
+   "destinationId": "sea-island",
+   "access": "private",
+   "score": 84.0,
+   "rank": 175,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "isleworth-golf-country-club-orlando",
+   "name": "Isleworth Golf & Country Club",
+   "destinationId": "orlando",
+   "access": "private",
+   "score": 84.0,
+   "rank": 176,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "laurel-valley-golf-club-pittsburgh",
+   "name": "Laurel Valley Golf Club",
+   "destinationId": "pittsburgh",
+   "access": "private",
+   "score": 84.0,
+   "rank": 177,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "old-warson-country-club-st-louis",
+   "name": "Old Warson Country Club",
+   "destinationId": "st-louis",
+   "access": "private",
+   "score": 84.0,
+   "rank": 178,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "old-waverly-golf-club-west-point-ms",
+   "name": "Old Waverly Golf Club",
+   "destinationId": "west-point-ms",
+   "access": "private",
+   "score": 84.0,
+   "rank": 179,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "paako-ridge-golf-club-santa-fe",
+   "name": "Paako Ridge Golf Club",
+   "destinationId": "santa-fe",
+   "access": "public",
+   "score": 84.0,
+   "rank": 180,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "pronghorn-fazio-bend",
+   "name": "Pronghorn (Fazio)",
+   "destinationId": "bend",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 181,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "red-sky-ranch-fazio-vail",
+   "name": "Red Sky Ranch (Fazio)",
+   "destinationId": "vail",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 182,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "reynolds-lake-oconee-great-waters-lake-oconee",
+   "name": "Reynolds Lake Oconee (Great Waters)",
+   "destinationId": "lake-oconee",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 183,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sand-hollow-resort-championship-st-george",
+   "name": "Sand Hollow Resort (Championship)",
+   "destinationId": "st-george",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 184,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "spanish-oaks-golf-club-austin",
+   "name": "Spanish Oaks Golf Club",
+   "destinationId": "austin",
+   "access": "private",
+   "score": 84.0,
+   "rank": 185,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-links-at-spanish-bay-monterey",
+   "name": "The Links at Spanish Bay",
+   "destinationId": "monterey",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 186,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-loop-black-gaylord",
+   "name": "The Loop (Black)",
+   "destinationId": "gaylord",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 187,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-quarry-at-giants-ridge-duluth",
+   "name": "The Quarry at Giants Ridge",
+   "destinationId": "duluth",
+   "access": "public",
+   "score": 84.0,
+   "rank": 188,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "trinity-forest-golf-club-dallas",
+   "name": "Trinity Forest Golf Club",
+   "destinationId": "dallas",
+   "access": "private",
+   "score": 84.0,
+   "rank": 189,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "troubadour-golf-field-club-nashville",
+   "name": "Troubadour Golf & Field Club",
+   "destinationId": "nashville",
+   "access": "private",
+   "score": 84.0,
+   "rank": 190,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "trump-national-doral-blue-monster-miami",
+   "name": "Trump National Doral (Blue Monster)",
+   "destinationId": "miami",
+   "access": "resort",
+   "score": 84.0,
+   "rank": 191,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "victory-ranch-club-salt-lake",
+   "name": "Victory Ranch Club",
+   "destinationId": "salt-lake",
+   "access": "private",
+   "score": 84.0,
+   "rank": 192,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "3-creek-ranch-golf-club-jackson-hole",
+   "name": "3 Creek Ranch Golf Club",
+   "destinationId": "jackson-hole",
+   "access": "private",
+   "score": 83.0,
+   "rank": 193,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "cabot-citrus-farms-roost-tampa",
+   "name": "Cabot Citrus Farms (Roost)",
+   "destinationId": "tampa",
+   "access": "resort",
+   "score": 83.0,
+   "rank": 194,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "colleton-river-club-nicklaus-hilton-head",
+   "name": "Colleton River Club (Nicklaus)",
+   "destinationId": "hilton-head",
+   "access": "private",
+   "score": 83.0,
+   "rank": 195,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "crosswater-club-at-sunriver-bend",
+   "name": "Crosswater Club at Sunriver",
+   "destinationId": "bend",
+   "access": "resort",
+   "score": 83.0,
+   "rank": 196,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "cuscowilla-golf-club-lake-oconee",
+   "name": "Cuscowilla Golf Club",
+   "destinationId": "lake-oconee",
+   "access": "semi",
+   "score": 83.0,
+   "rank": 197,
+   "booking": "phone",
+   "bookingNote": "Call the club directly. Access can depend on a member or hotel-guest connection."
+  },
+  {
+   "id": "golden-horseshoe-gold-williamsburg",
+   "name": "Golden Horseshoe (Gold)",
+   "destinationId": "williamsburg",
+   "access": "resort",
+   "score": 83.0,
+   "rank": 198,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "hawks-ridge-golf-club-atlanta",
+   "name": "Hawks Ridge Golf Club",
+   "destinationId": "atlanta",
+   "access": "private",
+   "score": 83.0,
+   "rank": 199,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "holston-hills-country-club-knoxville",
+   "name": "Holston Hills Country Club",
+   "destinationId": "knoxville",
+   "access": "private",
+   "score": 83.0,
+   "rank": 200,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "maridoe-golf-club-dallas",
+   "name": "Maridoe Golf Club",
+   "destinationId": "dallas",
+   "access": "private",
+   "score": 83.0,
+   "rank": 201,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "ncr-country-club-south-cincinnati",
+   "name": "NCR Country Club (South)",
+   "destinationId": "cincinnati",
+   "access": "private",
+   "score": 83.0,
+   "rank": 202,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "old-memorial-golf-club-tampa",
+   "name": "Old Memorial Golf Club",
+   "destinationId": "tampa",
+   "access": "private",
+   "score": 83.0,
+   "rank": 203,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pga-national-champion-palm-beach",
+   "name": "PGA National (Champion)",
+   "destinationId": "palm-beach",
+   "access": "resort",
+   "score": 83.0,
+   "rank": 204,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pelican-hill-south-los-angeles",
+   "name": "Pelican Hill (South)",
+   "destinationId": "los-angeles",
+   "access": "resort",
+   "score": 83.0,
+   "rank": 205,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "princeville-makai-golf-club-kauai",
+   "name": "Princeville Makai Golf Club",
+   "destinationId": "kauai",
+   "access": "resort",
+   "score": 83.0,
+   "rank": 206,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "roaring-fork-club-aspen",
+   "name": "Roaring Fork Club",
+   "destinationId": "aspen",
+   "access": "private",
+   "score": 83.0,
+   "rank": 207,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sand-ridge-golf-club-cleveland",
+   "name": "Sand Ridge Golf Club",
+   "destinationId": "cleveland",
+   "access": "private",
+   "score": 83.0,
+   "rank": 208,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sentryworld-madison-wi",
+   "name": "SentryWorld",
+   "destinationId": "madison-wi",
+   "access": "public",
+   "score": 83.0,
+   "rank": 209,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "southern-pines-golf-club-pinehurst",
+   "name": "Southern Pines Golf Club",
+   "destinationId": "pinehurst",
+   "access": "public",
+   "score": 83.0,
+   "rank": 210,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tpc-san-antonio-oaks-san-antonio",
+   "name": "TPC San Antonio (Oaks)",
+   "destinationId": "san-antonio",
+   "access": "resort",
+   "score": 83.0,
+   "rank": 211,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "taconic-golf-club-berkshires",
+   "name": "Taconic Golf Club",
+   "destinationId": "berkshires",
+   "access": "semi",
+   "score": 83.0,
+   "rank": 212,
+   "booking": "phone",
+   "bookingNote": "Call the club directly. Access can depend on a member or hotel-guest connection."
+  },
+  {
+   "id": "valley-club-sun-valley",
+   "name": "Valley Club",
+   "destinationId": "sun-valley",
+   "access": "private",
+   "score": 83.0,
+   "rank": 213,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "wild-horse-golf-club-omaha",
+   "name": "Wild Horse Golf Club",
+   "destinationId": "omaha",
+   "access": "public",
+   "score": 83.0,
+   "rank": 214,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "wolf-creek-golf-club-mesquite-nv",
+   "name": "Wolf Creek Golf Club",
+   "destinationId": "mesquite-nv",
+   "access": "public",
+   "score": 83.0,
+   "rank": 215,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "aldarra-golf-club-seattle",
+   "name": "Aldarra Golf Club",
+   "destinationId": "seattle",
+   "access": "private",
+   "score": 82.0,
+   "rank": 216,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "barton-creek-fazio-foothills-austin",
+   "name": "Barton Creek (Fazio Foothills)",
+   "destinationId": "austin",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 217,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "belgrade-lakes-golf-club-coastal-maine",
+   "name": "Belgrade Lakes Golf Club",
+   "destinationId": "coastal-maine",
+   "access": "public",
+   "score": 82.0,
+   "rank": 218,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "black-creek-club-chattanooga",
+   "name": "Black Creek Club",
+   "destinationId": "chattanooga",
+   "access": "private",
+   "score": 82.0,
+   "rank": 219,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "black-mesa-golf-club-santa-fe",
+   "name": "Black Mesa Golf Club",
+   "destinationId": "santa-fe",
+   "access": "public",
+   "score": 82.0,
+   "rank": 220,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "blessings-golf-club-bentonville",
+   "name": "Blessings Golf Club",
+   "destinationId": "bentonville",
+   "access": "private",
+   "score": 82.0,
+   "rank": 221,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "buffalo-ridge-springs-branson",
+   "name": "Buffalo Ridge Springs",
+   "destinationId": "branson",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 222,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "carolina-golf-club-charlotte",
+   "name": "Carolina Golf Club",
+   "destinationId": "charlotte",
+   "access": "private",
+   "score": 82.0,
+   "rank": 223,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "cascata-las-vegas",
+   "name": "Cascata",
+   "destinationId": "las-vegas",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 224,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "edgewood-tahoe-golf-course-reno-tahoe",
+   "name": "Edgewood Tahoe Golf Course",
+   "destinationId": "reno-tahoe",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 225,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "grand-national-lake-birmingham",
+   "name": "Grand National (Lake)",
+   "destinationId": "birmingham",
+   "access": "public",
+   "score": 82.0,
+   "rank": 226,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "harding-park-golf-course-bay-area",
+   "name": "Harding Park Golf Course",
+   "destinationId": "bay-area",
+   "access": "public",
+   "score": 82.0,
+   "rank": 227,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "nemacolin-mystic-rock-pittsburgh",
+   "name": "Nemacolin (Mystic Rock)",
+   "destinationId": "pittsburgh",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 228,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pga-frisco-fields-ranch-west-dallas",
+   "name": "PGA Frisco (Fields Ranch West)",
+   "destinationId": "dallas",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 229,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "red-ledges-jack-nicklaus-salt-lake",
+   "name": "Red Ledges (Jack Nicklaus)",
+   "destinationId": "salt-lake",
+   "access": "private",
+   "score": 82.0,
+   "rank": 230,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "sea-island-plantation-sea-island",
+   "name": "Sea Island (Plantation)",
+   "destinationId": "sea-island",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 231,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "streamsong-the-chain-streamsong",
+   "name": "Streamsong (The Chain)",
+   "destinationId": "streamsong",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 232,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-bridge-long-island",
+   "name": "The Bridge",
+   "destinationId": "long-island",
+   "access": "private",
+   "score": 82.0,
+   "rank": 233,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-cliffs-at-walnut-cove-asheville",
+   "name": "The Cliffs at Walnut Cove",
+   "destinationId": "asheville",
+   "access": "private",
+   "score": 82.0,
+   "rank": 234,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-dunes-golf-beach-club-myrtle-beach",
+   "name": "The Dunes Golf & Beach Club",
+   "destinationId": "myrtle-beach",
+   "access": "semi",
+   "score": 82.0,
+   "rank": 235,
+   "booking": "phone",
+   "bookingNote": "Call the club directly. Access can depend on a member or hotel-guest connection."
+  },
+  {
+   "id": "the-loop-red-gaylord",
+   "name": "The Loop (Red)",
+   "destinationId": "gaylord",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 236,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-park-at-west-palm-beach-palm-beach",
+   "name": "The Park at West Palm Beach",
+   "destinationId": "palm-beach",
+   "access": "public",
+   "score": 82.0,
+   "rank": 237,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-pfau-course-at-indiana-university-indianapolis",
+   "name": "The Pfau Course at Indiana University",
+   "destinationId": "indianapolis",
+   "access": "public",
+   "score": 82.0,
+   "rank": 238,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "turning-stone-atunyote-finger-lakes",
+   "name": "Turning Stone (Atunyote)",
+   "destinationId": "finger-lakes",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 239,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "whistling-straits-irish-kohler",
+   "name": "Whistling Straits (Irish)",
+   "destinationId": "kohler",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 240,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wilderness-club-whitefish",
+   "name": "Wilderness Club",
+   "destinationId": "whitefish",
+   "access": "resort",
+   "score": 82.0,
+   "rank": 241,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wine-valley-golf-club-walla-walla",
+   "name": "Wine Valley Golf Club",
+   "destinationId": "walla-walla",
+   "access": "public",
+   "score": 82.0,
+   "rank": 242,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "blackwolf-run-meadow-valleys-kohler",
+   "name": "Blackwolf Run (Meadow Valleys)",
+   "destinationId": "kohler",
+   "access": "resort",
+   "score": 81.0,
+   "rank": 243,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "briggs-ranch-golf-club-san-antonio",
+   "name": "Briggs Ranch Golf Club",
+   "destinationId": "san-antonio",
+   "access": "private",
+   "score": 81.0,
+   "rank": 244,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "red-sky-ranch-norman-vail",
+   "name": "Red Sky Ranch (Norman)",
+   "destinationId": "vail",
+   "access": "resort",
+   "score": 81.0,
+   "rank": 245,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "rustic-canyon-golf-course-los-angeles",
+   "name": "Rustic Canyon Golf Course",
+   "destinationId": "los-angeles",
+   "access": "public",
+   "score": 81.0,
+   "rank": 246,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "snake-river-sporting-club-jackson-hole",
+   "name": "Snake River Sporting Club",
+   "destinationId": "jackson-hole",
+   "access": "private",
+   "score": 81.0,
+   "rank": 247,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "tetherow-golf-club-bend",
+   "name": "Tetherow Golf Club",
+   "destinationId": "bend",
+   "access": "resort",
+   "score": 81.0,
+   "rank": 248,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-ford-field-river-club-savannah",
+   "name": "The Ford Field & River Club",
+   "destinationId": "savannah",
+   "access": "private",
+   "score": 81.0,
+   "rank": 249,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-prairie-club-pines-valentine-ne",
+   "name": "The Prairie Club (Pines)",
+   "destinationId": "valentine-ne",
+   "access": "resort",
+   "score": 81.0,
+   "rank": 250,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-wilderness-at-fortune-bay-duluth",
+   "name": "The Wilderness at Fortune Bay",
+   "destinationId": "duluth",
+   "access": "resort",
+   "score": 81.0,
+   "rank": 251,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "true-blue-golf-club-myrtle-beach",
+   "name": "True Blue Golf Club",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 81.0,
+   "rank": 252,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "barton-creek-fazio-canyons-austin",
+   "name": "Barton Creek (Fazio Canyons)",
+   "destinationId": "austin",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 253,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "belfair-east-hilton-head",
+   "name": "Belfair (East)",
+   "destinationId": "hilton-head",
+   "access": "private",
+   "score": 80.0,
+   "rank": 254,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "belle-meade-country-club-nashville",
+   "name": "Belle Meade Country Club",
+   "destinationId": "nashville",
+   "access": "private",
+   "score": 80.0,
+   "rank": 255,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "camp-creek-golf-club-destin",
+   "name": "Camp Creek Golf Club",
+   "destinationId": "destin",
+   "access": "semi",
+   "score": 80.0,
+   "rank": 256,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "champions-retreat-golf-club-augusta",
+   "name": "Champions Retreat Golf Club",
+   "destinationId": "augusta",
+   "access": "private",
+   "score": 80.0,
+   "rank": 257,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "circling-raven-golf-club-spokane",
+   "name": "Circling Raven Golf Club",
+   "destinationId": "spokane",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 258,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "french-lick-donald-ross-course-french-lick",
+   "name": "French Lick (Donald Ross Course)",
+   "destinationId": "french-lick",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 259,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "grand-national-links-birmingham",
+   "name": "Grand National (Links)",
+   "destinationId": "birmingham",
+   "access": "public",
+   "score": 80.0,
+   "rank": 260,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "kiva-dunes-golf-club-gulf-shores",
+   "name": "Kiva Dunes Golf Club",
+   "destinationId": "gulf-shores",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 261,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "maroon-creek-club-aspen",
+   "name": "Maroon Creek Club",
+   "destinationId": "aspen",
+   "access": "private",
+   "score": 80.0,
+   "rank": 262,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "mauna-lani-north-big-island",
+   "name": "Mauna Lani (North)",
+   "destinationId": "big-island",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 263,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "memorial-park-golf-course-houston",
+   "name": "Memorial Park Golf Course",
+   "destinationId": "houston",
+   "access": "public",
+   "score": 80.0,
+   "rank": 264,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "nemacolin-shepherd-s-rock-pittsburgh",
+   "name": "Nemacolin (Shepherd's Rock)",
+   "destinationId": "pittsburgh",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 265,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pinehurst-no-8-pinehurst",
+   "name": "Pinehurst No. 8",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 266,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "promontory-pete-dye-canyon-salt-lake",
+   "name": "Promontory (Pete Dye Canyon)",
+   "destinationId": "salt-lake",
+   "access": "private",
+   "score": 80.0,
+   "rank": 267,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pumpkin-ridge-ghost-creek-portland",
+   "name": "Pumpkin Ridge (Ghost Creek)",
+   "destinationId": "portland",
+   "access": "public",
+   "score": 80.0,
+   "rank": 268,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "quicksands-at-gamble-sands-brewster-wa",
+   "name": "Quicksands at Gamble Sands",
+   "destinationId": "brewster-wa",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 269,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "ross-bridge-rtj-trail-birmingham",
+   "name": "Ross Bridge (RTJ Trail)",
+   "destinationId": "birmingham",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 270,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sugarloaf-golf-club-coastal-maine",
+   "name": "Sugarloaf Golf Club",
+   "destinationId": "coastal-maine",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 271,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-broadmoor-west-colorado-springs",
+   "name": "The Broadmoor (West)",
+   "destinationId": "colorado-springs",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 272,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-classic-at-madden-s-brainerd",
+   "name": "The Classic at Madden's",
+   "destinationId": "brainerd",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 273,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-greenbrier-greenbrier-course-white-sulphur",
+   "name": "The Greenbrier (Greenbrier Course)",
+   "destinationId": "white-sulphur",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 274,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-sandbox-sand-valley",
+   "name": "The Sandbox",
+   "destinationId": "sand-valley",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 275,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "torrey-pines-north-san-diego",
+   "name": "Torrey Pines (North)",
+   "destinationId": "san-diego",
+   "access": "public",
+   "score": 80.0,
+   "rank": 276,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "turtle-bay-palmer-oahu",
+   "name": "Turtle Bay (Palmer)",
+   "destinationId": "oahu",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 277,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wailea-gold-maui",
+   "name": "Wailea (Gold)",
+   "destinationId": "maui",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 278,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "world-woods-rolling-oaks-tampa",
+   "name": "World Woods (Rolling Oaks)",
+   "destinationId": "tampa",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 279,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wynn-golf-club-las-vegas",
+   "name": "Wynn Golf Club",
+   "destinationId": "las-vegas",
+   "access": "resort",
+   "score": 80.0,
+   "rank": 280,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "black-bull-golf-club-bozeman",
+   "name": "Black Bull Golf Club",
+   "destinationId": "bozeman",
+   "access": "private",
+   "score": 79.0,
+   "rank": 281,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "jackson-hole-golf-tennis-jackson-hole",
+   "name": "Jackson Hole Golf & Tennis",
+   "destinationId": "jackson-hole",
+   "access": "public",
+   "score": 79.0,
+   "rank": 282,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "kapalua-bay-maui",
+   "name": "Kapalua (Bay)",
+   "destinationId": "maui",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 283,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "la-quinta-resort-mountain-palm-springs",
+   "name": "La Quinta Resort (Mountain)",
+   "destinationId": "palm-springs",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 284,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "mauna-lani-south-big-island",
+   "name": "Mauna Lani (South)",
+   "destinationId": "big-island",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 285,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pelican-hill-north-los-angeles",
+   "name": "Pelican Hill (North)",
+   "destinationId": "los-angeles",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 286,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "poipu-bay-golf-course-kauai",
+   "name": "Poipu Bay Golf Course",
+   "destinationId": "kauai",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 287,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "poppy-hills-golf-course-monterey",
+   "name": "Poppy Hills Golf Course",
+   "destinationId": "monterey",
+   "access": "public",
+   "score": 79.0,
+   "rank": 288,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "reynolds-lake-oconee-oconee-lake-oconee",
+   "name": "Reynolds Lake Oconee (Oconee)",
+   "destinationId": "lake-oconee",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 289,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sonoma-golf-club-napa-sonoma",
+   "name": "Sonoma Golf Club",
+   "destinationId": "napa-sonoma",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 290,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "tpc-san-antonio-canyons-san-antonio",
+   "name": "TPC San Antonio (Canyons)",
+   "destinationId": "san-antonio",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 291,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "tpc-sawgrass-dye-s-valley-jacksonville",
+   "name": "TPC Sawgrass (Dye's Valley)",
+   "destinationId": "jacksonville",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 292,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-club-at-las-campanas-sunset-santa-fe",
+   "name": "The Club at Las Campanas (Sunset)",
+   "destinationId": "santa-fe",
+   "access": "private",
+   "score": 79.0,
+   "rank": 293,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-cradle-pinehurst",
+   "name": "The Cradle",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 294,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-legend-at-giants-ridge-duluth",
+   "name": "The Legend at Giants Ridge",
+   "destinationId": "duluth",
+   "access": "public",
+   "score": 79.0,
+   "rank": 295,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "tiburon-golf-club-gold-naples",
+   "name": "Tiburon Golf Club (Gold)",
+   "destinationId": "naples",
+   "access": "resort",
+   "score": 79.0,
+   "rank": 296,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "tidewater-golf-club-myrtle-beach",
+   "name": "Tidewater Golf Club",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 79.0,
+   "rank": 297,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "atlantic-city-country-club-atlantic-city",
+   "name": "Atlantic City Country Club",
+   "destinationId": "atlantic-city",
+   "access": "public",
+   "score": 78.0,
+   "rank": 298,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "atlantic-dunes-by-davis-love-iii-hilton-head",
+   "name": "Atlantic Dunes by Davis Love III",
+   "destinationId": "hilton-head",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 299,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "barefoot-resort-love-myrtle-beach",
+   "name": "Barefoot Resort (Love)",
+   "destinationId": "myrtle-beach",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 300,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "barton-creek-coore-crenshaw-cliffside-austin",
+   "name": "Barton Creek (Coore Crenshaw Cliffside)",
+   "destinationId": "austin",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 301,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bethpage-state-park-red-long-island",
+   "name": "Bethpage State Park (Red)",
+   "destinationId": "long-island",
+   "access": "public",
+   "score": 78.0,
+   "rank": 302,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "boyne-highlands-arthur-hills-harbor-springs",
+   "name": "Boyne Highlands (Arthur Hills)",
+   "destinationId": "harbor-springs",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 303,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "capitol-hill-judge-birmingham",
+   "name": "Capitol Hill (Judge)",
+   "destinationId": "birmingham",
+   "access": "public",
+   "score": 78.0,
+   "rank": 304,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "duke-university-golf-club-raleigh",
+   "name": "Duke University Golf Club",
+   "destinationId": "raleigh",
+   "access": "public",
+   "score": 78.0,
+   "rank": 305,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "entrada-at-snow-canyon-st-george",
+   "name": "Entrada at Snow Canyon",
+   "destinationId": "st-george",
+   "access": "private",
+   "score": 78.0,
+   "rank": 306,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "grand-cypress-new-course-orlando",
+   "name": "Grand Cypress (New Course)",
+   "destinationId": "orlando",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 307,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "hapuna-golf-course-big-island",
+   "name": "Hapuna Golf Course",
+   "destinationId": "big-island",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 308,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "kenwood-country-club-kendale-cincinnati",
+   "name": "Kenwood Country Club (Kendale)",
+   "destinationId": "cincinnati",
+   "access": "private",
+   "score": 78.0,
+   "rank": 309,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "kingsmill-resort-river-williamsburg",
+   "name": "Kingsmill Resort (River)",
+   "destinationId": "williamsburg",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 310,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "ko-olina-golf-club-oahu",
+   "name": "Ko Olina Golf Club",
+   "destinationId": "oahu",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 311,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "mountain-air-country-club-asheville",
+   "name": "Mountain Air Country Club",
+   "destinationId": "asheville",
+   "access": "private",
+   "score": 78.0,
+   "rank": 312,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "mountain-top-branson",
+   "name": "Mountain Top",
+   "destinationId": "branson",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 313,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "olde-stonewall-golf-club-pittsburgh",
+   "name": "Olde Stonewall Golf Club",
+   "destinationId": "pittsburgh",
+   "access": "public",
+   "score": 78.0,
+   "rank": 314,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "oregon-golf-club-portland",
+   "name": "Oregon Golf Club",
+   "destinationId": "portland",
+   "access": "private",
+   "score": 78.0,
+   "rank": 315,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "pga-west-nicklaus-tournament-palm-springs",
+   "name": "PGA West (Nicklaus Tournament)",
+   "destinationId": "palm-springs",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 316,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pinehills-golf-club-jones-boston",
+   "name": "Pinehills Golf Club (Jones)",
+   "destinationId": "boston",
+   "access": "public",
+   "score": 78.0,
+   "rank": 317,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "pinehurst-no-7-pinehurst",
+   "name": "Pinehurst No. 7",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 318,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "ponte-vedra-inn-club-ocean-jacksonville",
+   "name": "Ponte Vedra Inn & Club (Ocean)",
+   "destinationId": "jacksonville",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 319,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "salish-cliffs-golf-club-seattle",
+   "name": "Salish Cliffs Golf Club",
+   "destinationId": "seattle",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 320,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sea-island-retreat-sea-island",
+   "name": "Sea Island (Retreat)",
+   "destinationId": "sea-island",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 321,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "shark-s-tooth-golf-club-destin",
+   "name": "Shark's Tooth Golf Club",
+   "destinationId": "destin",
+   "access": "private",
+   "score": 78.0,
+   "rank": 322,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "shorty-s-bandon",
+   "name": "Shorty's",
+   "destinationId": "bandon",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 323,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "stowe-mountain-club-vermont",
+   "name": "Stowe Mountain Club",
+   "destinationId": "vermont",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 324,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sun-valley-resort-trail-creek-sun-valley",
+   "name": "Sun Valley Resort (Trail Creek)",
+   "destinationId": "sun-valley",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 325,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "tpc-louisiana-new-orleans",
+   "name": "TPC Louisiana",
+   "destinationId": "new-orleans",
+   "access": "public",
+   "score": 78.0,
+   "rank": 326,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-grand-golf-club-san-diego",
+   "name": "The Grand Golf Club",
+   "destinationId": "san-diego",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 327,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "timberstone-golf-course-marquette",
+   "name": "Timberstone Golf Course",
+   "destinationId": "marquette",
+   "access": "public",
+   "score": 78.0,
+   "rank": 328,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "turtle-point-at-kiawah-charleston",
+   "name": "Turtle Point at Kiawah",
+   "destinationId": "charleston",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 329,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "twin-warriors-golf-club-santa-fe",
+   "name": "Twin Warriors Golf Club",
+   "destinationId": "santa-fe",
+   "access": "resort",
+   "score": 78.0,
+   "rank": 330,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "aviara-golf-club-san-diego",
+   "name": "Aviara Golf Club",
+   "destinationId": "san-diego",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 331,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "barefoot-resort-dye-myrtle-beach",
+   "name": "Barefoot Resort (Dye)",
+   "destinationId": "myrtle-beach",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 332,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bay-creek-palmer-virginia-beach",
+   "name": "Bay Creek (Palmer)",
+   "destinationId": "virginia-beach",
+   "access": "public",
+   "score": 77.0,
+   "rank": 333,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bayonet-black-horse-bayonet-monterey",
+   "name": "Bayonet Black Horse (Bayonet)",
+   "destinationId": "monterey",
+   "access": "public",
+   "score": 77.0,
+   "rank": 334,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "boyne-highlands-heather-harbor-springs",
+   "name": "Boyne Highlands (Heather)",
+   "destinationId": "harbor-springs",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 335,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "cordillera-summit-vail",
+   "name": "Cordillera (Summit)",
+   "destinationId": "vail",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 336,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "grand-bear-golf-course-biloxi",
+   "name": "Grand Bear Golf Course",
+   "destinationId": "biloxi",
+   "access": "public",
+   "score": 77.0,
+   "rank": 337,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "granite-links-golf-club-boston",
+   "name": "Granite Links Golf Club",
+   "destinationId": "boston",
+   "access": "public",
+   "score": 77.0,
+   "rank": 338,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "half-moon-bay-ocean-bay-area",
+   "name": "Half Moon Bay (Ocean)",
+   "destinationId": "bay-area",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 339,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "heron-point-by-pete-dye-hilton-head",
+   "name": "Heron Point by Pete Dye",
+   "destinationId": "hilton-head",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 340,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "horseshoe-bay-ram-rock-austin",
+   "name": "Horseshoe Bay (Ram Rock)",
+   "destinationId": "austin",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 341,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "longaberger-golf-club-columbus-oh",
+   "name": "Longaberger Golf Club",
+   "destinationId": "columbus-oh",
+   "access": "public",
+   "score": 77.0,
+   "rank": 342,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "montauk-downs-state-park-long-island",
+   "name": "Montauk Downs State Park",
+   "destinationId": "long-island",
+   "access": "public",
+   "score": 77.0,
+   "rank": 343,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "old-corkscrew-golf-club-naples",
+   "name": "Old Corkscrew Golf Club",
+   "destinationId": "naples",
+   "access": "public",
+   "score": 77.0,
+   "rank": 344,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "old-greenwood-reno-tahoe",
+   "name": "Old Greenwood",
+   "destinationId": "reno-tahoe",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 345,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "osprey-point-at-kiawah-charleston",
+   "name": "Osprey Point at Kiawah",
+   "destinationId": "charleston",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 346,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "paiute-golf-resort-wolf-las-vegas",
+   "name": "Paiute Golf Resort (Wolf)",
+   "destinationId": "las-vegas",
+   "access": "public",
+   "score": 77.0,
+   "rank": 347,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "pinehills-golf-club-nicklaus-boston",
+   "name": "Pinehills Golf Club (Nicklaus)",
+   "destinationId": "boston",
+   "access": "public",
+   "score": 77.0,
+   "rank": 348,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "reynolds-lake-oconee-national-lake-oconee",
+   "name": "Reynolds Lake Oconee (National)",
+   "destinationId": "lake-oconee",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 349,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-coeur-d-alene-resort-golf-course-spokane",
+   "name": "The Coeur d'Alene Resort Golf Course",
+   "destinationId": "spokane",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 350,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "top-of-the-rock-branson",
+   "name": "Top of the Rock",
+   "destinationId": "branson",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 351,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wailea-emerald-maui",
+   "name": "Wailea (Emerald)",
+   "destinationId": "maui",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 352,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "waldorf-astoria-golf-club-orlando",
+   "name": "Waldorf Astoria Golf Club",
+   "destinationId": "orlando",
+   "access": "resort",
+   "score": 77.0,
+   "rank": 353,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "arrowhead-golf-club-denver",
+   "name": "Arrowhead Golf Club",
+   "destinationId": "denver",
+   "access": "public",
+   "score": 76.0,
+   "rank": 354,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "balsam-mountain-preserve-asheville",
+   "name": "Balsam Mountain Preserve",
+   "destinationId": "asheville",
+   "access": "private",
+   "score": 76.0,
+   "rank": 355,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "barefoot-resort-fazio-myrtle-beach",
+   "name": "Barefoot Resort (Fazio)",
+   "destinationId": "myrtle-beach",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 356,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bay-creek-nicklaus-virginia-beach",
+   "name": "Bay Creek (Nicklaus)",
+   "destinationId": "virginia-beach",
+   "access": "public",
+   "score": 76.0,
+   "rank": 357,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "brasada-ranch-golf-course-bend",
+   "name": "Brasada Ranch Golf Course",
+   "destinationId": "bend",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 358,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "brickyard-crossing-indianapolis",
+   "name": "Brickyard Crossing",
+   "destinationId": "indianapolis",
+   "access": "public",
+   "score": 76.0,
+   "rank": 359,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cape-arundel-golf-club-coastal-maine",
+   "name": "Cape Arundel Golf Club",
+   "destinationId": "coastal-maine",
+   "access": "semi",
+   "score": 76.0,
+   "rank": 360,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "colbert-hills-golf-course-kansas-city",
+   "name": "Colbert Hills Golf Course",
+   "destinationId": "kansas-city",
+   "access": "public",
+   "score": 76.0,
+   "rank": 361,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "english-turn-golf-country-club-new-orleans",
+   "name": "English Turn Golf & Country Club",
+   "destinationId": "new-orleans",
+   "access": "private",
+   "score": 76.0,
+   "rank": 362,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "firestone-country-club-north-cleveland",
+   "name": "Firestone Country Club (North)",
+   "destinationId": "cleveland",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 363,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "green-mountain-national-golf-course-vermont",
+   "name": "Green Mountain National Golf Course",
+   "destinationId": "vermont",
+   "access": "public",
+   "score": 76.0,
+   "rank": 364,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "hershey-country-club-west-poconos",
+   "name": "Hershey Country Club (West)",
+   "destinationId": "poconos",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 365,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "innisbrook-island-tampa",
+   "name": "Innisbrook (Island)",
+   "destinationId": "tampa",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 366,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "iron-horse-golf-club-whitefish",
+   "name": "Iron Horse Golf Club",
+   "destinationId": "whitefish",
+   "access": "private",
+   "score": 76.0,
+   "rank": 367,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "keene-trace-golf-club-champions-trace-louisville",
+   "name": "Keene Trace Golf Club (Champions Trace)",
+   "destinationId": "louisville",
+   "access": "semi",
+   "score": 76.0,
+   "rank": 368,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "la-cantera-palmer-san-antonio",
+   "name": "La Cantera (Palmer)",
+   "destinationId": "san-antonio",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 369,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "maderas-golf-club-san-diego",
+   "name": "Maderas Golf Club",
+   "destinationId": "san-diego",
+   "access": "public",
+   "score": 76.0,
+   "rank": 370,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "makena-golf-course-maui",
+   "name": "Makena Golf Course",
+   "destinationId": "maui",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 371,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "oldfield-golf-club-hilton-head",
+   "name": "Oldfield Golf Club",
+   "destinationId": "hilton-head",
+   "access": "private",
+   "score": 76.0,
+   "rank": 372,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "orange-county-national-panther-lake-orlando",
+   "name": "Orange County National (Panther Lake)",
+   "destinationId": "orlando",
+   "access": "public",
+   "score": 76.0,
+   "rank": 373,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "pinehurst-no-9-pinehurst",
+   "name": "Pinehurst No. 9",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 374,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pinnacle-country-club-bentonville",
+   "name": "Pinnacle Country Club",
+   "destinationId": "bentonville",
+   "access": "private",
+   "score": 76.0,
+   "rank": 375,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "porters-neck-country-club-wilmington-nc",
+   "name": "Porters Neck Country Club",
+   "destinationId": "wilmington-nc",
+   "access": "private",
+   "score": 76.0,
+   "rank": 376,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "quarry-oaks-golf-club-omaha",
+   "name": "Quarry Oaks Golf Club",
+   "destinationId": "omaha",
+   "access": "public",
+   "score": 76.0,
+   "rank": 377,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "reflection-bay-golf-club-las-vegas",
+   "name": "Reflection Bay Golf Club",
+   "destinationId": "las-vegas",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 378,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "reunion-resort-watson-orlando",
+   "name": "Reunion Resort (Watson)",
+   "destinationId": "orlando",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 379,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "royal-new-kent-golf-club-williamsburg",
+   "name": "Royal New Kent Golf Club",
+   "destinationId": "williamsburg",
+   "access": "public",
+   "score": 76.0,
+   "rank": 380,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "saddle-creek-resort-sacramento",
+   "name": "Saddle Creek Resort",
+   "destinationId": "sacramento",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 381,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "savannah-golf-club-savannah",
+   "name": "Savannah Golf Club",
+   "destinationId": "savannah",
+   "access": "private",
+   "score": 76.0,
+   "rank": 382,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "seaview-bay-course-atlantic-city",
+   "name": "Seaview (Bay Course)",
+   "destinationId": "atlantic-city",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 383,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "silverado-resort-north-napa-sonoma",
+   "name": "Silverado Resort (North)",
+   "destinationId": "napa-sonoma",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 384,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "soldier-hollow-gold-salt-lake",
+   "name": "Soldier Hollow (Gold)",
+   "destinationId": "salt-lake",
+   "access": "public",
+   "score": 76.0,
+   "rank": 385,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tpc-myrtle-beach-myrtle-beach",
+   "name": "TPC Myrtle Beach",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 76.0,
+   "rank": 386,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "teton-pines-country-club-jackson-hole",
+   "name": "Teton Pines Country Club",
+   "destinationId": "jackson-hole",
+   "access": "semi",
+   "score": 76.0,
+   "rank": 387,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-club-at-longview-raleigh",
+   "name": "The Club at Longview",
+   "destinationId": "raleigh",
+   "access": "private",
+   "score": 76.0,
+   "rank": 388,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-club-at-old-hawthorne-st-louis",
+   "name": "The Club at Old Hawthorne",
+   "destinationId": "st-louis",
+   "access": "private",
+   "score": 76.0,
+   "rank": 389,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-country-club-at-new-canaan-connecticut",
+   "name": "The Country Club at New Canaan",
+   "destinationId": "connecticut",
+   "access": "private",
+   "score": 76.0,
+   "rank": 390,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-glen-club-chicago",
+   "name": "The Glen Club",
+   "destinationId": "chicago",
+   "access": "public",
+   "score": 76.0,
+   "rank": 391,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-king-bear-jacksonville",
+   "name": "The King & Bear",
+   "destinationId": "jacksonville",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 392,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-woodlands-tournament-course-houston",
+   "name": "The Woodlands (Tournament Course)",
+   "destinationId": "houston",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 393,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "treetops-resort-masterpiece-gaylord",
+   "name": "Treetops Resort (Masterpiece)",
+   "destinationId": "gaylord",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 394,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "trump-national-los-angeles-los-angeles",
+   "name": "Trump National Los Angeles",
+   "destinationId": "los-angeles",
+   "access": "public",
+   "score": 76.0,
+   "rank": 395,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "turning-stone-shenendoah-finger-lakes",
+   "name": "Turning Stone (Shenendoah)",
+   "destinationId": "finger-lakes",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 396,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "waikoloa-beach-kings-big-island",
+   "name": "Waikoloa Beach (Kings)",
+   "destinationId": "big-island",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 397,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wild-dunes-links-charleston",
+   "name": "Wild Dunes (Links)",
+   "destinationId": "charleston",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 398,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "wild-rock-golf-club-madison-wi",
+   "name": "Wild Rock Golf Club",
+   "destinationId": "madison-wi",
+   "access": "resort",
+   "score": 76.0,
+   "rank": 399,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "bald-head-island-club-wilmington-nc",
+   "name": "Bald Head Island Club",
+   "destinationId": "wilmington-nc",
+   "access": "private",
+   "score": 75.0,
+   "rank": 400,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "barefoot-resort-norman-myrtle-beach",
+   "name": "Barefoot Resort (Norman)",
+   "destinationId": "myrtle-beach",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 401,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "captains-golf-course-port-cape-cod",
+   "name": "Captains Golf Course (Port)",
+   "destinationId": "cape-cod",
+   "access": "public",
+   "score": 75.0,
+   "rank": 402,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "crandon-golf-at-key-biscayne-miami",
+   "name": "Crandon Golf at Key Biscayne",
+   "destinationId": "miami",
+   "access": "public",
+   "score": 75.0,
+   "rank": 403,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "desert-willow-firecliff-palm-springs",
+   "name": "Desert Willow (Firecliff)",
+   "destinationId": "palm-springs",
+   "access": "public",
+   "score": 75.0,
+   "rank": 404,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "garden-of-the-gods-resort-colorado-springs",
+   "name": "Garden of the Gods Resort",
+   "destinationId": "colorado-springs",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 405,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "grande-dunes-resort-club-myrtle-beach",
+   "name": "Grande Dunes Resort Club",
+   "destinationId": "myrtle-beach",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 406,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "kaanapali-royal-kaanapali-maui",
+   "name": "Kaanapali (Royal Kaanapali)",
+   "destinationId": "maui",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 407,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "kauai-lagoons-kiele-moana-kauai",
+   "name": "Kauai Lagoons (Kiele Moana)",
+   "destinationId": "kauai",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 408,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "old-works-golf-course-bozeman",
+   "name": "Old Works Golf Course",
+   "destinationId": "bozeman",
+   "access": "public",
+   "score": 75.0,
+   "rank": 409,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "oxmoor-valley-ridge-birmingham",
+   "name": "Oxmoor Valley (Ridge)",
+   "destinationId": "birmingham",
+   "access": "public",
+   "score": 75.0,
+   "rank": 410,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pga-national-match-palm-beach",
+   "name": "PGA National (Match)",
+   "destinationId": "palm-beach",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 411,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "paiute-golf-resort-snow-mountain-las-vegas",
+   "name": "Paiute Golf Resort (Snow Mountain)",
+   "destinationId": "las-vegas",
+   "access": "public",
+   "score": 75.0,
+   "rank": 412,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "rams-hill-golf-club-san-diego",
+   "name": "Rams Hill Golf Club",
+   "destinationId": "san-diego",
+   "access": "public",
+   "score": 75.0,
+   "rank": 413,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "reynolds-lake-oconee-landing-lake-oconee",
+   "name": "Reynolds Lake Oconee (Landing)",
+   "destinationId": "lake-oconee",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 414,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "samoset-resort-golf-course-coastal-maine",
+   "name": "Samoset Resort Golf Course",
+   "destinationId": "coastal-maine",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 415,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "sandpiper-golf-club-santa-barbara",
+   "name": "Sandpiper Golf Club",
+   "destinationId": "santa-barbara",
+   "access": "public",
+   "score": 75.0,
+   "rank": 416,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "sweetgrass-golf-club-marquette",
+   "name": "Sweetgrass Golf Club",
+   "destinationId": "marquette",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 417,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-course-at-wente-vineyards-bay-area",
+   "name": "The Course at Wente Vineyards",
+   "destinationId": "bay-area",
+   "access": "public",
+   "score": 75.0,
+   "rank": 418,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-meadows-at-mystic-lake-minneapolis",
+   "name": "The Meadows at Mystic Lake",
+   "destinationId": "minneapolis",
+   "access": "public",
+   "score": 75.0,
+   "rank": 419,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-prairie-club-horse-course-valentine-ne",
+   "name": "The Prairie Club (Horse Course)",
+   "destinationId": "valentine-ne",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 420,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "twisted-dune-golf-club-atlantic-city",
+   "name": "Twisted Dune Golf Club",
+   "destinationId": "atlantic-city",
+   "access": "public",
+   "score": 75.0,
+   "rank": 421,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "university-of-new-mexico-championship-santa-fe",
+   "name": "University of New Mexico Championship",
+   "destinationId": "santa-fe",
+   "access": "public",
+   "score": 75.0,
+   "rank": 422,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "wolfdancer-golf-club-austin",
+   "name": "Wolfdancer Golf Club",
+   "destinationId": "austin",
+   "access": "resort",
+   "score": 75.0,
+   "rank": 423,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "amelia-island-plantation-oak-marsh-jacksonville",
+   "name": "Amelia Island Plantation (Oak Marsh)",
+   "destinationId": "jacksonville",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 424,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "awarii-dunes-golf-club-omaha",
+   "name": "Awarii Dunes Golf Club",
+   "destinationId": "omaha",
+   "access": "public",
+   "score": 74.0,
+   "rank": 425,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "barona-creek-golf-club-san-diego",
+   "name": "Barona Creek Golf Club",
+   "destinationId": "san-diego",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 426,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "beaver-creek-golf-club-vail",
+   "name": "Beaver Creek Golf Club",
+   "destinationId": "vail",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 427,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "championsgate-national-orlando",
+   "name": "ChampionsGate (National)",
+   "destinationId": "orlando",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 428,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "conestoga-golf-club-mesquite-nv",
+   "name": "Conestoga Golf Club",
+   "destinationId": "mesquite-nv",
+   "access": "public",
+   "score": 74.0,
+   "rank": 429,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "coral-canyon-golf-course-st-george",
+   "name": "Coral Canyon Golf Course",
+   "destinationId": "st-george",
+   "access": "public",
+   "score": 74.0,
+   "rank": 430,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cougar-point-at-kiawah-charleston",
+   "name": "Cougar Point at Kiawah",
+   "destinationId": "charleston",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 431,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "cowboys-golf-club-dallas",
+   "name": "Cowboys Golf Club",
+   "destinationId": "dallas",
+   "access": "public",
+   "score": 74.0,
+   "rank": 432,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "coyote-moon-golf-course-reno-tahoe",
+   "name": "Coyote Moon Golf Course",
+   "destinationId": "reno-tahoe",
+   "access": "public",
+   "score": 74.0,
+   "rank": 433,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "deacon-s-lodge-brainerd",
+   "name": "Deacon's Lodge",
+   "destinationId": "brainerd",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 434,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "fossil-trace-golf-club-denver",
+   "name": "Fossil Trace Golf Club",
+   "destinationId": "denver",
+   "access": "public",
+   "score": 74.0,
+   "rank": 435,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "george-wright-golf-course-boston",
+   "name": "George Wright Golf Course",
+   "destinationId": "boston",
+   "access": "public",
+   "score": 74.0,
+   "rank": 436,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "gold-mountain-olympic-seattle",
+   "name": "Gold Mountain (Olympic)",
+   "destinationId": "seattle",
+   "access": "public",
+   "score": 74.0,
+   "rank": 437,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "golden-horseshoe-green-williamsburg",
+   "name": "Golden Horseshoe (Green)",
+   "destinationId": "williamsburg",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 438,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "great-river-golf-club-connecticut",
+   "name": "Great River Golf Club",
+   "destinationId": "connecticut",
+   "access": "public",
+   "score": 74.0,
+   "rank": 439,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "grove-park-inn-golf-course-asheville",
+   "name": "Grove Park Inn Golf Course",
+   "destinationId": "asheville",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 440,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "half-moon-bay-old-course-bay-area",
+   "name": "Half Moon Bay (Old Course)",
+   "destinationId": "bay-area",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 441,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "harborside-international-starboard-chicago",
+   "name": "Harborside International (Starboard)",
+   "destinationId": "chicago",
+   "access": "public",
+   "score": 74.0,
+   "rank": 442,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "horseshoe-bay-apple-rock-austin",
+   "name": "Horseshoe Bay (Apple Rock)",
+   "destinationId": "austin",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 443,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "kelly-plantation-golf-club-destin",
+   "name": "Kelly Plantation Golf Club",
+   "destinationId": "destin",
+   "access": "public",
+   "score": 74.0,
+   "rank": 444,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "lakewood-golf-club-azalea-gulf-shores",
+   "name": "Lakewood Golf Club (Azalea)",
+   "destinationId": "gulf-shores",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 445,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "leopard-s-chase-golf-club-wilmington-nc",
+   "name": "Leopard's Chase Golf Club",
+   "destinationId": "wilmington-nc",
+   "access": "public",
+   "score": 74.0,
+   "rank": 446,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "little-traverse-bay-golf-club-harbor-springs",
+   "name": "Little Traverse Bay Golf Club",
+   "destinationId": "harbor-springs",
+   "access": "public",
+   "score": 74.0,
+   "rank": 447,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "miacomet-golf-club-cape-cod",
+   "name": "Miacomet Golf Club",
+   "destinationId": "cape-cod",
+   "access": "public",
+   "score": 74.0,
+   "rank": 448,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "mid-south-club-pinehurst",
+   "name": "Mid South Club",
+   "destinationId": "pinehurst",
+   "access": "semi",
+   "score": 74.0,
+   "rank": 449,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "palouse-ridge-golf-club-spokane",
+   "name": "Palouse Ridge Golf Club",
+   "destinationId": "spokane",
+   "access": "public",
+   "score": 74.0,
+   "rank": 450,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "pawleys-plantation-myrtle-beach",
+   "name": "Pawleys Plantation",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 74.0,
+   "rank": 451,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "purgatory-golf-club-indianapolis",
+   "name": "Purgatory Golf Club",
+   "destinationId": "indianapolis",
+   "access": "public",
+   "score": 74.0,
+   "rank": 452,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "rio-secco-golf-club-las-vegas",
+   "name": "Rio Secco Golf Club",
+   "destinationId": "las-vegas",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 453,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "robert-trent-jones-at-palmetto-dunes-hilton-head",
+   "name": "Robert Trent Jones at Palmetto Dunes",
+   "destinationId": "hilton-head",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 454,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "royal-hawaiian-golf-club-oahu",
+   "name": "Royal Hawaiian Golf Club",
+   "destinationId": "oahu",
+   "access": "public",
+   "score": 74.0,
+   "rank": 455,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "superior-national-at-lutsen-duluth",
+   "name": "Superior National at Lutsen",
+   "destinationId": "duluth",
+   "access": "public",
+   "score": 74.0,
+   "rank": 456,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tennessee-national-golf-club-knoxville",
+   "name": "Tennessee National Golf Club",
+   "destinationId": "knoxville",
+   "access": "semi",
+   "score": 74.0,
+   "rank": 457,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-club-at-savannah-harbor-savannah",
+   "name": "The Club at Savannah Harbor",
+   "destinationId": "savannah",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 458,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-course-at-sewanee-chattanooga",
+   "name": "The Course at Sewanee",
+   "destinationId": "chattanooga",
+   "access": "public",
+   "score": 74.0,
+   "rank": 459,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-idaho-club-boise",
+   "name": "The Idaho Club",
+   "destinationId": "boise",
+   "access": "private",
+   "score": 74.0,
+   "rank": 460,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-omni-homestead-old-course-hot-springs-va",
+   "name": "The Omni Homestead (Old Course)",
+   "destinationId": "hot-springs-va",
+   "access": "resort",
+   "score": 74.0,
+   "rank": 461,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-quarry-golf-club-san-antonio",
+   "name": "The Quarry Golf Club",
+   "destinationId": "san-antonio",
+   "access": "public",
+   "score": 74.0,
+   "rank": 462,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "university-ridge-golf-course-madison-wi",
+   "name": "University Ridge Golf Course",
+   "destinationId": "madison-wi",
+   "access": "public",
+   "score": 74.0,
+   "rank": 463,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "wyantenuck-country-club-berkshires",
+   "name": "Wyantenuck Country Club",
+   "destinationId": "berkshires",
+   "access": "private",
+   "score": 74.0,
+   "rank": 464,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "arthur-hills-at-palmetto-dunes-hilton-head",
+   "name": "Arthur Hills at Palmetto Dunes",
+   "destinationId": "hilton-head",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 465,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "chaska-town-course-minneapolis",
+   "name": "Chaska Town Course",
+   "destinationId": "minneapolis",
+   "access": "public",
+   "score": 73.0,
+   "rank": 466,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "chateau-elan-chateau-atlanta",
+   "name": "Chateau Elan (Chateau)",
+   "destinationId": "atlanta",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 467,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "gaylord-springs-golf-links-nashville",
+   "name": "Gaylord Springs Golf Links",
+   "destinationId": "nashville",
+   "access": "public",
+   "score": 73.0,
+   "rank": 468,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "grandover-resort-east-raleigh",
+   "name": "Grandover Resort (East)",
+   "destinationId": "raleigh",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 469,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "grays-crossing-reno-tahoe",
+   "name": "Grays Crossing",
+   "destinationId": "reno-tahoe",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 470,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "hoakalei-country-club-oahu",
+   "name": "Hoakalei Country Club",
+   "destinationId": "oahu",
+   "access": "semi",
+   "score": 73.0,
+   "rank": 471,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "indian-wells-golf-resort-celebrity-palm-springs",
+   "name": "Indian Wells Golf Resort (Celebrity)",
+   "destinationId": "palm-springs",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 472,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "kings-north-at-myrtle-beach-national-myrtle-beach",
+   "name": "Kings North at Myrtle Beach National",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 73.0,
+   "rank": 473,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "leatherstocking-golf-course-finger-lakes",
+   "name": "Leatherstocking Golf Course",
+   "destinationId": "finger-lakes",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 474,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "lely-resort-flamingo-island-naples",
+   "name": "Lely Resort (Flamingo Island)",
+   "destinationId": "naples",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 475,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "lonnie-poole-golf-course-raleigh",
+   "name": "Lonnie Poole Golf Course",
+   "destinationId": "raleigh",
+   "access": "public",
+   "score": 73.0,
+   "rank": 476,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "otsego-club-tribute-gaylord",
+   "name": "Otsego Club (Tribute)",
+   "destinationId": "gaylord",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 477,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "pinehurst-no-5-pinehurst",
+   "name": "Pinehurst No. 5",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 478,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "riverdale-dunes-denver",
+   "name": "Riverdale Dunes",
+   "destinationId": "denver",
+   "access": "public",
+   "score": 73.0,
+   "rank": 479,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "sandestin-raven-destin",
+   "name": "Sandestin (Raven)",
+   "destinationId": "destin",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 480,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "shaker-run-golf-club-cincinnati",
+   "name": "Shaker Run Golf Club",
+   "destinationId": "cincinnati",
+   "access": "public",
+   "score": 73.0,
+   "rank": 481,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "shingle-creek-golf-club-orlando",
+   "name": "Shingle Creek Golf Club",
+   "destinationId": "orlando",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 482,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "shore-gate-golf-club-atlantic-city",
+   "name": "Shore Gate Golf Club",
+   "destinationId": "atlantic-city",
+   "access": "public",
+   "score": 73.0,
+   "rank": 483,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "slammer-squire-jacksonville",
+   "name": "Slammer & Squire",
+   "destinationId": "jacksonville",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 484,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-biltmore-golf-course-miami",
+   "name": "The Biltmore Golf Course",
+   "destinationId": "miami",
+   "access": "public",
+   "score": 73.0,
+   "rank": 485,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-journey-at-pechanga-san-diego",
+   "name": "The Journey at Pechanga",
+   "destinationId": "san-diego",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 486,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-pines-at-grand-view-lodge-brainerd",
+   "name": "The Pines at Grand View Lodge",
+   "destinationId": "brainerd",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 487,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-reserve-vineyards-south-portland",
+   "name": "The Reserve Vineyards (South)",
+   "destinationId": "portland",
+   "access": "public",
+   "score": 73.0,
+   "rank": 488,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-tribute-golf-links-dallas",
+   "name": "The Tribute Golf Links",
+   "destinationId": "dallas",
+   "access": "public",
+   "score": 73.0,
+   "rank": 489,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "thunderhawk-golf-club-chicago",
+   "name": "ThunderHawk Golf Club",
+   "destinationId": "chicago",
+   "access": "public",
+   "score": 73.0,
+   "rank": 490,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tiger-s-eye-golf-links-wilmington-nc",
+   "name": "Tiger's Eye Golf Links",
+   "destinationId": "wilmington-nc",
+   "access": "public",
+   "score": 73.0,
+   "rank": 491,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "wailea-blue-maui",
+   "name": "Wailea (Blue)",
+   "destinationId": "maui",
+   "access": "resort",
+   "score": 73.0,
+   "rank": 492,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bear-s-best-atlanta-atlanta",
+   "name": "Bear's Best Atlanta",
+   "destinationId": "atlanta",
+   "access": "public",
+   "score": 72.0,
+   "rank": 493,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "boothbay-harbor-country-club-coastal-maine",
+   "name": "Boothbay Harbor Country Club",
+   "destinationId": "coastal-maine",
+   "access": "semi",
+   "score": 72.0,
+   "rank": 494,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "branson-hills-golf-club-branson",
+   "name": "Branson Hills Golf Club",
+   "destinationId": "branson",
+   "access": "public",
+   "score": 72.0,
+   "rank": 495,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cantigny-golf-chicago",
+   "name": "Cantigny Golf",
+   "destinationId": "chicago",
+   "access": "public",
+   "score": 72.0,
+   "rank": 496,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "carmel-valley-ranch-monterey",
+   "name": "Carmel Valley Ranch",
+   "destinationId": "monterey",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 497,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cliffhangers-at-big-cedar-lodge-branson",
+   "name": "Cliffhangers at Big Cedar Lodge",
+   "destinationId": "branson",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 498,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "forest-hills-golf-club-augusta",
+   "name": "Forest Hills Golf Club",
+   "destinationId": "augusta",
+   "access": "public",
+   "score": 72.0,
+   "rank": 499,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "fowler-s-mill-golf-course-cleveland",
+   "name": "Fowler's Mill Golf Course",
+   "destinationId": "cleveland",
+   "access": "public",
+   "score": 72.0,
+   "rank": 500,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "gettysvue-country-club-knoxville",
+   "name": "Gettysvue Country Club",
+   "destinationId": "knoxville",
+   "access": "private",
+   "score": 72.0,
+   "rank": 501,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "great-bear-golf-club-poconos",
+   "name": "Great Bear Golf Club",
+   "destinationId": "poconos",
+   "access": "private",
+   "score": 72.0,
+   "rank": 502,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "heritage-club-myrtle-beach",
+   "name": "Heritage Club",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 72.0,
+   "rank": 503,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "hermitage-golf-course-president-s-reserve-nashville",
+   "name": "Hermitage Golf Course (President's Reserve)",
+   "destinationId": "nashville",
+   "access": "public",
+   "score": 72.0,
+   "rank": 504,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "la-purisima-golf-course-santa-barbara",
+   "name": "La Purisima Golf Course",
+   "destinationId": "santa-barbara",
+   "access": "public",
+   "score": 72.0,
+   "rank": 505,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "lyman-orchards-player-connecticut",
+   "name": "Lyman Orchards (Player)",
+   "destinationId": "connecticut",
+   "access": "public",
+   "score": 72.0,
+   "rank": 506,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "miami-beach-golf-club-miami",
+   "name": "Miami Beach Golf Club",
+   "destinationId": "miami",
+   "access": "public",
+   "score": 72.0,
+   "rank": 507,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "monarch-beach-golf-links-los-angeles",
+   "name": "Monarch Beach Golf Links",
+   "destinationId": "los-angeles",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 508,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "money-hill-golf-country-club-new-orleans",
+   "name": "Money Hill Golf & Country Club",
+   "destinationId": "new-orleans",
+   "access": "semi",
+   "score": 72.0,
+   "rank": 509,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "osprey-meadows-at-tamarack-boise",
+   "name": "Osprey Meadows at Tamarack",
+   "destinationId": "boise",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 510,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "peninsula-golf-racquet-club-gulf-shores",
+   "name": "Peninsula Golf & Racquet Club",
+   "destinationId": "gulf-shores",
+   "access": "semi",
+   "score": 72.0,
+   "rank": 511,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "pinehurst-no-3-pinehurst",
+   "name": "Pinehurst No. 3",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 512,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "puakea-golf-course-kauai",
+   "name": "Puakea Golf Course",
+   "destinationId": "kauai",
+   "access": "public",
+   "score": 72.0,
+   "rank": 513,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "riverside-country-club-bozeman",
+   "name": "Riverside Country Club",
+   "destinationId": "bozeman",
+   "access": "private",
+   "score": 72.0,
+   "rank": 514,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "rush-creek-golf-club-minneapolis",
+   "name": "Rush Creek Golf Club",
+   "destinationId": "minneapolis",
+   "access": "public",
+   "score": 72.0,
+   "rank": 515,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "santa-ana-golf-club-santa-fe",
+   "name": "Santa Ana Golf Club",
+   "destinationId": "santa-fe",
+   "access": "public",
+   "score": 72.0,
+   "rank": 516,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "seneca-hickory-stick-golf-club-finger-lakes",
+   "name": "Seneca Hickory Stick Golf Club",
+   "destinationId": "finger-lakes",
+   "access": "public",
+   "score": 72.0,
+   "rank": 517,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "silverrock-resort-palm-springs",
+   "name": "SilverRock Resort",
+   "destinationId": "palm-springs",
+   "access": "public",
+   "score": 72.0,
+   "rank": 518,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "snowmass-club-aspen",
+   "name": "Snowmass Club",
+   "destinationId": "aspen",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 519,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "somersett-golf-country-club-reno-tahoe",
+   "name": "Somersett Golf & Country Club",
+   "destinationId": "reno-tahoe",
+   "access": "private",
+   "score": 72.0,
+   "rank": 520,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "southern-dunes-golf-country-club-orlando",
+   "name": "Southern Dunes Golf & Country Club",
+   "destinationId": "orlando",
+   "access": "public",
+   "score": 72.0,
+   "rank": 521,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "stonehouse-golf-club-williamsburg",
+   "name": "Stonehouse Golf Club",
+   "destinationId": "williamsburg",
+   "access": "public",
+   "score": 72.0,
+   "rank": 522,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "sunriver-resort-meadows-bend",
+   "name": "Sunriver Resort (Meadows)",
+   "destinationId": "bend",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 523,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "texas-rangers-golf-club-dallas",
+   "name": "Texas Rangers Golf Club",
+   "destinationId": "dallas",
+   "access": "public",
+   "score": 72.0,
+   "rank": 524,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-bull-at-pinehurst-farms-madison-wi",
+   "name": "The Bull at Pinehurst Farms",
+   "destinationId": "madison-wi",
+   "access": "public",
+   "score": 72.0,
+   "rank": 525,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-home-course-seattle",
+   "name": "The Home Course",
+   "destinationId": "seattle",
+   "access": "public",
+   "score": 72.0,
+   "rank": 526,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-preserve-golf-club-biloxi",
+   "name": "The Preserve Golf Club",
+   "destinationId": "biloxi",
+   "access": "public",
+   "score": 72.0,
+   "rank": 527,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tot-hill-farm-golf-club-charlotte",
+   "name": "Tot Hill Farm Golf Club",
+   "destinationId": "charlotte",
+   "access": "public",
+   "score": 72.0,
+   "rank": 528,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "treetops-resort-premier-gaylord",
+   "name": "Treetops Resort (Premier)",
+   "destinationId": "gaylord",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 529,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "unc-finley-golf-course-raleigh",
+   "name": "UNC Finley Golf Course",
+   "destinationId": "raleigh",
+   "access": "public",
+   "score": 72.0,
+   "rank": 530,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "woodstock-country-club-vermont",
+   "name": "Woodstock Country Club",
+   "destinationId": "vermont",
+   "access": "resort",
+   "score": 72.0,
+   "rank": 531,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "bear-s-best-las-vegas-las-vegas",
+   "name": "Bear's Best Las Vegas",
+   "destinationId": "las-vegas",
+   "access": "public",
+   "score": 71.0,
+   "rank": 532,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "black-butte-ranch-big-meadow-bend",
+   "name": "Black Butte Ranch (Big Meadow)",
+   "destinationId": "bend",
+   "access": "resort",
+   "score": 71.0,
+   "rank": 533,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "boyne-mountain-alpine-harbor-springs",
+   "name": "Boyne Mountain (Alpine)",
+   "destinationId": "harbor-springs",
+   "access": "resort",
+   "score": 71.0,
+   "rank": 534,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "classic-club-palm-springs",
+   "name": "Classic Club",
+   "destinationId": "palm-springs",
+   "access": "public",
+   "score": 71.0,
+   "rank": 535,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cragun-s-legacy-bobby-s-legacy-brainerd",
+   "name": "Cragun's Legacy (Bobby's Legacy)",
+   "destinationId": "brainerd",
+   "access": "resort",
+   "score": 71.0,
+   "rank": 536,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "kearney-hill-golf-links-louisville",
+   "name": "Kearney Hill Golf Links",
+   "destinationId": "louisville",
+   "access": "public",
+   "score": 71.0,
+   "rank": 537,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "monarch-dunes-old-course-santa-barbara",
+   "name": "Monarch Dunes (Old Course)",
+   "destinationId": "santa-barbara",
+   "access": "public",
+   "score": 71.0,
+   "rank": 538,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "quail-lodge-golf-club-monterey",
+   "name": "Quail Lodge Golf Club",
+   "destinationId": "monterey",
+   "access": "resort",
+   "score": 71.0,
+   "rank": 539,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "rivertowne-country-club-charleston",
+   "name": "RiverTowne Country Club",
+   "destinationId": "charleston",
+   "access": "public",
+   "score": 71.0,
+   "rank": 540,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "thistle-golf-club-myrtle-beach",
+   "name": "Thistle Golf Club",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 71.0,
+   "rank": 541,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tiffany-greens-golf-club-kansas-city",
+   "name": "Tiffany Greens Golf Club",
+   "destinationId": "kansas-city",
+   "access": "public",
+   "score": 71.0,
+   "rank": 542,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "wasatch-mountain-mountain-salt-lake",
+   "name": "Wasatch Mountain (Mountain)",
+   "destinationId": "salt-lake",
+   "access": "public",
+   "score": 71.0,
+   "rank": 543,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "washington-national-golf-club-seattle",
+   "name": "Washington National Golf Club",
+   "destinationId": "seattle",
+   "access": "public",
+   "score": 71.0,
+   "rank": 544,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "alisal-ranch-course-santa-barbara",
+   "name": "Alisal Ranch Course",
+   "destinationId": "santa-barbara",
+   "access": "resort",
+   "score": 70.0,
+   "rank": 545,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "ballantyne-country-club-charlotte",
+   "name": "Ballantyne Country Club",
+   "destinationId": "charlotte",
+   "access": "resort",
+   "score": 70.0,
+   "rank": 546,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "bear-trace-at-harrison-bay-knoxville",
+   "name": "Bear Trace at Harrison Bay",
+   "destinationId": "knoxville",
+   "access": "public",
+   "score": 70.0,
+   "rank": 547,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "big-sky-resort-golf-course-bozeman",
+   "name": "Big Sky Resort Golf Course",
+   "destinationId": "bozeman",
+   "access": "resort",
+   "score": 70.0,
+   "rank": 548,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "brackenridge-park-golf-course-san-antonio",
+   "name": "Brackenridge Park Golf Course",
+   "destinationId": "san-antonio",
+   "access": "public",
+   "score": 70.0,
+   "rank": 549,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "branton-woods-golf-club-hudson-valley",
+   "name": "Branton Woods Golf Club",
+   "destinationId": "hudson-valley",
+   "access": "public",
+   "score": 70.0,
+   "rank": 550,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "charleston-municipal-golf-course-charleston",
+   "name": "Charleston Municipal Golf Course",
+   "destinationId": "charleston",
+   "access": "public",
+   "score": 70.0,
+   "rank": 551,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cheyenne-mountain-resort-colorado-springs",
+   "name": "Cheyenne Mountain Resort",
+   "destinationId": "colorado-springs",
+   "access": "resort",
+   "score": 70.0,
+   "rank": 552,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "craft-farms-cotton-creek-gulf-shores",
+   "name": "Craft Farms (Cotton Creek)",
+   "destinationId": "gulf-shores",
+   "access": "public",
+   "score": 70.0,
+   "rank": 553,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "garland-lodge-monarch-gaylord",
+   "name": "Garland Lodge (Monarch)",
+   "destinationId": "gaylord",
+   "access": "resort",
+   "score": 70.0,
+   "rank": 554,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "gateway-national-golf-links-st-louis",
+   "name": "Gateway National Golf Links",
+   "destinationId": "st-louis",
+   "access": "public",
+   "score": 70.0,
+   "rank": 555,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "genoa-lakes-golf-club-resort-reno-tahoe",
+   "name": "Genoa Lakes Golf Club (Resort)",
+   "destinationId": "reno-tahoe",
+   "access": "public",
+   "score": 70.0,
+   "rank": 556,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "glen-dornoch-waterway-golf-links-myrtle-beach",
+   "name": "Glen Dornoch Waterway Golf Links",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 70.0,
+   "rank": 557,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "indian-canyon-golf-course-spokane",
+   "name": "Indian Canyon Golf Course",
+   "destinationId": "spokane",
+   "access": "public",
+   "score": 70.0,
+   "rank": 558,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "montaup-country-club-newport-ri",
+   "name": "Montaup Country Club",
+   "destinationId": "newport-ri",
+   "access": "private",
+   "score": 70.0,
+   "rank": 559,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "moody-gardens-golf-course-houston",
+   "name": "Moody Gardens Golf Course",
+   "destinationId": "houston",
+   "access": "public",
+   "score": 70.0,
+   "rank": 560,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "pine-meadow-golf-club-chicago",
+   "name": "Pine Meadow Golf Club",
+   "destinationId": "chicago",
+   "access": "public",
+   "score": 70.0,
+   "rank": 561,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "regatta-bay-golf-yacht-club-destin",
+   "name": "Regatta Bay Golf & Yacht Club",
+   "destinationId": "destin",
+   "access": "public",
+   "score": 70.0,
+   "rank": 562,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "shell-landing-golf-club-biloxi",
+   "name": "Shell Landing Golf Club",
+   "destinationId": "biloxi",
+   "access": "public",
+   "score": 70.0,
+   "rank": 563,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "stonewater-golf-club-cleveland",
+   "name": "StoneWater Golf Club",
+   "destinationId": "cleveland",
+   "access": "public",
+   "score": 70.0,
+   "rank": 564,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "talamore-golf-resort-pinehurst",
+   "name": "Talamore Golf Resort",
+   "destinationId": "pinehurst",
+   "access": "resort",
+   "score": 70.0,
+   "rank": 565,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-club-at-rae-s-creek-augusta",
+   "name": "The Club at Rae's Creek",
+   "destinationId": "augusta",
+   "access": "private",
+   "score": 70.0,
+   "rank": 566,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "the-greenbrier-meadows-white-sulphur",
+   "name": "The Greenbrier (Meadows)",
+   "destinationId": "white-sulphur",
+   "access": "resort",
+   "score": 70.0,
+   "rank": 567,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "the-national-golf-club-of-kansas-city-kansas-city",
+   "name": "The National Golf Club of Kansas City",
+   "destinationId": "kansas-city",
+   "access": "public",
+   "score": 70.0,
+   "rank": 568,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "trophy-lake-golf-casting-seattle",
+   "name": "Trophy Lake Golf & Casting",
+   "destinationId": "seattle",
+   "access": "public",
+   "score": 70.0,
+   "rank": 569,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "whitefish-lake-golf-club-north-whitefish",
+   "name": "Whitefish Lake Golf Club (North)",
+   "destinationId": "whitefish",
+   "access": "public",
+   "score": 70.0,
+   "rank": 570,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "annbriar-golf-course-st-louis",
+   "name": "Annbriar Golf Course",
+   "destinationId": "st-louis",
+   "access": "public",
+   "score": 69.0,
+   "rank": 571,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "aspen-golf-club-aspen",
+   "name": "Aspen Golf Club",
+   "destinationId": "aspen",
+   "access": "public",
+   "score": 69.0,
+   "rank": 572,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "hunter-ranch-golf-course-santa-barbara",
+   "name": "Hunter Ranch Golf Course",
+   "destinationId": "santa-barbara",
+   "access": "public",
+   "score": 69.0,
+   "rank": 573,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "oak-quarry-golf-club-los-angeles",
+   "name": "Oak Quarry Golf Club",
+   "destinationId": "los-angeles",
+   "access": "public",
+   "score": 69.0,
+   "rank": 574,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "rivers-edge-golf-club-myrtle-beach",
+   "name": "Rivers Edge Golf Club",
+   "destinationId": "myrtle-beach",
+   "access": "public",
+   "score": 69.0,
+   "rank": 575,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "talons-cove-golf-club-salt-lake",
+   "name": "Talons Cove Golf Club",
+   "destinationId": "salt-lake",
+   "access": "public",
+   "score": 69.0,
+   "rank": 576,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "trappers-turn-golf-club-madison-wi",
+   "name": "Trappers Turn Golf Club",
+   "destinationId": "madison-wi",
+   "access": "public",
+   "score": 69.0,
+   "rank": 577,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "abacoa-golf-club-palm-beach",
+   "name": "Abacoa Golf Club",
+   "destinationId": "palm-beach",
+   "access": "public",
+   "score": 68.0,
+   "rank": 578,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "bali-hai-golf-club-las-vegas",
+   "name": "Bali Hai Golf Club",
+   "destinationId": "las-vegas",
+   "access": "public",
+   "score": 68.0,
+   "rank": 579,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "callippe-preserve-golf-course-bay-area",
+   "name": "Callippe Preserve Golf Course",
+   "destinationId": "bay-area",
+   "access": "public",
+   "score": 68.0,
+   "rank": 580,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "chardonnay-golf-club-napa-sonoma",
+   "name": "Chardonnay Golf Club",
+   "destinationId": "napa-sonoma",
+   "access": "public",
+   "score": 68.0,
+   "rank": 581,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cooks-creek-golf-club-columbus-oh",
+   "name": "Cooks Creek Golf Club",
+   "destinationId": "columbus-oh",
+   "access": "public",
+   "score": 68.0,
+   "rank": 582,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "cranwell-resort-golf-course-berkshires",
+   "name": "Cranwell Resort Golf Course",
+   "destinationId": "berkshires",
+   "access": "resort",
+   "score": 68.0,
+   "rank": 583,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "escena-golf-club-palm-springs",
+   "name": "Escena Golf Club",
+   "destinationId": "palm-springs",
+   "access": "public",
+   "score": 68.0,
+   "rank": 584,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "glen-oak-country-club-poconos",
+   "name": "Glen Oak Country Club",
+   "destinationId": "poconos",
+   "access": "private",
+   "score": 68.0,
+   "rank": 585,
+   "booking": "private",
+   "bookingNote": "Members and their guests only."
+  },
+  {
+   "id": "green-valley-ranch-golf-club-denver",
+   "name": "Green Valley Ranch Golf Club",
+   "destinationId": "denver",
+   "access": "public",
+   "score": 68.0,
+   "rank": 586,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "highland-links-cape-cod",
+   "name": "Highland Links",
+   "destinationId": "cape-cod",
+   "access": "public",
+   "score": 68.0,
+   "rank": 587,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "indian-creek-golf-course-omaha",
+   "name": "Indian Creek Golf Course",
+   "destinationId": "omaha",
+   "access": "public",
+   "score": 68.0,
+   "rank": 588,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "langdon-farms-golf-club-portland",
+   "name": "Langdon Farms Golf Club",
+   "destinationId": "portland",
+   "access": "public",
+   "score": 68.0,
+   "rank": 589,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "legacy-golf-links-pinehurst",
+   "name": "Legacy Golf Links",
+   "destinationId": "pinehurst",
+   "access": "public",
+   "score": 68.0,
+   "rank": 590,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "mohonk-mountain-house-golf-course-hudson-valley",
+   "name": "Mohonk Mountain House Golf Course",
+   "destinationId": "hudson-valley",
+   "access": "resort",
+   "score": 68.0,
+   "rank": 591,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "oakhurst-links-white-sulphur",
+   "name": "Oakhurst Links",
+   "destinationId": "white-sulphur",
+   "access": "public",
+   "score": 68.0,
+   "rank": 592,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "sky-mountain-golf-course-st-george",
+   "name": "Sky Mountain Golf Course",
+   "destinationId": "st-george",
+   "access": "public",
+   "score": 68.0,
+   "rank": 593,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-frog-at-the-georgian-atlanta",
+   "name": "The Frog at The Georgian",
+   "destinationId": "atlanta",
+   "access": "public",
+   "score": 68.0,
+   "rank": 594,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-golf-club-at-red-rock-black-hills",
+   "name": "The Golf Club at Red Rock",
+   "destinationId": "black-hills",
+   "access": "public",
+   "score": 68.0,
+   "rank": 595,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tour-18-dallas-dallas",
+   "name": "Tour 18 Dallas",
+   "destinationId": "dallas",
+   "access": "public",
+   "score": 68.0,
+   "rank": 596,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "vail-golf-club-vail",
+   "name": "Vail Golf Club",
+   "destinationId": "vail",
+   "access": "public",
+   "score": 68.0,
+   "rank": 597,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "wildcat-golf-club-houston",
+   "name": "Wildcat Golf Club",
+   "destinationId": "houston",
+   "access": "public",
+   "score": 68.0,
+   "rank": 598,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "winchester-country-club-sacramento",
+   "name": "Winchester Country Club",
+   "destinationId": "sacramento",
+   "access": "public",
+   "score": 68.0,
+   "rank": 599,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "poppy-ridge-golf-course-bay-area",
+   "name": "Poppy Ridge Golf Course",
+   "destinationId": "bay-area",
+   "access": "public",
+   "score": 67.0,
+   "rank": 600,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "widgi-creek-golf-club-bend",
+   "name": "Widgi Creek Golf Club",
+   "destinationId": "bend",
+   "access": "public",
+   "score": 67.0,
+   "rank": 601,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "falcon-ridge-golf-course-mesquite-nv",
+   "name": "Falcon Ridge Golf Course",
+   "destinationId": "mesquite-nv",
+   "access": "public",
+   "score": 66.0,
+   "rank": 602,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "greenhorn-creek-resort-sacramento",
+   "name": "Greenhorn Creek Resort",
+   "destinationId": "sacramento",
+   "access": "resort",
+   "score": 66.0,
+   "rank": 603,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "hart-ranch-golf-course-black-hills",
+   "name": "Hart Ranch Golf Course",
+   "destinationId": "black-hills",
+   "access": "public",
+   "score": 66.0,
+   "rank": 604,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "banbury-golf-course-boise",
+   "name": "BanBury Golf Course",
+   "destinationId": "boise",
+   "access": "public",
+   "score": 65.0,
+   "rank": 605,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "coronado-golf-course-san-diego",
+   "name": "Coronado Golf Course",
+   "destinationId": "san-diego",
+   "access": "public",
+   "score": 65.0,
+   "rank": 606,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "eagle-vines-vineyards-golf-club-napa-sonoma",
+   "name": "Eagle Vines Vineyards Golf Club",
+   "destinationId": "napa-sonoma",
+   "access": "public",
+   "score": 65.0,
+   "rank": 607,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "lions-municipal-golf-course-austin",
+   "name": "Lions Municipal Golf Course",
+   "destinationId": "austin",
+   "access": "public",
+   "score": 65.0,
+   "rank": 608,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "shoal-creek-golf-course-kansas-city",
+   "name": "Shoal Creek Golf Course",
+   "destinationId": "kansas-city",
+   "access": "public",
+   "score": 65.0,
+   "rank": 609,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "the-bridges-golf-club-biloxi",
+   "name": "The Bridges Golf Club",
+   "destinationId": "biloxi",
+   "access": "public",
+   "score": 65.0,
+   "rank": 610,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "falcon-crest-golf-club-boise",
+   "name": "Falcon Crest Golf Club",
+   "destinationId": "boise",
+   "access": "public",
+   "score": 64.0,
+   "rank": 611,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "french-lick-valley-links-french-lick",
+   "name": "French Lick (Valley Links)",
+   "destinationId": "french-lick",
+   "access": "resort",
+   "score": 64.0,
+   "rank": 612,
+   "booking": "resort",
+   "bookingNote": "Booked through the resort, usually alongside a stay. Ask for the stay-and-play package and confirm how far ahead it opens."
+  },
+  {
+   "id": "nevel-meade-golf-course-louisville",
+   "name": "Nevel Meade Golf Course",
+   "destinationId": "louisville",
+   "access": "public",
+   "score": 64.0,
+   "rank": 613,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tahquitz-creek-legend-palm-springs",
+   "name": "Tahquitz Creek (Legend)",
+   "destinationId": "palm-springs",
+   "access": "public",
+   "score": 64.0,
+   "rank": 614,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "tijeras-creek-golf-club-los-angeles",
+   "name": "Tijeras Creek Golf Club",
+   "destinationId": "los-angeles",
+   "access": "public",
+   "score": 64.0,
+   "rank": 615,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "whitney-oaks-golf-club-sacramento",
+   "name": "Whitney Oaks Golf Club",
+   "destinationId": "sacramento",
+   "access": "public",
+   "score": 64.0,
+   "rank": 616,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "bigwood-golf-course-sun-valley",
+   "name": "Bigwood Golf Course",
+   "destinationId": "sun-valley",
+   "access": "public",
+   "score": 63.0,
+   "rank": 617,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "teal-bend-golf-club-sacramento",
+   "name": "Teal Bend Golf Club",
+   "destinationId": "sacramento",
+   "access": "public",
+   "score": 63.0,
+   "rank": 618,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "audubon-park-golf-course-new-orleans",
+   "name": "Audubon Park Golf Course",
+   "destinationId": "new-orleans",
+   "access": "public",
+   "score": 62.0,
+   "rank": 619,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "shadow-glen-golf-course-portland",
+   "name": "Shadow Glen Golf Course",
+   "destinationId": "portland",
+   "access": "public",
+   "score": 62.0,
+   "rank": 620,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "van-cortlandt-park-golf-course-new-york",
+   "name": "Van Cortlandt Park Golf Course",
+   "destinationId": "new-york",
+   "access": "public",
+   "score": 62.0,
+   "rank": 621,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  },
+  {
+   "id": "ala-wai-golf-course-oahu",
+   "name": "Ala Wai Golf Course",
+   "destinationId": "oahu",
+   "access": "public",
+   "score": 60.0,
+   "rank": 622,
+   "booking": "online",
+   "bookingNote": "Public tee times, bookable online."
+  }
+ ],
+ "bookingChannels": {
+  "online": "Public tee times bookable online.",
+  "resort": "Booked through the resort, normally tied to a stay.",
+  "phone": "Requires a phone call.",
+  "private": "Not bookable."
+ },
+ "bookingMethodology": "Curated from how each property sells golf. Resort and phone are asserted only where the booking route is known; everything else defaults to online. Replaceable per course by a live tee-time provider (see GolfNow affiliate API)."
+}

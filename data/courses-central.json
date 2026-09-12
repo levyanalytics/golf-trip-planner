@@ -1,0 +1,878 @@
+[
+{
+"name": "Sand Hills Golf Club",
+"dest": "mullen-ne",
+"access": "private",
+"score": 98.0
+},
+{
+"name": "Dismal River (White)",
+"dest": "mullen-ne",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Dismal River (Red)",
+"dest": "mullen-ne",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "The Prairie Club (Dunes)",
+"dest": "valentine-ne",
+"access": "resort",
+"score": 87.0
+},
+{
+"name": "The Prairie Club (Pines)",
+"dest": "valentine-ne",
+"access": "resort",
+"score": 81.0
+},
+{
+"name": "The Prairie Club (Horse Course)",
+"dest": "valentine-ne",
+"access": "resort",
+"score": 75.0
+},
+{
+"name": "Landmand Golf Club",
+"dest": "omaha",
+"access": "public",
+"score": 88.0
+},
+{
+"name": "Wild Horse Golf Club",
+"dest": "omaha",
+"access": "public",
+"score": 83.0
+},
+{
+"name": "Awarii Dunes Golf Club",
+"dest": "omaha",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Indian Creek Golf Course",
+"dest": "omaha",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Quarry Oaks Golf Club",
+"dest": "omaha",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Whistling Straits (Straits)",
+"dest": "kohler",
+"access": "resort",
+"score": 96.0
+},
+{
+"name": "Whistling Straits (Irish)",
+"dest": "kohler",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "Blackwolf Run (River)",
+"dest": "kohler",
+"access": "resort",
+"score": 90.0
+},
+{
+"name": "Blackwolf Run (Meadow Valleys)",
+"dest": "kohler",
+"access": "resort",
+"score": 81.0
+},
+{
+"name": "Sand Valley",
+"dest": "sand-valley",
+"access": "resort",
+"score": 92.0
+},
+{
+"name": "Mammoth Dunes",
+"dest": "sand-valley",
+"access": "resort",
+"score": 91.0
+},
+{
+"name": "The Lido",
+"dest": "sand-valley",
+"access": "resort",
+"score": 94.0
+},
+{
+"name": "Sedge Valley",
+"dest": "sand-valley",
+"access": "resort",
+"score": 89.0
+},
+{
+"name": "The Sandbox",
+"dest": "sand-valley",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Lawsonia (Links)",
+"dest": "madison-wi",
+"access": "public",
+"score": 85.0
+},
+{
+"name": "Erin Hills",
+"dest": "madison-wi",
+"access": "resort",
+"score": 89.0
+},
+{
+"name": "University Ridge Golf Course",
+"dest": "madison-wi",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "SentryWorld",
+"dest": "madison-wi",
+"access": "public",
+"score": 83.0
+},
+{
+"name": "Wild Rock Golf Club",
+"dest": "madison-wi",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "The Bull at Pinehurst Farms",
+"dest": "madison-wi",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Trappers Turn Golf Club",
+"dest": "madison-wi",
+"access": "public",
+"score": 69.0
+},
+{
+"name": "Arcadia Bluffs (Bluffs)",
+"dest": "traverse-city",
+"access": "public",
+"score": 91.0
+},
+{
+"name": "Arcadia Bluffs (South)",
+"dest": "traverse-city",
+"access": "public",
+"score": 85.0
+},
+{
+"name": "Crystal Downs Country Club",
+"dest": "traverse-city",
+"access": "private",
+"score": 95.0
+},
+{
+"name": "Kingsley Club",
+"dest": "traverse-city",
+"access": "private",
+"score": 89.0
+},
+{
+"name": "Forest Dunes",
+"dest": "gaylord",
+"access": "resort",
+"score": 88.0
+},
+{
+"name": "The Loop (Black)",
+"dest": "gaylord",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "The Loop (Red)",
+"dest": "gaylord",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "Treetops Resort (Masterpiece)",
+"dest": "gaylord",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Treetops Resort (Premier)",
+"dest": "gaylord",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "Garland Lodge (Monarch)",
+"dest": "gaylord",
+"access": "resort",
+"score": 70.0
+},
+{
+"name": "Otsego Club (Tribute)",
+"dest": "gaylord",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Bay Harbor Golf Club (Links/Quarry)",
+"dest": "harbor-springs",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "Boyne Highlands (Arthur Hills)",
+"dest": "harbor-springs",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Boyne Highlands (Heather)",
+"dest": "harbor-springs",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Boyne Mountain (Alpine)",
+"dest": "harbor-springs",
+"access": "resort",
+"score": 71.0
+},
+{
+"name": "Little Traverse Bay Golf Club",
+"dest": "harbor-springs",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Greywalls at Marquette Golf Club",
+"dest": "marquette",
+"access": "public",
+"score": 85.0
+},
+{
+"name": "Sweetgrass Golf Club",
+"dest": "marquette",
+"access": "resort",
+"score": 75.0
+},
+{
+"name": "Timberstone Golf Course",
+"dest": "marquette",
+"access": "public",
+"score": 78.0
+},
+{
+"name": "The Classic at Madden's",
+"dest": "brainerd",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Deacon's Lodge",
+"dest": "brainerd",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "The Pines at Grand View Lodge",
+"dest": "brainerd",
+"access": "resort",
+"score": 73.0
+},
+{
+"name": "Cragun's Legacy (Bobby's Legacy)",
+"dest": "brainerd",
+"access": "resort",
+"score": 71.0
+},
+{
+"name": "The Quarry at Giants Ridge",
+"dest": "duluth",
+"access": "public",
+"score": 84.0
+},
+{
+"name": "The Legend at Giants Ridge",
+"dest": "duluth",
+"access": "public",
+"score": 79.0
+},
+{
+"name": "The Wilderness at Fortune Bay",
+"dest": "duluth",
+"access": "resort",
+"score": 81.0
+},
+{
+"name": "Superior National at Lutsen",
+"dest": "duluth",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Interlachen Country Club",
+"dest": "minneapolis",
+"access": "private",
+"score": 87.0
+},
+{
+"name": "Hazeltine National Golf Club",
+"dest": "minneapolis",
+"access": "private",
+"score": 89.0
+},
+{
+"name": "Windsong Farm Golf Club",
+"dest": "minneapolis",
+"access": "private",
+"score": 86.0
+},
+{
+"name": "The Meadows at Mystic Lake",
+"dest": "minneapolis",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Rush Creek Golf Club",
+"dest": "minneapolis",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Chaska Town Course",
+"dest": "minneapolis",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Cog Hill (Dubsdread)",
+"dest": "chicago",
+"access": "public",
+"score": 85.0
+},
+{
+"name": "Chicago Golf Club",
+"dest": "chicago",
+"access": "private",
+"score": 97.0
+},
+{
+"name": "Medinah Country Club (No. 3)",
+"dest": "chicago",
+"access": "private",
+"score": 91.0
+},
+{
+"name": "Olympia Fields (North)",
+"dest": "chicago",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Rich Harvest Farms",
+"dest": "chicago",
+"access": "private",
+"score": 86.0
+},
+{
+"name": "Harborside International (Starboard)",
+"dest": "chicago",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "The Glen Club",
+"dest": "chicago",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "ThunderHawk Golf Club",
+"dest": "chicago",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Cantigny Golf",
+"dest": "chicago",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Pine Meadow Golf Club",
+"dest": "chicago",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "French Lick (Pete Dye Course)",
+"dest": "french-lick",
+"access": "resort",
+"score": 88.0
+},
+{
+"name": "French Lick (Donald Ross Course)",
+"dest": "french-lick",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "French Lick (Valley Links)",
+"dest": "french-lick",
+"access": "resort",
+"score": 64.0
+},
+{
+"name": "The Pfau Course at Indiana University",
+"dest": "indianapolis",
+"access": "public",
+"score": 82.0
+},
+{
+"name": "Victoria National Golf Club",
+"dest": "indianapolis",
+"access": "private",
+"score": 90.0
+},
+{
+"name": "Crooked Stick Golf Club",
+"dest": "indianapolis",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Purgatory Golf Club",
+"dest": "indianapolis",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Brickyard Crossing",
+"dest": "indianapolis",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Firestone Country Club (South)",
+"dest": "cleveland",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "Firestone Country Club (North)",
+"dest": "cleveland",
+"access": "resort",
+"score": 76.0
+},
+{
+"name": "Canterbury Golf Club",
+"dest": "cleveland",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "Sand Ridge Golf Club",
+"dest": "cleveland",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Fowler's Mill Golf Course",
+"dest": "cleveland",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "StoneWater Golf Club",
+"dest": "cleveland",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Muirfield Village Golf Club",
+"dest": "columbus-oh",
+"access": "private",
+"score": 94.0
+},
+{
+"name": "Scioto Country Club",
+"dest": "columbus-oh",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "The Golf Club",
+"dest": "columbus-oh",
+"access": "private",
+"score": 92.0
+},
+{
+"name": "Longaberger Golf Club",
+"dest": "columbus-oh",
+"access": "public",
+"score": 77.0
+},
+{
+"name": "Cooks Creek Golf Club",
+"dest": "columbus-oh",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Camargo Club",
+"dest": "cincinnati",
+"access": "private",
+"score": 91.0
+},
+{
+"name": "Kenwood Country Club (Kendale)",
+"dest": "cincinnati",
+"access": "private",
+"score": 78.0
+},
+{
+"name": "NCR Country Club (South)",
+"dest": "cincinnati",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Shaker Run Golf Club",
+"dest": "cincinnati",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Valhalla Golf Club",
+"dest": "louisville",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Keene Trace Golf Club (Champions Trace)",
+"dest": "louisville",
+"access": "semi",
+"score": 76.0
+},
+{
+"name": "Kearney Hill Golf Links",
+"dest": "louisville",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "Nevel Meade Golf Course",
+"dest": "louisville",
+"access": "public",
+"score": 64.0
+},
+{
+"name": "Ozarks National",
+"dest": "branson",
+"access": "resort",
+"score": 88.0
+},
+{
+"name": "Payne's Valley",
+"dest": "branson",
+"access": "resort",
+"score": 86.0
+},
+{
+"name": "Buffalo Ridge Springs",
+"dest": "branson",
+"access": "resort",
+"score": 82.0
+},
+{
+"name": "Mountain Top",
+"dest": "branson",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Top of the Rock",
+"dest": "branson",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Branson Hills Golf Club",
+"dest": "branson",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "Tiffany Greens Golf Club",
+"dest": "kansas-city",
+"access": "public",
+"score": 71.0
+},
+{
+"name": "The National Golf Club of Kansas City",
+"dest": "kansas-city",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Prairie Dunes Country Club",
+"dest": "kansas-city",
+"access": "private",
+"score": 95.0
+},
+{
+"name": "Flint Hills National Golf Club",
+"dest": "kansas-city",
+"access": "private",
+"score": 85.0
+},
+{
+"name": "Colbert Hills Golf Course",
+"dest": "kansas-city",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Shoal Creek Golf Course",
+"dest": "kansas-city",
+"access": "public",
+"score": 65.0
+},
+{
+"name": "Bellerive Country Club",
+"dest": "st-louis",
+"access": "private",
+"score": 87.0
+},
+{
+"name": "Old Warson Country Club",
+"dest": "st-louis",
+"access": "private",
+"score": 84.0
+},
+{
+"name": "The Club at Old Hawthorne",
+"dest": "st-louis",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "Gateway National Golf Links",
+"dest": "st-louis",
+"access": "public",
+"score": 70.0
+},
+{
+"name": "Annbriar Golf Course",
+"dest": "st-louis",
+"access": "public",
+"score": 69.0
+},
+{
+"name": "Pinnacle Country Club",
+"dest": "bentonville",
+"access": "private",
+"score": 76.0
+},
+{
+"name": "Blessings Golf Club",
+"dest": "bentonville",
+"access": "private",
+"score": 82.0
+},
+{
+"name": "Cliffhangers at Big Cedar Lodge",
+"dest": "branson",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "The Broadmoor (East)",
+"dest": "colorado-springs",
+"access": "resort",
+"score": 87.0
+},
+{
+"name": "The Broadmoor (West)",
+"dest": "colorado-springs",
+"access": "resort",
+"score": 80.0
+},
+{
+"name": "Cheyenne Mountain Resort",
+"dest": "colorado-springs",
+"access": "resort",
+"score": 70.0
+},
+{
+"name": "Garden of the Gods Resort",
+"dest": "colorado-springs",
+"access": "resort",
+"score": 75.0
+},
+{
+"name": "Ballyneal Golf Club",
+"dest": "denver",
+"access": "private",
+"score": 93.0
+},
+{
+"name": "Colorado Golf Club",
+"dest": "denver",
+"access": "private",
+"score": 89.0
+},
+{
+"name": "Cherry Hills Country Club",
+"dest": "denver",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "Fossil Trace Golf Club",
+"dest": "denver",
+"access": "public",
+"score": 74.0
+},
+{
+"name": "Arrowhead Golf Club",
+"dest": "denver",
+"access": "public",
+"score": 76.0
+},
+{
+"name": "Green Valley Ranch Golf Club",
+"dest": "denver",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Riverdale Dunes",
+"dest": "denver",
+"access": "public",
+"score": 73.0
+},
+{
+"name": "Red Sky Ranch (Fazio)",
+"dest": "vail",
+"access": "resort",
+"score": 84.0
+},
+{
+"name": "Red Sky Ranch (Norman)",
+"dest": "vail",
+"access": "resort",
+"score": 81.0
+},
+{
+"name": "Beaver Creek Golf Club",
+"dest": "vail",
+"access": "resort",
+"score": 74.0
+},
+{
+"name": "Cordillera (Summit)",
+"dest": "vail",
+"access": "resort",
+"score": 77.0
+},
+{
+"name": "Vail Golf Club",
+"dest": "vail",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Maroon Creek Club",
+"dest": "aspen",
+"access": "private",
+"score": 80.0
+},
+{
+"name": "Roaring Fork Club",
+"dest": "aspen",
+"access": "private",
+"score": 83.0
+},
+{
+"name": "Snowmass Club",
+"dest": "aspen",
+"access": "resort",
+"score": 72.0
+},
+{
+"name": "Aspen Golf Club",
+"dest": "aspen",
+"access": "public",
+"score": 69.0
+},
+{
+"name": "Paako Ridge Golf Club",
+"dest": "santa-fe",
+"access": "public",
+"score": 84.0
+},
+{
+"name": "Black Mesa Golf Club",
+"dest": "santa-fe",
+"access": "public",
+"score": 82.0
+},
+{
+"name": "Twin Warriors Golf Club",
+"dest": "santa-fe",
+"access": "resort",
+"score": 78.0
+},
+{
+"name": "Santa Ana Golf Club",
+"dest": "santa-fe",
+"access": "public",
+"score": 72.0
+},
+{
+"name": "The Club at Las Campanas (Sunset)",
+"dest": "santa-fe",
+"access": "private",
+"score": 79.0
+},
+{
+"name": "University of New Mexico Championship",
+"dest": "santa-fe",
+"access": "public",
+"score": 75.0
+},
+{
+"name": "Sutton Bay",
+"dest": "black-hills",
+"access": "private",
+"score": 88.0
+},
+{
+"name": "The Golf Club at Red Rock",
+"dest": "black-hills",
+"access": "public",
+"score": 68.0
+},
+{
+"name": "Hart Ranch Golf Course",
+"dest": "black-hills",
+"access": "public",
+"score": 66.0
+}
+]

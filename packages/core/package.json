@@ -1,0 +1,6 @@
+{
+  "name": "@golftrip/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/pipeline.js"
+}

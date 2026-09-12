@@ -1,0 +1,3907 @@
+{
+ "$schema": "golf-destination-dataset/v1",
+ "notes": "Golf destination clusters. lodgingSeed/amenitySeed are curated baselines used when no live provider is configured; LiveLodgingProvider and LiveAmenityProvider overwrite them at build time. seasonMonths = months (1-12) in normal playable season. anchorResortRooms = rooms concentrated in the destination's anchoring resort(s), for places where property COUNT understates real capacity. stayAndPlay marks destinations where you can sleep at the golf resort itself. rentalMarket 0-3 estimates short-term rental depth (curated; the live amenity provider measures tourism=apartment/guest_house instead).",
+ "amenityScale": {
+  "0": "none",
+  "1": "limited",
+  "2": "good",
+  "3": "excellent"
+ },
+ "destinations": [
+  {
+   "id": "bandon",
+   "name": "Bandon",
+   "state": "OR",
+   "lat": 43.119,
+   "lon": -124.409,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 9,
+    "total": 45,
+    "anchorResortRooms": 320
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Bandon Dunes Golf Resort",
+    "rooms": 320
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "pinehurst",
+   "name": "Pinehurst / Southern Pines",
+   "state": "NC",
+   "lat": 35.1954,
+   "lon": -79.4695,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 28,
+    "total": 95,
+    "anchorResortRooms": 500
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Pinehurst Resort",
+    "rooms": 500
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "myrtle-beach",
+   "name": "Myrtle Beach",
+   "state": "SC",
+   "lat": 33.6891,
+   "lon": -78.8867,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 85,
+    "total": 430,
+    "anchorResortRooms": 1500
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 1,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Barefoot / Grande Dunes / Marina Inn",
+    "rooms": 1500
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "hilton-head",
+   "name": "Hilton Head Island",
+   "state": "SC",
+   "lat": 32.2163,
+   "lon": -80.7526,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 34,
+    "total": 120,
+    "anchorResortRooms": 900
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sea Pines / Palmetto Dunes / Palmetto Bluff",
+    "rooms": 900
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "charleston",
+   "name": "Charleston / Kiawah",
+   "state": "SC",
+   "lat": 32.7765,
+   "lon": -79.9311,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 62,
+    "total": 240,
+    "anchorResortRooms": 405
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 1,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Kiawah Island Resort",
+    "rooms": 405
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "scottsdale",
+   "name": "Scottsdale / Phoenix",
+   "state": "AZ",
+   "lat": 33.4942,
+   "lon": -111.9261,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 110,
+    "total": 520,
+    "anchorResortRooms": 2500
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Boulders / Fairmont Princess / We-Ko-Pa",
+    "rooms": 2500
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "tucson",
+   "name": "Tucson",
+   "state": "AZ",
+   "lat": 32.2226,
+   "lon": -110.9747,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 24,
+    "total": 140
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 2,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "palm-springs",
+   "name": "Palm Springs / Coachella Valley",
+   "state": "CA",
+   "lat": 33.8303,
+   "lon": -116.5453,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 58,
+    "total": 260,
+    "anchorResortRooms": 1200
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "La Quinta Resort / Omni Rancho Las Palmas",
+    "rooms": 1200
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "monterey",
+   "name": "Monterey Peninsula",
+   "state": "CA",
+   "lat": 36.57,
+   "lon": -121.92,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 41,
+    "total": 170,
+    "anchorResortRooms": 430
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "The Lodge at Pebble Beach / Inn at Spanish Bay",
+    "rooms": 430
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "las-vegas",
+   "name": "Las Vegas",
+   "state": "NV",
+   "lat": 36.1699,
+   "lon": -115.1398,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 95,
+    "total": 390,
+    "anchorResortRooms": 3000
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Wynn / MGM properties",
+    "rooms": 3000
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "kohler",
+   "name": "Kohler / Sheboygan",
+   "state": "WI",
+   "lat": 43.74,
+   "lon": -87.78,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 7,
+    "total": 38,
+    "anchorResortRooms": 240
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 1,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "The American Club / Inn on Woodlake",
+    "rooms": 240
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "sand-valley",
+   "name": "Sand Valley / Nekoosa",
+   "state": "WI",
+   "lat": 44.23,
+   "lon": -89.88,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 4,
+    "total": 22,
+    "anchorResortRooms": 180
+   },
+   "amenitySeed": {
+    "sightseeing": 1,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sand Valley Golf Resort",
+    "rooms": 180
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "madison-wi",
+   "name": "Madison / Green Lake",
+   "state": "WI",
+   "lat": 43.0731,
+   "lon": -89.4012,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 19,
+    "total": 110
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "traverse-city",
+   "name": "Traverse City / Northern Michigan",
+   "state": "MI",
+   "lat": 44.7631,
+   "lon": -85.6206,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 17,
+    "total": 95,
+    "anchorResortRooms": 600
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Crystal Mountain / Grand Traverse Resort",
+    "rooms": 600
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "gaylord",
+   "name": "Gaylord / Roscommon",
+   "state": "MI",
+   "lat": 44.9997,
+   "lon": -84.6747,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 6,
+    "total": 42,
+    "anchorResortRooms": 500
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Treetops / Forest Dunes lodging",
+    "rooms": 500
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "harbor-springs",
+   "name": "Harbor Springs / Bay Harbor",
+   "state": "MI",
+   "lat": 45.4314,
+   "lon": -84.9919,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 8,
+    "total": 40,
+    "anchorResortRooms": 400
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Boyne Highlands / Inn at Bay Harbor",
+    "rooms": 400
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "marquette",
+   "name": "Marquette",
+   "state": "MI",
+   "lat": 46.5436,
+   "lon": -87.3954,
+   "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 4,
+    "total": 26,
+    "anchorResortRooms": 300
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Island Resort / local inns",
+    "rooms": 200
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "brainerd",
+   "name": "Brainerd Lakes",
+   "state": "MN",
+   "lat": 46.358,
+   "lon": -94.2008,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 6,
+    "total": 48,
+    "anchorResortRooms": 400
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Madden's / Grand View Lodge",
+    "rooms": 400
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "duluth",
+   "name": "Duluth / Iron Range",
+   "state": "MN",
+   "lat": 46.7867,
+   "lon": -92.1005,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 9,
+    "total": 58,
+    "anchorResortRooms": 300
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Giants Ridge / Fortune Bay",
+    "rooms": 300
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "minneapolis",
+   "name": "Minneapolis / St. Paul",
+   "state": "MN",
+   "lat": 44.9778,
+   "lon": -93.265,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 54,
+    "total": 300
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "mullen-ne",
+   "name": "Mullen / Sand Hills",
+   "state": "NE",
+   "lat": 42.043,
+   "lon": -101.043,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 0,
+    "total": 4,
+    "anchorResortRooms": 60
+   },
+   "amenitySeed": {
+    "sightseeing": 1,
+    "nightlife": 0,
+    "sports": 0,
+    "dining": 0
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sand Hills / Dismal River lodging (members and guests)",
+    "rooms": 60
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "valentine-ne",
+   "name": "Valentine",
+   "state": "NE",
+   "lat": 42.873,
+   "lon": -100.551,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 1,
+    "total": 9,
+    "anchorResortRooms": 70
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 0,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "The Prairie Club lodging",
+    "rooms": 70
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "omaha",
+   "name": "Omaha / Eastern Nebraska",
+   "state": "NE",
+   "lat": 41.2565,
+   "lon": -95.9345,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 21,
+    "total": 130
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 3,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "bend",
+   "name": "Bend / Sunriver",
+   "state": "OR",
+   "lat": 44.0582,
+   "lon": -121.3153,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 15,
+    "total": 90,
+    "anchorResortRooms": 600
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sunriver / Pronghorn / Tetherow",
+    "rooms": 600
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "portland",
+   "name": "Portland",
+   "state": "OR",
+   "lat": 45.5152,
+   "lon": -122.6784,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 38,
+    "total": 200
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "seattle",
+   "name": "Seattle / Tacoma",
+   "state": "WA",
+   "lat": 47.6062,
+   "lon": -122.3321,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 62,
+    "total": 320
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "brewster-wa",
+   "name": "Brewster / North Central WA",
+   "state": "WA",
+   "lat": 48.0968,
+   "lon": -119.781,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 2,
+    "total": 14,
+    "anchorResortRooms": 37
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 0,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Inn at Gamble Sands",
+    "rooms": 37
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "walla-walla",
+   "name": "Walla Walla",
+   "state": "WA",
+   "lat": 46.0646,
+   "lon": -118.343,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 6,
+    "total": 30
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "spokane",
+   "name": "Spokane / Coeur d'Alene",
+   "state": "WA",
+   "lat": 47.6588,
+   "lon": -117.426,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 14,
+    "total": 85,
+    "anchorResortRooms": 338
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Coeur d'Alene Resort",
+    "rooms": 338
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "streamsong",
+   "name": "Streamsong / Central Florida",
+   "state": "FL",
+   "lat": 27.656,
+   "lon": -81.899,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 3,
+    "total": 16,
+    "anchorResortRooms": 228
+   },
+   "amenitySeed": {
+    "sightseeing": 1,
+    "nightlife": 0,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Streamsong Resort",
+    "rooms": 228
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "orlando",
+   "name": "Orlando",
+   "state": "FL",
+   "lat": 28.5383,
+   "lon": -81.3792,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 120,
+    "total": 580,
+    "anchorResortRooms": 2000
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Grand Cypress / Reunion / Waldorf",
+    "rooms": 2000
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "tampa",
+   "name": "Tampa / St. Petersburg",
+   "state": "FL",
+   "lat": 27.9506,
+   "lon": -82.4572,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 52,
+    "total": 280,
+    "anchorResortRooms": 700
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Innisbrook / Cabot Citrus Farms",
+    "rooms": 700
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "naples",
+   "name": "Naples / Fort Myers",
+   "state": "FL",
+   "lat": 26.142,
+   "lon": -81.7948,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 40,
+    "total": 190,
+    "anchorResortRooms": 600
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Ritz-Carlton Tiburon / LaPlaya",
+    "rooms": 600
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "palm-beach",
+   "name": "Palm Beach / Treasure Coast",
+   "state": "FL",
+   "lat": 26.7153,
+   "lon": -80.0534,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 46,
+    "total": 220,
+    "anchorResortRooms": 360
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "PGA National Resort",
+    "rooms": 360
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "miami",
+   "name": "Miami / Fort Lauderdale",
+   "state": "FL",
+   "lat": 25.7617,
+   "lon": -80.1918,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 105,
+    "total": 520
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "jacksonville",
+   "name": "Jacksonville / Ponte Vedra",
+   "state": "FL",
+   "lat": 30.3322,
+   "lon": -81.6557,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 33,
+    "total": 180,
+    "anchorResortRooms": 700
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 2,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sawgrass Marriott / Ponte Vedra Inn",
+    "rooms": 700
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "destin",
+   "name": "Destin / Panhandle",
+   "state": "FL",
+   "lat": 30.3935,
+   "lon": -86.4958,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 27,
+    "total": 160,
+    "anchorResortRooms": 1250
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sandestin Golf and Beach Resort",
+    "rooms": 1250
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "gulf-shores",
+   "name": "Gulf Shores / Mobile Bay",
+   "state": "AL",
+   "lat": 30.246,
+   "lon": -87.7008,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 14,
+    "total": 95,
+    "anchorResortRooms": 405
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "The Grand Hotel / Lakewood",
+    "rooms": 405
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "biloxi",
+   "name": "Biloxi / Gulfport",
+   "state": "MS",
+   "lat": 30.396,
+   "lon": -88.8853,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 16,
+    "total": 85,
+    "anchorResortRooms": 1740
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Beau Rivage",
+    "rooms": 1740
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "new-orleans",
+   "name": "New Orleans",
+   "state": "LA",
+   "lat": 29.9511,
+   "lon": -90.0715,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 48,
+    "total": 260
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "west-point-ms",
+   "name": "West Point / Starkville",
+   "state": "MS",
+   "lat": 33.6076,
+   "lon": -88.6503,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 3,
+    "total": 22,
+    "anchorResortRooms": 60
+   },
+   "amenitySeed": {
+    "sightseeing": 1,
+    "nightlife": 1,
+    "sports": 2,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Old Waverly / Mossy Oak cottages",
+    "rooms": 60
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "birmingham",
+   "name": "Birmingham / RTJ Trail North",
+   "state": "AL",
+   "lat": 33.5186,
+   "lon": -86.8104,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 18,
+    "total": 110,
+    "anchorResortRooms": 259
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 2,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Renaissance Ross Bridge",
+    "rooms": 259
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "atlanta",
+   "name": "Atlanta",
+   "state": "GA",
+   "lat": 33.749,
+   "lon": -84.388,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 70,
+    "total": 380
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "lake-oconee",
+   "name": "Lake Oconee / Greensboro",
+   "state": "GA",
+   "lat": 33.409,
+   "lon": -83.221,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 5,
+    "total": 24,
+    "anchorResortRooms": 400
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Reynolds Lake Oconee / Ritz-Carlton",
+    "rooms": 400
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "sea-island",
+   "name": "Sea Island / Golden Isles",
+   "state": "GA",
+   "lat": 31.199,
+   "lon": -81.336,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 11,
+    "total": 48,
+    "anchorResortRooms": 275
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sea Island Resort",
+    "rooms": 275
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "savannah",
+   "name": "Savannah",
+   "state": "GA",
+   "lat": 32.0809,
+   "lon": -81.0912,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 32,
+    "total": 150
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "augusta",
+   "name": "Augusta",
+   "state": "GA",
+   "lat": 33.4735,
+   "lon": -82.0105,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 9,
+    "total": 70
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 1,
+    "sports": 1,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "asheville",
+   "name": "Asheville / Western NC",
+   "state": "NC",
+   "lat": 35.5951,
+   "lon": -82.5515,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 22,
+    "total": 130,
+    "anchorResortRooms": 513
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Omni Grove Park Inn",
+    "rooms": 513
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "charlotte",
+   "name": "Charlotte",
+   "state": "NC",
+   "lat": 35.2271,
+   "lon": -80.8431,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 40,
+    "total": 220
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "raleigh",
+   "name": "Raleigh / Durham / Chapel Hill",
+   "state": "NC",
+   "lat": 35.7796,
+   "lon": -78.6382,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 34,
+    "total": 200
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "wilmington-nc",
+   "name": "Wilmington / Brunswick Islands",
+   "state": "NC",
+   "lat": 34.2257,
+   "lon": -77.9447,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 14,
+    "total": 90
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "williamsburg",
+   "name": "Williamsburg / Virginia Peninsula",
+   "state": "VA",
+   "lat": 37.2707,
+   "lon": -76.7075,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 16,
+    "total": 110,
+    "anchorResortRooms": 500
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Kingsmill Resort / Williamsburg Inn",
+    "rooms": 500
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "virginia-beach",
+   "name": "Virginia Beach / Norfolk",
+   "state": "VA",
+   "lat": 36.8529,
+   "lon": -75.978,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 26,
+    "total": 170,
+    "anchorResortRooms": 120
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Bay Creek Resort",
+    "rooms": 120
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "hot-springs-va",
+   "name": "Hot Springs / Bath County",
+   "state": "VA",
+   "lat": 37.999,
+   "lon": -79.83,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 3,
+    "total": 14,
+    "anchorResortRooms": 483
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 0,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "The Omni Homestead",
+    "rooms": 483
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "meadows-of-dan",
+   "name": "Meadows of Dan / Blue Ridge VA",
+   "state": "VA",
+   "lat": 36.734,
+   "lon": -80.402,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 2,
+    "total": 11,
+    "anchorResortRooms": 60
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 0,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Primland Resort",
+    "rooms": 60
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "white-sulphur",
+   "name": "White Sulphur Springs",
+   "state": "WV",
+   "lat": 37.797,
+   "lon": -80.297,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 3,
+    "total": 15,
+    "anchorResortRooms": 710
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "The Greenbrier",
+    "rooms": 710
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "pittsburgh",
+   "name": "Pittsburgh / Laurel Highlands",
+   "state": "PA",
+   "lat": 40.4406,
+   "lon": -79.9959,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 30,
+    "total": 180,
+    "anchorResortRooms": 350
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Nemacolin",
+    "rooms": 350
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "philadelphia",
+   "name": "Philadelphia",
+   "state": "PA",
+   "lat": 39.9526,
+   "lon": -75.1652,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 48,
+    "total": 250
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "poconos",
+   "name": "Poconos",
+   "state": "PA",
+   "lat": 41.122,
+   "lon": -75.366,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 8,
+    "total": 60,
+    "anchorResortRooms": 700
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Hershey Lodge / Skytop",
+    "rooms": 700
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "atlantic-city",
+   "name": "Atlantic City / South Jersey",
+   "state": "NJ",
+   "lat": 39.3643,
+   "lon": -74.4229,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 18,
+    "total": 95,
+    "anchorResortRooms": 1200
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Seaview / casino hotels",
+    "rooms": 1200
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "long-island",
+   "name": "Long Island",
+   "state": "NY",
+   "lat": 40.8,
+   "lon": -73.1,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 24,
+    "total": 140
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "new-york",
+   "name": "New York City Metro",
+   "state": "NY",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 180,
+    "total": 700
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "hudson-valley",
+   "name": "Hudson Valley / Catskills",
+   "state": "NY",
+   "lat": 41.7,
+   "lon": -74.0,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 14,
+    "total": 85
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "finger-lakes",
+   "name": "Finger Lakes / Rochester",
+   "state": "NY",
+   "lat": 42.8864,
+   "lon": -77.2,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 12,
+    "total": 80,
+    "anchorResortRooms": 700
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Turning Stone Resort",
+    "rooms": 700
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "boston",
+   "name": "Boston",
+   "state": "MA",
+   "lat": 42.3601,
+   "lon": -71.0589,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 58,
+    "total": 280
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "cape-cod",
+   "name": "Cape Cod",
+   "state": "MA",
+   "lat": 41.6688,
+   "lon": -70.2962,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 20,
+    "total": 130
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "berkshires",
+   "name": "Berkshires",
+   "state": "MA",
+   "lat": 42.4501,
+   "lon": -73.2545,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 11,
+    "total": 60
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "newport-ri",
+   "name": "Newport",
+   "state": "RI",
+   "lat": 41.4901,
+   "lon": -71.3128,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 16,
+    "total": 75
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "connecticut",
+   "name": "Hartford / New Haven",
+   "state": "CT",
+   "lat": 41.5,
+   "lon": -72.7,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 18,
+    "total": 110
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "coastal-maine",
+   "name": "Coastal Maine",
+   "state": "ME",
+   "lat": 43.6591,
+   "lon": -70.2568,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 15,
+    "total": 95,
+    "anchorResortRooms": 400
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Samoset / Sugarloaf",
+    "rooms": 400
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "vermont",
+   "name": "Vermont",
+   "state": "VT",
+   "lat": 44.2601,
+   "lon": -72.5754,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 13,
+    "total": 80,
+    "anchorResortRooms": 300
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Stowe Mountain Lodge / Woodstock Inn",
+    "rooms": 300
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "chicago",
+   "name": "Chicago",
+   "state": "IL",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 88,
+    "total": 420
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "french-lick",
+   "name": "French Lick",
+   "state": "IN",
+   "lat": 38.5487,
+   "lon": -86.6197,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 3,
+    "total": 18,
+    "anchorResortRooms": 686
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "French Lick Resort",
+    "rooms": 686
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "indianapolis",
+   "name": "Indianapolis / Bloomington",
+   "state": "IN",
+   "lat": 39.7684,
+   "lon": -86.1581,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 30,
+    "total": 180
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 3,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland / Akron",
+   "state": "OH",
+   "lat": 41.4993,
+   "lon": -81.6944,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 26,
+    "total": 160
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 3,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "columbus-oh",
+   "name": "Columbus",
+   "state": "OH",
+   "lat": 39.9612,
+   "lon": -82.9988,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 25,
+    "total": 150
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "cincinnati",
+   "name": "Cincinnati / Dayton",
+   "state": "OH",
+   "lat": 39.1031,
+   "lon": -84.512,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 24,
+    "total": 150
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 3,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "louisville",
+   "name": "Louisville / Lexington",
+   "state": "KY",
+   "lat": 38.2527,
+   "lon": -85.7585,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 22,
+    "total": 140
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "nashville",
+   "name": "Nashville",
+   "state": "TN",
+   "lat": 36.1627,
+   "lon": -86.7816,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 46,
+    "total": 240,
+    "anchorResortRooms": 2888
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Gaylord Opryland",
+    "rooms": 2888
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "knoxville",
+   "name": "Knoxville / Smokies",
+   "state": "TN",
+   "lat": 35.9606,
+   "lon": -83.9207,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 16,
+    "total": 110
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 2,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "chattanooga",
+   "name": "Chattanooga / McLemore",
+   "state": "TN",
+   "lat": 35.0456,
+   "lon": -85.3097,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 12,
+    "total": 80,
+    "anchorResortRooms": 245
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "McLemore / Cloudland at McLemore Resort",
+    "rooms": 245
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis",
+   "state": "TN",
+   "lat": 35.1495,
+   "lon": -90.049,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 20,
+    "total": 130
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "branson",
+   "name": "Branson / Ozarks",
+   "state": "MO",
+   "lat": 36.6437,
+   "lon": -93.2185,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 11,
+    "total": 120,
+    "anchorResortRooms": 400
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Big Cedar Lodge",
+    "rooms": 400
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "kansas-city",
+   "name": "Kansas City",
+   "state": "MO",
+   "lat": 39.0997,
+   "lon": -94.5786,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 28,
+    "total": 170
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "st-louis",
+   "name": "St. Louis",
+   "state": "MO",
+   "lat": 38.627,
+   "lon": -90.1994,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 26,
+    "total": 160
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 3,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "bentonville",
+   "name": "Bentonville / NW Arkansas",
+   "state": "AR",
+   "lat": 36.3729,
+   "lon": -94.2088,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 12,
+    "total": 75
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "dallas",
+   "name": "Dallas / Fort Worth",
+   "state": "TX",
+   "lat": 32.7767,
+   "lon": -96.797,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 78,
+    "total": 420,
+    "anchorResortRooms": 500
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Omni PGA Frisco",
+    "rooms": 500
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "austin",
+   "name": "Austin / Hill Country",
+   "state": "TX",
+   "lat": 30.2672,
+   "lon": -97.7431,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 44,
+    "total": 240,
+    "anchorResortRooms": 600
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Barton Creek / Horseshoe Bay",
+    "rooms": 600
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "san-antonio",
+   "name": "San Antonio",
+   "state": "TX",
+   "lat": 29.4241,
+   "lon": -98.4936,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 38,
+    "total": 220,
+    "anchorResortRooms": 1400
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 2,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "JW Marriott Hill Country / La Cantera",
+    "rooms": 1400
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "houston",
+   "name": "Houston",
+   "state": "TX",
+   "lat": 29.7604,
+   "lon": -95.3698,
+   "seasonMonths": [
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 60,
+    "total": 340
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "denver",
+   "name": "Denver / Front Range",
+   "state": "CO",
+   "lat": 39.7392,
+   "lon": -104.9903,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 52,
+    "total": 290
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "colorado-springs",
+   "name": "Colorado Springs",
+   "state": "CO",
+   "lat": 38.8339,
+   "lon": -104.8214,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 14,
+    "total": 95,
+    "anchorResortRooms": 784
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "The Broadmoor",
+    "rooms": 784
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "vail",
+   "name": "Vail / Beaver Creek",
+   "state": "CO",
+   "lat": 39.6403,
+   "lon": -106.3742,
+   "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 22,
+    "total": 100,
+    "anchorResortRooms": 900
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Beaver Creek / Cordillera",
+    "rooms": 900
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "aspen",
+   "name": "Aspen / Snowmass",
+   "state": "CO",
+   "lat": 39.1911,
+   "lon": -106.8175,
+   "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 18,
+    "total": 80,
+    "anchorResortRooms": 200
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Snowmass Club",
+    "rooms": 200
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "santa-fe",
+   "name": "Santa Fe / Albuquerque",
+   "state": "NM",
+   "lat": 35.687,
+   "lon": -105.9378,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 20,
+    "total": 120,
+    "anchorResortRooms": 350
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Hyatt Regency Tamaya",
+    "rooms": 350
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "salt-lake",
+   "name": "Salt Lake City / Park City",
+   "state": "UT",
+   "lat": 40.7608,
+   "lon": -111.891,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 40,
+    "total": 220
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "st-george",
+   "name": "St. George / Zion",
+   "state": "UT",
+   "lat": 37.0965,
+   "lon": -113.5684,
+   "seasonMonths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 13,
+    "total": 90,
+    "anchorResortRooms": 400
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Black Desert Resort / Sand Hollow",
+    "rooms": 400
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "mesquite-nv",
+   "name": "Mesquite",
+   "state": "NV",
+   "lat": 36.8055,
+   "lon": -114.0672,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 4,
+    "total": 18,
+    "anchorResortRooms": 1100
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "CasaBlanca / Falcon Ridge",
+    "rooms": 1100
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "reno-tahoe",
+   "name": "Reno / Lake Tahoe",
+   "state": "NV",
+   "lat": 39.5296,
+   "lon": -119.8138,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 26,
+    "total": 140,
+    "anchorResortRooms": 154
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Edgewood Tahoe Resort",
+    "rooms": 154
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "boise",
+   "name": "Boise",
+   "state": "ID",
+   "lat": 43.615,
+   "lon": -116.2023,
+   "seasonMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 15,
+    "total": 95
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 1,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "sun-valley",
+   "name": "Sun Valley",
+   "state": "ID",
+   "lat": 43.6971,
+   "lon": -114.3517,
+   "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 9,
+    "total": 40,
+    "anchorResortRooms": 250
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Sun Valley Resort",
+    "rooms": 250
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "bozeman",
+   "name": "Bozeman / Big Sky",
+   "state": "MT",
+   "lat": 45.677,
+   "lon": -111.0429,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 16,
+    "total": 90
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "whitefish",
+   "name": "Whitefish / Flathead",
+   "state": "MT",
+   "lat": 48.4111,
+   "lon": -114.3376,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 10,
+    "total": 55,
+    "anchorResortRooms": 300
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Wilderness Club",
+    "rooms": 120
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "jackson-hole",
+   "name": "Jackson Hole",
+   "state": "WY",
+   "lat": 43.4799,
+   "lon": -110.7624,
+   "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 19,
+    "total": 85,
+    "anchorResortRooms": 600
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Teton Pines / Snake River Sporting Club",
+    "rooms": 150
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "black-hills",
+   "name": "Black Hills / Rapid City",
+   "state": "SD",
+   "lat": 44.0805,
+   "lon": -103.231,
+   "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 8,
+    "total": 70
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 1
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "bay-area",
+   "name": "San Francisco Bay Area",
+   "state": "CA",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 95,
+    "total": 450
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 2
+  },
+  {
+   "id": "san-diego",
+   "name": "San Diego",
+   "state": "CA",
+   "lat": 32.7157,
+   "lon": -117.1611,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 68,
+    "total": 330,
+    "anchorResortRooms": 900
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 2,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Fairmont Grand Del Mar / Park Hyatt Aviara / Barona",
+    "rooms": 900
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "los-angeles",
+   "name": "Los Angeles / Orange County",
+   "state": "CA",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 140,
+    "total": 620,
+    "anchorResortRooms": 600
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 3,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Pelican Hill / Waldorf Monarch Beach",
+    "rooms": 600
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "santa-barbara",
+   "name": "Santa Barbara / Central Coast",
+   "state": "CA",
+   "lat": 34.4208,
+   "lon": -119.6982,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 28,
+    "total": 140
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": false,
+    "resort": null,
+    "rooms": 0
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "napa-sonoma",
+   "name": "Napa / Sonoma",
+   "state": "CA",
+   "lat": 38.2975,
+   "lon": -122.2869,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 34,
+    "total": 160,
+    "anchorResortRooms": 380
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Silverado Resort",
+    "rooms": 380
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento / Gold Country",
+   "state": "CA",
+   "lat": 38.5816,
+   "lon": -121.4944,
+   "seasonMonths": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 22,
+    "total": 140,
+    "anchorResortRooms": 150
+   },
+   "amenitySeed": {
+    "sightseeing": 2,
+    "nightlife": 2,
+    "sports": 2,
+    "dining": 2
+   },
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Saddle Creek / Greenhorn Creek",
+    "rooms": 150
+   },
+   "rentalMarket": 1
+  },
+  {
+   "id": "oahu",
+   "name": "Oahu",
+   "state": "HI",
+   "lat": 21.3069,
+   "lon": -157.8583,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 60,
+    "total": 260,
+    "anchorResortRooms": 900
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 3,
+    "sports": 1,
+    "dining": 3
+   },
+   "island": "oahu",
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Turtle Bay / Ko Olina",
+    "rooms": 900
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "maui",
+   "name": "Maui",
+   "state": "HI",
+   "lat": 20.7984,
+   "lon": -156.3319,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 38,
+    "total": 150,
+    "anchorResortRooms": 900
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 2,
+    "sports": 0,
+    "dining": 3
+   },
+   "island": "maui",
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Kapalua / Wailea resorts",
+    "rooms": 900
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "big-island",
+   "name": "Hawaii Island (Kohala Coast)",
+   "state": "HI",
+   "lat": 19.92,
+   "lon": -155.88,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 22,
+    "total": 95,
+    "anchorResortRooms": 600
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "island": "hawaii",
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Mauna Kea / Mauna Lani / Hualalai",
+    "rooms": 600
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "kauai",
+   "name": "Kauai",
+   "state": "HI",
+   "lat": 22.0964,
+   "lon": -159.5261,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 18,
+    "total": 80,
+    "anchorResortRooms": 700
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 1,
+    "sports": 0,
+    "dining": 2
+   },
+   "island": "kauai",
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Princeville / Grand Hyatt Kauai",
+    "rooms": 700
+   },
+   "rentalMarket": 3
+  },
+  {
+   "id": "lanai",
+   "name": "Lanai",
+   "state": "HI",
+   "lat": 20.8283,
+   "lon": -156.9199,
+   "seasonMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "lodgingSeed": {
+    "quality4Plus": 2,
+    "total": 4,
+    "anchorResortRooms": 213
+   },
+   "amenitySeed": {
+    "sightseeing": 3,
+    "nightlife": 0,
+    "sports": 0,
+    "dining": 1
+   },
+   "island": "lanai",
+   "stayAndPlay": {
+    "onSite": true,
+    "resort": "Four Seasons Lanai",
+    "rooms": 213
+   },
+   "rentalMarket": 1
+  }
+ ]
+}

@@ -1,0 +1,586 @@
+<title>Shipping The Fourball Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;900&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<style>
+  :root {
+    --bg: #edf0f3;
+    --surface: #fbfcfd;
+    --surface-2: #e3e8ed;
+    --ink: #131a24;
+    --ink-2: #3f4c5c;
+    --muted: #6d7c8d;
+    --line: #ccd4dd;
+    --line-2: #a8b4c2;
+    --blue: #1d5a85;
+    --blue-wash: #dce8f1;
+    --amber: #8f5c0d;
+    --amber-wash: #f6e8cf;
+    --red: #8e3129;
+    --red-wash: #f5dcd8;
+    --green: #256047;
+    --green-wash: #d7e8e0;
+    --measure: 68ch;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101519;
+      --surface: #182027;
+      --surface-2: #202a33;
+      --ink: #e4eaf0;
+      --ink-2: #b0bcc9;
+      --muted: #83909e;
+      --line: #28333d;
+      --line-2: #3a4855;
+      --blue: #6aaed6;
+      --blue-wash: #17313f;
+      --amber: #d9a557;
+      --amber-wash: #33260f;
+      --red: #dd8076;
+      --red-wash: #371c19;
+      --green: #6fb897;
+      --green-wash: #163025;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101519;
+    --surface: #182027;
+    --surface-2: #202a33;
+    --ink: #e4eaf0;
+    --ink-2: #b0bcc9;
+    --muted: #83909e;
+    --line: #28333d;
+    --line-2: #3a4855;
+    --blue: #6aaed6;
+    --blue-wash: #17313f;
+    --amber: #d9a557;
+    --amber-wash: #33260f;
+    --red: #dd8076;
+    --red-wash: #371c19;
+    --green: #6fb897;
+    --green-wash: #163025;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 1.06rem;
+    line-height: 1.62;
+  }
+  h1, h2, h3, .display {
+    font-family: "Chivo", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+  code, kbd, .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  code {
+    font-size: 0.84em;
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    word-break: break-word;
+  }
+  a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  p { margin: 0 0 0.85em; }
+  p:last-child { margin-bottom: 0; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 20px; padding-block: 0 80px; }
+
+  /* ---------- progress ---------- */
+  .progress {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding-block: 10px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .bar { flex: 1 1 180px; height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 120px; }
+  .bar i { display: block; height: 100%; width: 0%; background: var(--green); transition: width .25s ease; }
+  .progress span { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding-block: 30px 22px; }
+  .kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 10px;
+  }
+  .masthead h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 900; line-height: 1.03; }
+  .masthead .sub { margin-top: 12px; color: var(--ink-2); max-width: var(--measure); font-size: 1.12rem; }
+
+  /* ---------- answer block ---------- */
+  .answers { margin-block: 26px; display: flex; flex-direction: column; gap: 0; }
+  .qa { border-top: 1px solid var(--line); padding-block: 16px; }
+  .qa:last-child { border-bottom: 1px solid var(--line); }
+  .qa h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; }
+  .qa p { color: var(--ink-2); max-width: var(--measure); }
+  .verdict {
+    font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 2px; margin-right: 9px;
+    background: var(--blue-wash); color: var(--blue); white-space: nowrap;
+  }
+  .corrected {
+    margin-top: 9px; padding: 9px 12px; background: var(--amber-wash);
+    border-left: 3px solid var(--amber); font-size: 0.9rem; max-width: var(--measure);
+  }
+  .corrected b { font-family: "Chivo", sans-serif; font-size: 0.85rem; display: block; margin-bottom: 2px; }
+
+  /* ---------- shape diagram ---------- */
+  .shape { margin-block: 30px; }
+  .shape-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 620px) { .shape-grid { grid-template-columns: 1fr; } }
+  .piece { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 15px 16px; }
+  .piece h4 { font-family: "Chivo", sans-serif; font-size: 0.95rem; font-weight: 700; margin: 0 0 3px; }
+  .piece .where { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--blue); letter-spacing: 0.04em; }
+  .piece p { font-size: 0.93rem; color: var(--ink-2); margin: 8px 0 0; }
+
+  /* ---------- phases ---------- */
+  .phase { border-top: 2px solid var(--ink); padding-block: 26px 8px; margin-top: 34px; }
+  .phase-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .phase-num {
+    font-family: "JetBrains Mono", monospace; font-weight: 700;
+    font-size: 0.78rem; color: var(--blue); letter-spacing: 0.1em;
+  }
+  .phase-head h2 { font-size: 1.5rem; font-weight: 700; flex: 1 1 auto; }
+  .time { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+  .phase > p { max-width: var(--measure); color: var(--ink-2); margin-top: 10px; }
+
+  ol.steps { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  ol.steps > li {
+    display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px;
+    padding: 11px 0; border-bottom: 1px solid var(--line); align-items: start;
+  }
+  ol.steps input[type="checkbox"] { margin-top: 6px; width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; }
+  ol.steps .body { min-width: 0; max-width: var(--measure); }
+  ol.steps li.done .body > :not(.keep) { opacity: 0.5; }
+  ol.steps .body > p:first-child { margin-bottom: 0.4em; }
+
+  /* ---------- callouts ---------- */
+  .note {
+    margin: 12px 0; padding: 12px 14px;
+    border-left: 3px solid var(--line-2); background: var(--surface);
+    font-size: 0.95rem; border-radius: 0 3px 3px 0;
+  }
+  .note.warn { border-left-color: var(--amber); background: var(--amber-wash); }
+  .note.stop { border-left-color: var(--red); background: var(--red-wash); }
+  .note.good { border-left-color: var(--green); background: var(--green-wash); }
+  .note b { font-family: "Chivo", sans-serif; font-size: 0.9rem; display: block; margin-bottom: 3px; }
+
+  /* ---------- copy values ---------- */
+  .kv { margin: 12px 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surface); }
+  .kv div { display: grid; grid-template-columns: 34% 1fr; gap: 0; border-bottom: 1px solid var(--line); }
+  .kv div:last-child { border-bottom: 0; }
+  .kv dt, .kv .k {
+    padding: 9px 12px; background: var(--surface-2);
+    font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+    color: var(--muted); letter-spacing: 0.03em; display: flex; align-items: center;
+  }
+  .kv .v {
+    padding: 9px 12px; font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem; color: var(--ink); overflow-x: auto; white-space: nowrap;
+  }
+  @media (max-width: 560px) { .kv div { grid-template-columns: 1fr; } .kv .k { border-bottom: 1px solid var(--line); } }
+
+  pre {
+    margin: 12px 0; padding: 13px 15px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 4px;
+    overflow-x: auto; font-size: 0.82rem; line-height: 1.62;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  table.cost { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.93rem; }
+  table.cost th, table.cost td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.cost th { font-family: "Chivo", sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+  table.cost td:last-child, table.cost th:last-child { text-align: right; font-family: "JetBrains Mono", monospace; }
+
+  details.trouble { border-top: 1px solid var(--line); padding-block: 13px; }
+  details.trouble summary { cursor: pointer; font-family: "Chivo", sans-serif; font-weight: 700; font-size: 0.97rem; }
+  details.trouble .body { margin-top: 9px; max-width: var(--measure); color: var(--ink-2); font-size: 0.96rem; }
+
+  .foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; max-width: var(--measure); }
+</style>
+
+<div class="wrap">
+  <div class="progress">
+    <div class="bar"><i id="barfill"></i></div>
+    <span id="pcount">0 of 0 steps</span>
+    <span id="saved"></span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Deployment runbook · golf.levyanalytics.com</div>
+    <h1>Shipping The Fourball Guide</h1>
+    <p class="sub">Everything between the code you have now and a working page on your own domain, with real flight prices. About an hour of actual work, plus waiting on DNS.</p>
+  </header>
+
+  <section class="answers">
+    <div class="qa">
+      <h3><span class="verdict">No, but yes</span>Do you need GitHub for me to save the code?</h3>
+      <p>Not for saving — you already have the code in the zip, and it is safe there. But you asked for live flight prices, and that needs a host that runs the code. Every good host deploys <em>from</em> GitHub: you push a change, the site updates itself. So GitHub is not a storage requirement, it is the conveyor belt. Set it up.</p>
+    </div>
+    <div class="qa">
+      <h3><span class="verdict">Not where it is</span>Can this live on your current hosting?</h3>
+      <p>Your site is served by <b>Vercel</b>, which runs this kind of code natively — so there is no technical obstacle. The obstacle is access: that account was set up by whoever built your site, and you do not have the login. Deploying there means waiting on someone else, for a project that is yours.</p>
+      <p>So we put the app on its own host and point a subdomain at it. Your company site is never touched — no plugins, no theme edits, no risk to what you already have — and you own every account involved.</p>
+      <div class="corrected">
+        <b>Correction to an earlier version of this guide</b>
+        This originally said your hosting was WordPress and therefore could not run the flight lookup. That was wrong — it came from a guess before anyone checked, and a DNS lookup later showed Vercel. The recommendation did not change, but the reason did, and you should know which one is real.
+      </div>
+    </div>
+    <div class="qa">
+      <h3><span class="verdict">Read this one</span>Why can't the flight key just go in the page?</h3>
+      <p>Anything in a web page is readable by anyone who opens it — "view source" is a menu item. Amadeus bills per call, so a key in the page is a key strangers can spend. That single fact is why this deployment has two pieces instead of one.</p>
+    </div>
+  </section>
+
+  <section class="shape">
+    <h2 style="font-size:1.2rem">What you are actually deploying</h2>
+    <div class="shape-grid">
+      <div class="piece">
+        <h4>The page</h4>
+        <div class="where">public/index.html — one file</div>
+        <p>All 80 destinations, the filters, the budget maths and the cost model, self-contained. Works with no server at all. This is 95% of what you built.</p>
+      </div>
+      <div class="piece">
+        <h4>The flight lookup</h4>
+        <div class="where">netlify/functions/flights.js</div>
+        <p>Wakes only when the page asks for a fare, calls Amadeus with your secret key, returns a number. The key stays here, out of reach.</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>If the second piece never works, the first still does.</b>
+      The page falls back to modeled estimates and labels the airfare <code>est.</code> Nothing breaks. That is deliberate — you can deploy today and sort the Amadeus account out next week.
+    </div>
+  </section>
+
+  <!-- PHASE 1 -->
+  <section class="phase">
+    <div class="phase-head">
+      <span class="phase-num">PHASE 1</span>
+      <h2>Put the code on GitHub</h2>
+      <span class="time">~10 min</span>
+    </div>
+    <p>You do not need to install anything or touch a terminal. GitHub's website will take the folder directly.</p>
+    <ol class="steps" id="p1">
+      <li data-step="p1-1"><input type="checkbox" id="c-p1-1"><div class="body">
+        <p><b>Unzip the file I sent you.</b> You should end up with a folder containing <code>README.md</code>, <code>package.json</code>, and folders called <code>data</code>, <code>packages</code>, <code>scripts</code>, <code>api</code> and <code>netlify</code>.</p>
+      </div></li>
+      <li data-step="p1-2"><input type="checkbox" id="c-p1-2"><div class="body">
+        <p><b>Create the repository.</b> On <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>, name it <code>golf-trip-planner</code>. Set it to <b>Private</b>. Do <em>not</em> tick "Add a README" — the folder already has one. Click <b>Create repository</b>.</p>
+      </div></li>
+      <li data-step="p1-3"><input type="checkbox" id="c-p1-3"><div class="body">
+        <p><b>Upload the files.</b> On the empty repository page, click <b>uploading an existing file</b>. Open your unzipped folder, select everything inside it (not the folder itself — its contents), and drag it into the browser.</p>
+        <div class="note warn keep">
+          <b>Drag the contents, not the folder</b>
+          If you drag the folder itself, GitHub nests everything one level deep and the build will fail looking for <code>package.json</code>. Open the folder first, select all, then drag.
+        </div>
+      </div></li>
+      <li data-step="p1-4"><input type="checkbox" id="c-p1-4"><div class="body">
+        <p><b>Commit.</b> Scroll down, leave the message as-is, click <b>Commit changes</b>. You now have a backup and a history — every future change is a new version you can roll back.</p>
+      </div></li>
+      <li data-step="p1-5"><input type="checkbox" id="c-p1-5"><div class="body">
+        <p><b>Sanity check.</b> The repository should list a file called <code>netlify.toml</code> at the top level. If you only see a single folder, the nesting above happened — delete the files and redo step 3.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <!-- PHASE 2 -->
+  <section class="phase">
+    <div class="phase-head">
+      <span class="phase-num">PHASE 2</span>
+      <h2>Deploy it on Netlify</h2>
+      <span class="time">~5 min</span>
+    </div>
+    <p>Netlify reads the settings out of <code>netlify.toml</code>, so there is nothing to configure by hand. Two reasons we are using it rather than Vercel: you would own the account outright, and Netlify's free plan explicitly allows business use where Vercel's free tier is personal projects only — and this is going on your company domain.</p>
+    <ol class="steps" id="p2">
+      <li data-step="p2-1"><input type="checkbox" id="c-p2-1"><div class="body">
+        <p><b>Sign up at <a href="https://app.netlify.com/signup" target="_blank" rel="noopener">netlify.com</a> using your GitHub account.</b> Signing in with GitHub is what lets it see your repository. No card required.</p>
+      </div></li>
+      <li data-step="p2-2"><input type="checkbox" id="c-p2-2"><div class="body">
+        <p><b>Add a new site</b> → <b>Import an existing project</b> → <b>GitHub</b> → pick <code>golf-trip-planner</code>. You may have to grant Netlify access to the repository; that is expected.</p>
+      </div></li>
+      <li data-step="p2-3"><input type="checkbox" id="c-p2-3"><div class="body">
+        <p><b>Leave every build setting alone and click Deploy.</b> The fields should already read:</p>
+        <div class="kv keep">
+          <div><span class="k">Build command</span><span class="v">node scripts/build-index.mjs &amp;&amp; node scripts/bundle-web.mjs</span></div>
+          <div><span class="k">Publish directory</span><span class="v">public</span></div>
+          <div><span class="k">Functions directory</span><span class="v">netlify/functions</span></div>
+        </div>
+        <p>If they are blank, type them in exactly as above.</p>
+      </div></li>
+      <li data-step="p2-4"><input type="checkbox" id="c-p2-4"><div class="body">
+        <p><b>Wait for the build, then open the URL.</b> Netlify gives you something like <code>random-name-123.netlify.app</code>. Open it — you should see the planner with all 80 destinations. Airfare will say <code>est.</code> because no keys are set yet.</p>
+        <div class="note good keep">
+          <b>This is the real milestone</b>
+          If you see the planner here, the hard part is done. Everything after this is configuration.
+        </div>
+      </div></li>
+    </ol>
+  </section>
+
+  <!-- PHASE 3 -->
+  <section class="phase">
+    <div class="phase-head">
+      <span class="phase-num">PHASE 3</span>
+      <h2>Switch on flight pricing</h2>
+      <span class="time">~15 min, plus a decision</span>
+    </div>
+    <p>Amadeus is the flight data provider. There is a wrinkle here you need to understand before you spend time on it.</p>
+    <div class="note warn">
+      <b>The free Amadeus tier does not return real prices</b>
+      Their test environment returns <em>cached sample</em> fares — old data, useful only for checking the plumbing works. Real bookable prices require moving your Amadeus app to their production environment, which means adding a payment card and paying per call beyond a monthly free quota. The app labels this for you: fares read <code>sample</code> on test and <code>live</code> on production, so you can never mistake one for the other.
+    </div>
+    <div class="note">
+      <b>Worth deciding before you start this phase</b>
+      If you are going the affiliate route instead — showing prices and sending people to book on the airline's own site — you do not need an Amadeus account at all, and the whole of Phase 3 disappears. See the roadmap.
+    </div>
+    <ol class="steps" id="p3">
+      <li data-step="p3-1"><input type="checkbox" id="c-p3-1"><div class="body">
+        <p><b>Register at <a href="https://developers.amadeus.com" target="_blank" rel="noopener">developers.amadeus.com</a></b> and create a new app in the self-service area. It will issue an <b>API Key</b> and an <b>API Secret</b>.</p>
+      </div></li>
+      <li data-step="p3-2"><input type="checkbox" id="c-p3-2"><div class="body">
+        <p><b>Put them into Netlify, not into the code.</b> In your Netlify site: <b>Site configuration</b> → <b>Environment variables</b> → <b>Add a variable</b>. Add these two:</p>
+        <div class="kv keep">
+          <div><span class="k">AMADEUS_CLIENT_ID</span><span class="v">your API Key</span></div>
+          <div><span class="k">AMADEUS_CLIENT_SECRET</span><span class="v">your API Secret</span></div>
+        </div>
+        <div class="note stop keep">
+          <b>Never put these in a file</b>
+          Not in the repo, not in the page, not in a comment. The repository is private now, but private repos get shared, forked and made public by accident. Environment variables exist precisely so secrets live somewhere a file never goes.
+        </div>
+      </div></li>
+      <li data-step="p3-3"><input type="checkbox" id="c-p3-3"><div class="body">
+        <p><b>Redeploy.</b> Environment variables only apply to new builds. In Netlify: <b>Deploys</b> → <b>Trigger deploy</b> → <b>Deploy site</b>.</p>
+      </div></li>
+      <li data-step="p3-4"><input type="checkbox" id="c-p3-4"><div class="body">
+        <p><b>Check the wiring.</b> Visit <code>/api/health</code> on your Netlify URL. You want to see <code>"flightPricing": "configured"</code>. It also reports which Amadeus environment you are on and how many lookups have been spent today.</p>
+      </div></li>
+      <li data-step="p3-5"><input type="checkbox" id="c-p3-5"><div class="body">
+        <p><b>When you want real prices:</b> move the app to production inside the Amadeus dashboard, then add one more Netlify variable and redeploy.</p>
+        <div class="kv keep">
+          <div><span class="k">AMADEUS_HOST</span><span class="v">https://api.amadeus.com</span></div>
+        </div>
+        <p>Fares on the page will switch from <code>sample</code> to <code>live</code>. Leave this variable off entirely while you are on test.</p>
+      </div></li>
+      <li data-step="p3-6"><input type="checkbox" id="c-p3-6"><div class="body">
+        <p><b>Optional: tighten the spend ceiling.</b> Two more variables control how many billable lookups the site will make. The defaults are 12 per visitor per minute and 500 per day; past the daily cap the page quietly falls back to modeled estimates.</p>
+        <div class="kv keep">
+          <div><span class="k">FLIGHT_CALLS_PER_MINUTE</span><span class="v">12</span></div>
+          <div><span class="k">FLIGHT_CALLS_PER_DAY</span><span class="v">500</span></div>
+        </div>
+      </div></li>
+    </ol>
+  </section>
+
+  <!-- PHASE 4 -->
+  <section class="phase">
+    <div class="phase-head">
+      <span class="phase-num">PHASE 4</span>
+      <h2>Point golf.levyanalytics.com at it</h2>
+      <span class="time">~10 min, then up to a day of waiting</span>
+    </div>
+    <p>A subdomain is one new DNS record, added at GoDaddy. Your main site does not move, change, or go down — it does not know this is happening.</p>
+    <ol class="steps" id="p4">
+      <li data-step="p4-1"><input type="checkbox" id="c-p4-1"><div class="body">
+        <p><b>Your DNS is at GoDaddy.</b> Confirmed from a public lookup — your nameservers are <code>ns45.domaincontrol.com</code> and <code>ns46.domaincontrol.com</code>, which is GoDaddy's DNS. So this all happens in the GoDaddy dashboard, not wherever the site itself is hosted.</p>
+        <p>Sign in, then: <b>Domain Portfolio</b> → click <code>levyanalytics.com</code> → <b>DNS</b> (sometimes shown as "Manage DNS").</p>
+        <div class="note good keep">
+          <b>There is no golf record yet</b>
+          I checked — <code>golf.levyanalytics.com</code> currently resolves to nothing. Clean slate, so there is no old record to collide with and nothing to delete first.
+        </div>
+      </div></li>
+      <li data-step="p4-2"><input type="checkbox" id="c-p4-2"><div class="body">
+        <p><b>Tell Netlify about the domain first.</b> In Netlify: <b>Domain management</b> → <b>Add a domain</b> → enter <code>golf.levyanalytics.com</code>. Netlify will show you the exact target to point at — it looks like <code>your-site-name.netlify.app</code>. Copy that.</p>
+      </div></li>
+      <li data-step="p4-3"><input type="checkbox" id="c-p4-3"><div class="body">
+        <p><b>Add the record at GoDaddy:</b></p>
+        <div class="kv keep">
+          <div><span class="k">Type</span><span class="v">CNAME</span></div>
+          <div><span class="k">Name / Host</span><span class="v">golf</span></div>
+          <div><span class="k">Value / Target</span><span class="v">the your-site-name.netlify.app value Netlify gave you</span></div>
+          <div><span class="k">TTL</span><span class="v">automatic, or 3600</span></div>
+        </div>
+        <div class="note keep">
+          <b>Just "golf", not the whole thing</b>
+          GoDaddy appends your domain automatically, so the Name field takes <code>golf</code> on its own. Typing <code>golf.levyanalytics.com</code> there produces <code>golf.levyanalytics.com.levyanalytics.com</code>, which resolves to nothing.
+        </div>
+        <div class="note keep">
+          <b>Your existing site is not affected</b>
+          Your current records — the root domain and <code>www</code>, both pointing at your live site — stay exactly as they are. You are adding a new record, not editing one. If GoDaddy ever asks whether to replace an existing record, stop: something is wrong, because there is nothing named <code>golf</code> to replace.
+        </div>
+      </div></li>
+      <li data-step="p4-4"><input type="checkbox" id="c-p4-4"><div class="body">
+        <p><b>Wait.</b> Usually minutes, occasionally a few hours. Netlify issues the HTTPS certificate automatically once it sees the record — you do not buy or install anything. The domain will show a warning in Netlify until that completes; that is normal, not an error.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <!-- PHASE 5 -->
+  <section class="phase">
+    <div class="phase-head">
+      <span class="phase-num">PHASE 5</span>
+      <h2>Confirm it all works</h2>
+      <span class="time">~2 min</span>
+    </div>
+    <ol class="steps" id="p5">
+      <li data-step="p5-1"><input type="checkbox" id="c-p5-1"><div class="body">
+        <p><code>https://golf.levyanalytics.com</code> loads the planner, with a padlock in the address bar.</p>
+      </div></li>
+      <li data-step="p5-2"><input type="checkbox" id="c-p5-2"><div class="body">
+        <p><code>https://golf.levyanalytics.com/api/health</code> returns <code>"flightPricing": "configured"</code>.</p>
+      </div></li>
+      <li data-step="p5-3"><input type="checkbox" id="c-p5-3"><div class="body">
+        <p>On the planner, the line above the results tells you which pricing is in play. Airfare on the top few destinations carries a <code>live</code> or <code>sample</code> tag instead of <code>est.</code></p>
+      </div></li>
+      <li data-step="p5-4"><input type="checkbox" id="c-p5-4"><div class="body">
+        <p><code>https://levyanalytics.com</code> — your actual business site — still loads exactly as before. It should; nothing touched it. Worth confirming anyway.</p>
+      </div></li>
+    </ol>
+  </section>
+
+  <!-- COSTS -->
+  <section class="phase">
+    <div class="phase-head">
+      <span class="phase-num">REFERENCE</span>
+      <h2>What this costs</h2>
+    </div>
+    <table class="cost">
+      <thead><tr><th>Item</th><th>Notes</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>GitHub</td><td>Private repositories are free</td><td>$0</td></tr>
+        <tr><td>Netlify</td><td>Free plan; commercial use permitted</td><td>$0</td></tr>
+        <tr><td>Subdomain</td><td>A DNS record on a domain you own</td><td>$0</td></tr>
+        <tr><td>HTTPS certificate</td><td>Issued automatically</td><td>$0</td></tr>
+        <tr><td>Amadeus, test</td><td>Cached sample fares, free monthly quota</td><td>$0</td></tr>
+        <tr><td>Amadeus, production</td><td>Per call beyond a free monthly quota; card required</td><td>varies</td></tr>
+      </tbody>
+    </table>
+    <p style="max-width:var(--measure);color:var(--ink-2)">The only line that can ever bill you is Amadeus production, and it is rationed on both sides. The page waits until you stop adjusting filters before asking for a fare, caches by route and dates, and prices only the top three results; the server then enforces a per-visitor rate limit and a daily ceiling that a visitor cannot bypass. Those server counters reset between instances, so set a spend alert in the Amadeus dashboard as well — that is the only hard backstop.</p>
+  </section>
+
+  <!-- TROUBLE -->
+  <section class="phase">
+    <div class="phase-head">
+      <span class="phase-num">WHEN IT BREAKS</span>
+      <h2>The five things that actually go wrong</h2>
+    </div>
+    <details class="trouble">
+      <summary>The Netlify build failed</summary>
+      <div class="body">Open the failed deploy and read the last 20 lines of the log. By far the most common cause is the nesting problem from Phase 1 — the log will say it cannot find <code>package.json</code> or <code>scripts/build-index.mjs</code>. Fix the repository layout rather than the build settings.</div>
+    </details>
+    <details class="trouble">
+      <summary>The page loads but is completely unstyled</summary>
+      <div class="body">The publish directory is wrong. It must be <code>public</code>, not <code>dist</code> or the repository root. Netlify: <b>Site configuration</b> → <b>Build &amp; deploy</b>.</div>
+    </details>
+    <details class="trouble">
+      <summary>Airfare still says "est." after adding the keys</summary>
+      <div class="body">Environment variables only take effect on a fresh build. Trigger a redeploy. If it persists, open <code>/api/health</code> — if it reports "not configured", the variable names are misspelled. They are case-sensitive: <code>AMADEUS_CLIENT_ID</code> and <code>AMADEUS_CLIENT_SECRET</code>. If it reports configured but fares still read <code>est.</code>, check whether the daily ceiling has been reached.</div>
+    </details>
+    <details class="trouble">
+      <summary>The subdomain shows a certificate warning or a stranger's site</summary>
+      <div class="body">DNS has not finished propagating, or the CNAME points somewhere else. Give it a few hours first. If it persists, check for a pre-existing <code>golf</code> record at GoDaddy — an old A record will quietly win over your new CNAME. Delete the old one.</div>
+    </details>
+    <details class="trouble">
+      <summary>You think a key leaked</summary>
+      <div class="body">Rotate it immediately in the Amadeus dashboard — regenerate the secret, then update the Netlify variable and redeploy. Do this on suspicion, not on proof. A rotated key costs you five minutes; a leaked one costs whatever someone runs up.</div>
+    </details>
+  </section>
+
+  <p class="foot">
+    Written for the state of these services in September 2026. Button labels drift — if a screen does not match, look for the closest equivalent rather than assuming something is wrong. The underlying steps (repository, connect, keys, DNS) have been stable for years and are unlikely to change.
+  </p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ol.steps input[type="checkbox"]'));
+  var bar = document.getElementById('barfill');
+  var count = document.getElementById('pcount');
+  var saved = document.getElementById('saved');
+  var store = null;
+  var writing = false;
+
+  function idOf(box) {
+    return box.closest('li').getAttribute('data-step');
+  }
+
+  function paint() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      var li = b.closest('li');
+      if (b.checked) { done++; li.classList.add('done'); }
+      else { li.classList.remove('done'); }
+    });
+    var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+    bar.style.width = pct + '%';
+    count.textContent = done + ' of ' + boxes.length + ' steps';
+    if (done === boxes.length && boxes.length) {
+      count.textContent = 'All ' + boxes.length + ' steps done';
+    }
+  }
+
+  function currentIds() {
+    return boxes.filter(function (b) { return b.checked; }).map(idOf);
+  }
+
+  function apply(ids) {
+    var set = {};
+    (ids || []).forEach(function (id) { set[id] = true; });
+    boxes.forEach(function (b) { b.checked = !!set[idOf(b)]; });
+    paint();
+  }
+
+  function persist() {
+    if (!store || writing) return;
+    writing = true;
+    saved.textContent = 'saving…';
+    store.doc('progress/deploy').set({ done: currentIds(), updatedAt: Date.now() })
+      .then(function () { saved.textContent = 'progress saved'; })
+      .catch(function () { saved.textContent = 'saved on this device only'; })
+      .then(function () { writing = false; });
+  }
+
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      paint();
+      try { localStorage.setItem('deployProgress', JSON.stringify(currentIds())); } catch (e) {}
+      persist();
+    });
+  });
+
+  // Render immediately from local state, then upgrade to synced state if the
+  // page is granted a store.
+  try {
+    var local = localStorage.getItem('deployProgress');
+    if (local) apply(JSON.parse(local));
+  } catch (e) {}
+  paint();
+
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('db').then(function (db) {
+      if (!db) return;
+      store = db;
+      return db.doc('progress/deploy').get().then(function (snap) {
+        if (snap && snap.exists) {
+          var data = snap.data();
+          if (data && Array.isArray(data.done)) {
+            apply(data.done);
+            saved.textContent = 'progress synced';
+          }
+        }
+      });
+    }).catch(function () {});
+  }
+})();
+</script>
