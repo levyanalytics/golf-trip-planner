@@ -55,6 +55,9 @@ await writeFile(new URL('../packages/web/src/index.html', import.meta.url), full
 await mkdir(new URL('../public', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/index.html', import.meta.url), full);
 
+// Crawlers should index the planner but never the metered flight endpoint.
+await writeFile(new URL('../public/robots.txt', import.meta.url), 'User-agent: *\nAllow: /\nDisallow: /api/\n');
+
 console.error(`artifact.html  ${(content.length / 1024).toFixed(0)} KB`);
 console.error(`public/index.html written`);
 console.error(`index.html     ${(full.length / 1024).toFixed(0)} KB`);
