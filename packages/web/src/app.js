@@ -98,6 +98,7 @@ function init() {
       </label>`);
   }
 
+  renderMap();
   renderFunnel();
   renderBudgets();
   bind();
@@ -162,6 +163,25 @@ function renderBinding() {
   $('binding').innerHTML = spread === 0
     ? `Everyone is in at <b>${money(min)}</b>. That is the ceiling.`
     : `The trip is capped at <b>${money(min)}</b> — the lowest contribution, not the ${money(state.budgets.reduce((a, b) => a + b, 0) / state.budgets.length)} average.`;
+}
+
+/* Contour lines of a green, drawn behind the hero. Colors come from CSS variables
+   so the map follows light and dark mode. */
+function renderMap() {
+  const svg = $('map');
+  if (!svg) return;
+  let out = '';
+  for (let i = 1; i <= 14; i++) {
+    const r = i * 34, pts = [];
+    for (let a = 0; a <= 64; a++) {
+      const t = a / 64 * Math.PI * 2, w = 1 + 0.08 * Math.sin(t * 3 + i) + 0.05 * Math.cos(t * 5 - i * 0.7);
+      pts.push(`${(930 + Math.cos(t) * r * 1.5 * w).toFixed(1)},${(200 + Math.sin(t) * r * w).toFixed(1)}`);
+    }
+    out += `<polyline points="${pts.join(' ')}" fill="none" style="stroke:${i < 4 ? 'var(--accent)' : 'var(--ring)'}" stroke-opacity="${i < 4 ? 0.55 - i * 0.1 : 0.9}" stroke-width="1"/>`;
+  }
+  svg.innerHTML = out + '<circle cx="930" cy="200" r="5" style="fill:var(--accent)"/>'
+    + '<line x1="930" y1="200" x2="930" y2="150" style="stroke:var(--pole)" stroke-width="2"/>'
+    + '<path d="M930 150 l22 8 l-22 8z" style="fill:var(--accent)"/>';
 }
 
 function renderFunnel() {

@@ -44,6 +44,9 @@ const full = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 ${content}</body>
@@ -54,6 +57,8 @@ await writeFile(new URL('../packages/web/src/index.html', import.meta.url), full
 // public/ is what the host serves
 await mkdir(new URL('../public', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/index.html', import.meta.url), full);
+
+await writeFile(new URL('../public/favicon.svg', import.meta.url), await read('packages/web/src/favicon.svg'));
 
 // Crawlers should index the planner but never the metered flight endpoint.
 await writeFile(new URL('../public/robots.txt', import.meta.url), 'User-agent: *\nAllow: /\nDisallow: /api/\n');
