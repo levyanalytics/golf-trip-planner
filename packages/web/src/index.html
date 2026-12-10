@@ -1799,7 +1799,7 @@ function renderTrip(r) {
       ${trip.hotel ? `<div class="pin"><div class="tag">${PIN}The group's hotel</div><h3>${esc(trip.hotel.name)}</h3><p>${trip.hotel.rate ? `From ${money(trip.hotel.rate)} a night` : "Rate on the resort's site"}${trip.hotel.miles != null ? ` · ${trip.hotel.miles} mi from ${esc(r.name)}` : ''}</p></div>` : ''}
       <div id="hotelList">${hotelListHtml(r, place)}</div>`
     : `
-      <p class="lede">Paste the listing link and fill in the details. Friends see it as the group's stay, with their share of the cost.</p>
+      <p class="lede">Paste the listing link and Fourball fills in what it can. Add the total cost. Friends see it as the group's stay, with their share of the cost.</p>
       <label class="f">Listing link<input type="url" id="rUrl" placeholder="https://www.airbnb.com/rooms/…" value="${esc(trip.rental.url)}"></label>
       <p class="fine" id="rRead" role="status" style="margin-top:6px">${readNote()}</p>
       <div class="row2" style="margin-top:12px">
@@ -1906,7 +1906,13 @@ async function readListing(url) {
   let data = null;
   try { const res = await fetch('/api/listing?url=' + encodeURIComponent(url)); if (res.ok) data = await res.json(); } catch { /* treated as blocked */ }
   if (trip.key !== keyBefore || trip.rental !== R || R.url.trim() !== url) return; // they moved on
-  if (!data || data.blocked) { R.readState = 'blocked'; R.photo = ''; }
+  if (!data || data.blocked) {
+    R.readState = 'blocked'; R.photo = '';
+    // Clear what an earlier link filled in; keep anything typed by hand.
+    if (R.autoTitle && R.title === R.autoTitle) R.title = '';
+    if (R.autoBeds && R.bedrooms === R.autoBeds) R.bedrooms = '';
+    R.autoTitle = R.autoBeds = '';
+  }
   else {
     R.readState = 'filled';
     // Fill only fields that are empty or were filled from an earlier link.
