@@ -1,5 +1,5 @@
-// The emails Fourball sends for a group trip. Each builder returns one message
-// for email.js to send. Wording follows the build notes ("Emails Fourball sends").
+// The emails FourBall sends for a group trip. Each builder returns one message
+// for email.js to send. Wording follows the build notes ("Emails FourBall sends").
 
 const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
@@ -81,7 +81,7 @@ export function savedEmail(t, count, origin) {
     subject: `Your ${t.destination_name} trip is saved`,
     title: 'Your trip is saved',
     paras: [
-      `${t.destination_name}, ${rangeText(t)}. Fourball emailed ${count === 1 ? 'your friend' : `all ${count} friends`} a Join trip invite.`,
+      `${t.destination_name}, ${rangeText(t)}. FourBall emailed ${count === 1 ? 'your friend' : `all ${count} friends`} a Join trip invite.`,
       "Keep this email. The button below opens your private organizer page, where you'll see everyone's answers. Don't forward it.",
     ],
     cta: { label: 'Open your organizer page', url: L.manage },

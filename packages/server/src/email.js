@@ -7,7 +7,7 @@
 // the caller gets back how many went out so the page can say so.
 
 const RESEND = 'https://api.resend.com';
-const FROM = 'Fourball <trips@levyanalytics.com>';
+const FROM = 'FourBall <trips@levyanalytics.com>';
 
 const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -20,7 +20,7 @@ export function renderText(msg) {
   if (msg.block) out.push(msg.block, '');
   if (msg.cta) out.push(`${msg.cta.label}:`, msg.cta.url, '');
   for (const l of msg.links || []) out.push(`${l.label}:`, l.url, '');
-  out.push('Sent by Fourball · fourball.levyanalytics.com');
+  out.push('Sent by FourBall · fourball.levyanalytics.com');
   return out.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
@@ -31,12 +31,12 @@ export function renderHtml(msg) {
   const block = msg.block ? `<pre style="white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.55;color:#3d4d45;background:#f1f6f3;border-radius:12px;padding:14px 16px;margin:0 0 16px">${escHtml(msg.block)}</pre>` : '';
   return `<!doctype html><html><body style="margin:0;padding:0;background:#f4f9f6">
 <div style="max-width:560px;margin:0 auto;padding:28px 20px;font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
-<div style="font-weight:800;font-size:18px;color:#0e1a15;margin-bottom:18px"><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:#0c8a5f;vertical-align:-5px;margin-right:8px"></span>Fourball</div>
+<div style="font-weight:800;font-size:18px;color:#0e1a15;margin-bottom:18px"><span style="display:inline-block;width:22px;height:22px;border-radius:6px;background:#0c8a5f;vertical-align:-5px;margin-right:8px"></span>FourBall</div>
 <div style="background:#ffffff;border:1px solid #dde7e2;border-radius:18px;padding:24px">
 <h1 style="margin:0 0 14px;font-size:22px;line-height:1.25;color:#0e1a15;letter-spacing:-.01em">${escHtml(msg.title)}</h1>
 ${msg.paras.map(p).join('')}${block}${btn}${links}
 </div>
-<p style="margin:16px 4px 0;font-size:12px;color:#5e6f67">Sent by Fourball · <a href="https://fourball.levyanalytics.com" style="color:#5e6f67">fourball.levyanalytics.com</a></p>
+<p style="margin:16px 4px 0;font-size:12px;color:#5e6f67">Sent by FourBall · <a href="https://fourball.levyanalytics.com" style="color:#5e6f67">fourball.levyanalytics.com</a></p>
 </div></body></html>`;
 }
 

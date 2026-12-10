@@ -60,6 +60,11 @@ await writeFile(new URL('../public/index.html', import.meta.url), full);
 
 await writeFile(new URL('../public/favicon.svg', import.meta.url), await read('packages/web/src/favicon.svg'));
 
+// One page serves every path: the cover (/), the search (/book), How It Works and Contact Us.
+await writeFile(new URL('../public/_redirects', import.meta.url), [
+  '/book /index.html 200', '/book/* /index.html 200', '/how-it-works /index.html 200', '/contact /index.html 200',
+].join('\n') + '\n');
+
 // Crawlers should index the planner but never the metered flight endpoint.
 await writeFile(new URL('../public/robots.txt', import.meta.url), 'User-agent: *\nAllow: /\nDisallow: /api/\n');
 
