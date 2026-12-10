@@ -199,3 +199,72 @@ export async function searchHotels(q = {}, headers = {}) {
     return { status: 502, body: { error: 'provider_failed', detail: String(err?.message || err) } };
   }
 }
+
+/* ---------------- stay-and-play resorts ----------------
+   Google's "hotels near <town>" list often leaves out the resort itself, so
+   each resort property is looked up by name. A search by an exact property
+   name can come back as that property's own page (top-level fields) rather
+   than a list, so both shapes are handled. */
+
+const STOP = new Set(['the', 'at', 'a', 'of', 'and', 'on', 'hotel', 'resort', 'resorts', 'inn', 'lodge', 'spa', 'golf', 'club', '&']);
+const words = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w));
+/** Share of the wanted name's distinctive words found in the candidate's name. */
+export function nameMatch(wanted, candidate) {
+  const w = words(wanted), c = new Set(words(candidate));
+  if (!w.length) return 0;
+  return w.filter((x) => c.has(x)).length / w.length;
+}
+
+export async function searchResort(q = {}, headers = {}) {
+  const key = process.env.SERPAPI_KEY;
+  if (!key) return notConfigured('Live hotel rates', 'SERPAPI_KEY');
+  const name = String(q.resort || '').slice(0, 100).trim();
+  const place = String(q.place || '').slice(0, 80).trim();
+  const lat = Number(q.lat), lon = Number(q.lon);
+  const adults = Math.max(1, Math.min(Number(q.adults) || 2, 6));
+  if (!name || !place) return bad('resort and place are required.');
+  if (!ISO_DATE.test(q.checkIn || '') || !ISO_DATE.test(q.checkOut || '')) return bad('checkIn and checkOut must be YYYY-MM-DD.');
+
+  const limited = checkLimit(callerKey(headers));
+  if (limited) return limited;
+
+  try {
+    const data = await remember(`resort:${name}:${place}:${q.checkIn}:${q.checkOut}:${adults}`, MEMO_MS.hotels, async () => {
+      const u = new URL(SERPAPI);
+      u.search = new URLSearchParams({
+        engine: 'google_hotels', q: `${name} ${place}`, check_in_date: q.checkIn, check_out_date: q.checkOut,
+        adults: String(adults), currency: 'USD', gl: 'us', hl: 'en', api_key: key,
+      });
+      const res = await fetch(u);
+      if (!res.ok) throw new Error(`SerpApi ${res.status}`);
+      const json = await res.json();
+      if (json.error && !/hasn't returned any results/i.test(json.error)) throw new Error(`SerpApi: ${json.error}`);
+      return json;
+    });
+
+    // Either the property's own page, or a list to pick the best name match from.
+    let p = null;
+    if (data.name && !data.properties) p = data;
+    else {
+      const scored = (data.properties || []).map((x) => ({ x, s: nameMatch(name, x.name) })).filter((y) => y.s >= 0.5).sort((a, b) => b.s - a.s);
+      p = scored.length ? scored[0].x : null;
+    }
+    if (!p) return { status: 200, body: { resort: { name, found: false } } };
+    const g = p.gps_coordinates || {};
+    const rate = p.rate_per_night && Number.isFinite(p.rate_per_night.extracted_lowest) ? p.rate_per_night.extracted_lowest : null;
+    return {
+      status: 200,
+      body: {
+        resort: {
+          name, found: true, listedAs: p.name, rate,
+          rating: p.overall_rating || null, stars: p.extracted_hotel_class || null,
+          url: /^https?:\/\//.test(p.link || '') ? p.link : null,
+          lat: Number.isFinite(g.latitude) ? g.latitude : null, lon: Number.isFinite(g.longitude) ? g.longitude : null,
+          miles: Number.isFinite(g.latitude) && Number.isFinite(lat) && Number.isFinite(lon) ? Math.round(miles(lat, lon, g.latitude, g.longitude) * 10) / 10 : null,
+        },
+      },
+    };
+  } catch (err) {
+    return { status: 502, body: { error: 'provider_failed', detail: String(err?.message || err) } };
+  }
+}

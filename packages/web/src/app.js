@@ -463,7 +463,7 @@ function freshTrip(id) {
   return {
     id, key: tripKey(id), airport: null, travelers: 1,
     flights: null, flightNote: '', flight: null, arrive: '', depart: '',
-    stayMode: 'hotel', hotels: null, hotelNote: '', hotel: null,
+    stayMode: 'hotel', hotels: null, hotelNote: '', hotel: null, resorts: null,
     rental: { url: '', title: '', bedrooms: '', cost: '' },
     name: '', email: '', friends: '',
   };
@@ -496,6 +496,7 @@ function route() {
   renderTrip(r);
   if (!trip.flights) loadFlights(r);
   if (!trip.hotels) loadHotels(r);
+  if (!trip.resorts && resortProps(r).length) loadResorts(r);
 }
 window.addEventListener('hashchange', route);
 
@@ -540,9 +541,9 @@ function renderTrip(r) {
   <section class="sec" aria-labelledby="h-st"><h2 id="h-st"><i>2</i>Where the group stays</h2>
     <div class="tabs" role="group" aria-label="Stay type"><button type="button" data-mode="hotel" aria-pressed="${trip.stayMode === 'hotel'}">Hotel</button><button type="button" data-mode="rental" aria-pressed="${trip.stayMode === 'rental'}">Airbnb or rental</button></div>
     ${trip.stayMode === 'hotel' ? `
-      ${r.stayAndPlay && r.stayAndPlay.onSite ? `<div class="callout"><b>Stay on site: ${esc(r.stayAndPlay.resort)}.</b> Resort rooms usually come with tee-time access, so ask the resort for its stay-and-play package.</div>` : ''}
+      <div id="resortCard">${resortCardHtml(r, place)}</div>
       <p class="lede">Pick the hotel for the group. Friends will see it pinned with its rate, plus nearby options.</p>
-      ${trip.hotel ? `<div class="pin"><div class="tag">${PIN}The group's hotel</div><h3>${esc(trip.hotel.name)}</h3><p>From ${money(trip.hotel.rate)} a night · ${trip.hotel.miles} mi from ${esc(r.name)}</p></div>` : ''}
+      ${trip.hotel ? `<div class="pin"><div class="tag">${PIN}The group's hotel</div><h3>${esc(trip.hotel.name)}</h3><p>${trip.hotel.rate ? `From ${money(trip.hotel.rate)} a night` : "Rate on the resort's site"}${trip.hotel.miles != null ? ` · ${trip.hotel.miles} mi from ${esc(r.name)}` : ''}</p></div>` : ''}
       <div id="hotelList">${hotelListHtml(r, place)}</div>`
     : `
       <p class="lede">Paste the listing link and fill in the details. Friends see it as the group's stay, with their share of the cost.</p>
@@ -558,7 +559,7 @@ function renderTrip(r) {
 
   <section class="sec" aria-labelledby="h-co"><h2 id="h-co"><i>3</i>Courses</h2>
     <p class="lede">You'll book tee times once friends share which courses they want and when they can play.</p>
-    ${r.courses.map((c) => `<div class="crow"><span class="rk">#${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="how ${c.booking}">${HOW[c.booking] || esc(c.access)}</span>${c.bookingNote ? `<span class="cn">${esc(c.bookingNote)}</span>` : ''}</div>`).join('')}
+    ${r.courses.map((c) => `<div class="crow"><span class="rk">#${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="how ${c.booking}">${HOW[c.booking] || esc(c.access)}</span>${c.booking === 'resort' && courseProps(r, c).length ? `<span class="cn">Book through ${esc(orList(courseProps(r, c)))}, usually with a stay. Ask for the stay-and-play package.</span>` : c.bookingNote ? `<span class="cn">${esc(c.bookingNote)}</span>` : ''}</div>`).join('')}
   </section>
 
   <section class="sec" aria-labelledby="h-sv"><h2 id="h-sv"><i>4</i>Save trip &amp; invite</h2>
@@ -604,7 +605,7 @@ async function saveTrip(r) {
   err.hidden = true; btn.disabled = true; btn.textContent = 'Saving and sending…';
   const stay = trip.stayMode === 'rental'
     ? { type: 'rental', name: trip.rental.title.trim(), url: trip.rental.url.trim(), bedrooms: +trip.rental.bedrooms || null, totalCost: +trip.rental.cost, lat: r.lat, lon: r.lon }
-    : { type: 'hotel', name: trip.hotel.name, url: trip.hotel.url, nightlyRate: trip.hotel.rate, lat: trip.hotel.lat, lon: trip.hotel.lon };
+    : { type: 'hotel', name: trip.hotel.name, url: trip.hotel.url, nightlyRate: trip.hotel.rate || undefined, lat: trip.hotel.lat, lon: trip.hotel.lon };
   const res = await api('/api/trips', {
     organizerName: trip.name.trim(), organizerEmail: trip.email.trim(), friends,
     destinationId: r.id, destinationName: r.name, start: state.start, end: state.end, groupSize: state.groupSize, budget: state.budget,
@@ -658,12 +659,43 @@ function flightListHtml(r) {
   <p class="fine">Nonstops first, then flights with a layover, cheapest first in each. Round trip, per person, as of the latest search. The airline's site shows the final fare${trip.travelers === 2 ? ' for both travelers' : trip.travelers > 2 ? ` for all ${trip.travelers} travelers` : ''}. <a href="${gf}" target="_blank" rel="noopener">Compare on Google Flights ↗</a></p>`;
 }
 
+function resortCardHtml(r, place) {
+  const props = resortProps(r);
+  if (!props.length) return '';
+  const rc = resortCourses(r);
+  const rows = trip.resorts === null ? '<div class="loading">Looking up the resort…</div>' : `<div class="offers">${trip.resorts.map((x, i) => {
+    const chosen = trip.hotel && trip.hotel.name === x.name;
+    const home = rc.filter((c) => courseProps(r, c).length && courseProps(r, c).length < props.length && courseProps(r, c).includes(x.name)).map((c) => c.name);
+    return `<div class="offer${chosen ? ' chosen' : ''}">
+      <div class="who">${esc(x.name)}</div>
+      <div class="legs"><div>${home.length ? `Home of ${esc(orList(home).replace(/ or /, ' and '))}` : 'Resort courses with a stay'}${x.rating ? ` <span class="m">· ${x.rating} rating</span>` : ''}</div></div>
+      <div class="price">${x.rate ? `<b>${money(x.rate)}</b><small>from, per night</small>` : `<small>Rate on the resort's site</small>`}</div>
+      <div class="acts"><a class="btn go small" href="${esc(resortUrl(x, place))}" target="_blank" rel="noopener">${x.rate ? 'Book with the resort' : 'Check rates'} ↗</a><button type="button" class="btn small" data-rs="${i}">${chosen ? '✓ Group hotel' : 'Choose for group'}</button></div>
+    </div>`;
+  }).join('')}</div>`;
+  return `<div class="pin resort"><div class="tag">${PIN}Stay-and-play resort</div>
+    <p style="margin:0 0 10px">${rc.length ? `${esc(orList(rc.map((c) => c.name)).replace(/ or ([^,]*)$/, ' and $1'))} ${rc.length === 1 ? 'is' : 'are'} booked through the resort, usually with a stay.` : 'Staying here usually comes with tee times at the resort courses.'}</p>
+    ${rows}</div>`;
+}
+
+async function loadResorts(r) {
+  const id = trip.id;
+  trip.resorts = null;
+  const list = await fetchResorts(r, state.start, state.end);
+  if (trip.id !== id) return;
+  trip.resorts = list;
+  const el = $('resortCard');
+  if (el) el.innerHTML = resortCardHtml(r, hotelPlace(r));
+}
+
 function hotelListHtml(r, place) {
   if (trip.hotels === null) return '<div class="loading">Finding hotels…</div>';
   const gh = `https://www.google.com/travel/search?q=${encodeURIComponent('hotels near ' + place)}`;
   if (trip.hotels === 'unavailable') return `<div class="soon"><b>Live hotel rates aren't available right now.</b> ${esc(trip.hotelNote)}</div><a class="btn go" href="${gh}" target="_blank" rel="noopener">Search hotels near ${esc(place)} ↗</a>`;
   if (!trip.hotels.length) return `<div class="soon"><b>No hotels with rates found near ${esc(place)} for these dates.</b></div><a class="btn" href="${gh}" target="_blank" rel="noopener">Search on Google Hotels ↗</a>`;
+  const props = resortProps(r);
   return `<div class="offers">${trip.hotels.map((h, i) => {
+    if (props.some((p) => sameName(p, h.name))) return '';
     const chosen = trip.hotel && trip.hotel.name === h.name;
     const url = h.url || `https://www.google.com/travel/search?q=${encodeURIComponent(h.name + ' ' + place)}`;
     return `<div class="offer${chosen ? ' chosen' : ''}">
@@ -676,11 +708,47 @@ function hotelListHtml(r, place) {
   <p class="fine">Lowest nightly rate for your dates, before the hotel's taxes and fees. Closest first.</p>`;
 }
 
+
+/* ---------- stay-and-play resorts ----------
+   Google's "hotels near <town>" list often leaves out the resort itself, so each
+   resort property is looked up by name (/api/hotels?resort=) and pinned. */
+const NAME_STOP = new Set(['the', 'at', 'a', 'of', 'and', 'on', 'hotel', 'resort', 'resorts', 'inn', 'lodge', 'spa', 'golf', 'club', 'course', 'links', 'no']);
+const nameWords = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w && !NAME_STOP.has(w) && !/^\d+$/.test(w));
+function sameName(a, b) { const w = nameWords(a), c = new Set(nameWords(b)); return w.length > 0 && w.filter((x) => c.has(x)).length / w.length >= 0.5; }
+/** The resort properties named for a destination, e.g. ["The Lodge at Pebble Beach", "Inn at Spanish Bay"]. */
+function resortProps(d) {
+  if (!d || !d.stayAndPlay || !d.stayAndPlay.resort) return [];
+  return d.stayAndPlay.resort.split(' / ').map((x) => x.trim().replace(/\s+(properties|resorts|lodging)$/i, ''))
+    .filter((x) => x && !/^local\b/i.test(x)).slice(0, 3);
+}
+const resortCourses = (d) => (d ? d.courses.filter((c) => c.booking === 'resort') : []);
+/** Which properties a resort course is booked through: the ones that share its name, else all of them. */
+function courseProps(d, c) {
+  const props = resortProps(d);
+  const hit = props.filter((p) => nameWords(p).some((w) => nameWords(c.name).includes(w)));
+  if (hit.length) return hit;
+  return /\b(lodge|inn)\b/i.test(c.name) ? [] : props;
+}
+const orList = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`);
+function milesBetween(a, b, c, d2) { const r = (x) => (x * Math.PI) / 180; const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d2 - b) / 2) ** 2; return 3958.8 * 2 * Math.asin(Math.sqrt(h)); }
+
+async function fetchResorts(d, start, end) {
+  const place = hotelPlace(d);
+  return Promise.all(resortProps(d).map(async (name) => {
+    try {
+      const res = await fetch(`/api/hotels?${new URLSearchParams({ resort: name, place, lat: d.lat, lon: d.lon, checkIn: start, checkOut: end, adults: 2 })}`);
+      const data = await res.json().catch(() => null);
+      return data && data.resort ? data.resort : { name, found: false };
+    } catch { return { name, found: false }; }
+  }));
+}
+const resortUrl = (x, place) => x.url || `https://www.google.com/search?q=${encodeURIComponent(x.name + ' ' + place)}`;
+
 /* ---------- cost card ---------- */
 function tripLodgingPP(r) {
   const n = state.groupSize;
   if (trip.stayMode === 'rental' && +trip.rental.cost) return { v: +trip.rental.cost / n, live: true };
-  if (trip.stayMode === 'hotel' && trip.hotel) return { v: (trip.hotel.rate * tripNights() * defaultRooms(n)) / n, live: true };
+  if (trip.stayMode === 'hotel' && trip.hotel && trip.hotel.rate) return { v: (trip.hotel.rate * tripNights() * defaultRooms(n)) / n, live: true };
   return { v: r.cost.perPerson.lodging, live: false };
 }
 function renderTripCost(r) {
@@ -783,6 +851,11 @@ document.addEventListener('click', (ev) => {
     rerender(); return;
   }
   if ((b = ev.target.closest('[data-mode]'))) { trip.stayMode = b.dataset.mode; rerender(); return; }
+  if ((b = ev.target.closest('[data-rs]'))) {
+    const x = Array.isArray(trip.resorts) && trip.resorts[Number(b.dataset.rs)];
+    if (x) { trip.hotel = { name: x.name, rate: x.rate, url: resortUrl(x, hotelPlace(r)), lat: x.lat, lon: x.lon, miles: x.miles }; rerender(); }
+    return;
+  }
   if ((b = ev.target.closest('[data-ho]'))) {
     const h = Array.isArray(trip.hotels) && trip.hotels[Number(b.dataset.ho)];
     if (h) { trip.hotel = h; rerender(); }
@@ -795,7 +868,7 @@ document.addEventListener('click', (ev) => {
    #manage/<organizerToken>       the organizer's private page
    Data lives in the database behind /api/trips and /api/manage. */
 
-const G = { join: null, manage: null, joinUI: {}, mUI: { rep: null, rem: null }, joinFlights: {}, joinHotels: {} };
+const G = { join: null, manage: null, joinUI: {}, mUI: { rep: null, rem: null }, joinFlights: {}, joinHotels: {}, joinResorts: {} };
 
 async function api(path, body) {
   const opt = body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
@@ -1024,11 +1097,26 @@ function joinFlightsHtml(t, ui, fl) {
   <p class="fine">Closest to the group's times first. Round trip, per person. <a href="${gf}" target="_blank" rel="noopener">Compare on Google Flights ↗</a></p>`;
 }
 
+function joinResortRows(t, ui, placeName) {
+  const list = G.joinResorts[G.join.token];
+  if (!Array.isArray(list)) return '';
+  return list.filter((x) => !sameName(x.name, t.stay.name)).map((x) => {
+    const chosen = ui.stay === 'h:' + x.name;
+    const mi = x.lat != null && t.stay.lat != null ? milesBetween(t.stay.lat, t.stay.lon, x.lat, x.lon).toFixed(1) : null;
+    return `<div class="offer${chosen ? ' chosen' : ''}"><div class="who">${esc(x.name)}<span class="pill sky">Stay-and-play resort</span></div>
+      <div class="legs"><div>${mi != null ? `${mi} mi away` : 'Resort courses with a stay'}${x.rating ? ` <span class="m">· ${x.rating} rating</span>` : ''}</div></div>
+      <div class="price">${x.rate ? `<b>${money(x.rate)}</b><small>from, per night</small>` : `<small>Rate on the resort's site</small>`}</div>
+      <div class="acts"><a class="btn go small" href="${esc(resortUrl(x, placeName))}" target="_blank" rel="noopener">${x.rate ? 'Book with the resort' : 'Check rates'} ↗</a><button type="button" class="btn small" data-jho="${esc(x.name)}">${chosen ? '✓ Booked this' : 'I booked this'}</button></div></div>`;
+  }).join('');
+}
+
 function joinHotelsHtml(t, ui, hotels, placeName) {
-  if (hotels === undefined || hotels === null) return '<div class="loading">Finding places to stay…</div>';
+  const resorts = joinResortRows(t, ui, placeName);
+  if (hotels === undefined || hotels === null) return (resorts ? `<div class="offers">${resorts}</div>` : '') + '<div class="loading">Finding places to stay…</div>';
   const gh = `https://www.google.com/travel/search?q=${encodeURIComponent('hotels near ' + placeName)}`;
-  if (hotels === 'unavailable' || !hotels.length) return `<div class="soon"><b>Live hotel rates aren't available right now.</b></div><a class="btn" href="${gh}" target="_blank" rel="noopener">Search hotels near ${esc(placeName)} ↗</a>`;
-  return `<div class="offers">${hotels.filter((h) => h.name !== t.stay.name).map((h) => {
+  if (hotels === 'unavailable' || !hotels.length) return (resorts ? `<div class="offers">${resorts}</div>` : '') + `<div class="soon"><b>Live hotel rates aren't available right now.</b></div><a class="btn" href="${gh}" target="_blank" rel="noopener">Search hotels near ${esc(placeName)} ↗</a>`;
+  const d = destOf(t.destinationId), props = resortProps(d);
+  return `<div class="offers">${resorts}${hotels.filter((h) => h.name !== t.stay.name && !props.some((p) => sameName(p, h.name))).map((h) => {
     const chosen = ui.stay === 'h:' + h.name;
     const url = h.url || `https://www.google.com/travel/search?q=${encodeURIComponent(h.name + ' ' + placeName)}`;
     return `<div class="offer${chosen ? ' chosen' : ''}"><div class="who">${esc(h.name)}</div>
@@ -1044,7 +1132,8 @@ function renderJoinCost(t, ui, fl, share) {
   let lodg, label;
   if (ui.stay && ui.stay.startsWith('h:')) {
     const h = Array.isArray(G.joinHotels[G.join.token]) && G.joinHotels[G.join.token].find((x) => 'h:' + x.name === ui.stay);
-    lodg = h ? h.rate * tripNightsOf(t) : est.lodging; label = h ? 'Your hotel' : 'Your stay (est.)';
+    const rs = !h && Array.isArray(G.joinResorts[G.join.token]) && G.joinResorts[G.join.token].find((x) => 'h:' + x.name === ui.stay && x.rate);
+    lodg = h ? h.rate * tripNightsOf(t) : rs ? rs.rate * tripNightsOf(t) : est.lodging; label = h || rs ? 'Your hotel' : 'Your stay (est.)';
   } else if (t.stay.type === 'rental' && t.stay.totalCost) { lodg = share; label = 'Rental share'; }
   else if (t.stay.type === 'hotel' && t.stay.nightlyRate) { lodg = (t.stay.nightlyRate * tripNightsOf(t)) / 2; label = 'Group hotel (shared room)'; }
   else { lodg = est.lodging; label = 'Lodging (est.)'; }
@@ -1079,6 +1168,7 @@ async function loadJoinHotels(t, placeName) {
   const lat = t.stay.lat ?? (d && d.lat), lon = t.stay.lon ?? (d && d.lon);
   const r = await api(`/api/hotels?${new URLSearchParams({ place: placeName, lat, lon, checkIn: t.start, checkOut: t.end, adults: 2 })}`);
   G.joinHotels[key] = r.ok && Array.isArray(r.data.hotels) ? r.data.hotels.map((h) => ({ ...h, distance: h.miles })) : 'unavailable';
+  if (d && resortProps(d).length && G.joinResorts[key] === undefined) G.joinResorts[key] = await fetchResorts(d, t.start, t.end);
   if (G.join && G.join.t === t && location.hash === '#join/' + G.join.token) renderJoinKeep();
 }
 
