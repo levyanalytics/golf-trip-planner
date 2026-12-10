@@ -1,0 +1,4 @@
+node_modules/
+# build outputs (Netlify builds these)
+dist/
+public/
