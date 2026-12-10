@@ -1,4 +1,4 @@
-import { searchHotels } from '../../packages/server/src/tripData.js';
+import { searchHotels, searchResort } from '../../packages/server/src/tripData.js';
 
 // GET /api/hotels?place=Monterey,%20CA&lat=..&lon=..&checkIn=..&checkOut=..&adults=2
 // Cached at Netlify's edge for 6 hours: the same destination and dates count
@@ -7,7 +7,8 @@ export default async (req) => {
   const q = Object.fromEntries(new URL(req.url).searchParams);
   const headers = {};
   req.headers.forEach((v, k) => { headers[k] = v; });
-  const { status, body } = await searchHotels(q, headers);
+  // ?resort=<property name> looks up one stay-and-play resort property by name.
+  const { status, body } = q.resort ? await searchResort(q, headers) : await searchHotels(q, headers);
   return new Response(JSON.stringify(body), {
     status,
     headers: {
