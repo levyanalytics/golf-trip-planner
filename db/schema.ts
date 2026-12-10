@@ -1,5 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
+  type AnyPgColumn,
+  boolean,
   char,
   check,
   date,
@@ -76,9 +78,18 @@ export const invitees = pgTable("invitees", {
   invitedAt: timestamptz("invited_at").notNull().defaultNow(),
   respondedAt: timestamptz("responded_at"),
   updatedAt: timestamptz("updated_at").notNull().defaultNow(),
+  // Personal link token (for "can't make it" links).
+  token: text("token").notNull().unique(),
+  declinedAt: timestamptz("declined_at"),
+  declineNote: text("decline_note"),
+  removedAt: timestamptz("removed_at"),
+  replacedAt: timestamptz("replaced_at"),
+  replacesInviteeId: uuid("replaces_invitee_id").references((): AnyPgColumn => invitees.id, { onDelete: "set null" }),
+  addedLater: boolean("added_later").notNull().default(false),
 }, (table) => [
   unique().on(table.tripId, table.email),
   index("invitees_trip_idx").on(table.tripId),
+  check("invitees_decline_note_length_check", sql`char_length(${table.declineNote}) <= 1000`),
 ]);
 
 export const responses = pgTable("responses", {
