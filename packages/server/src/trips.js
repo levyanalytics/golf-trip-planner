@@ -10,6 +10,12 @@
 // { status, body }, so the Netlify function stays a thin router.
 
 import { randomBytes } from 'node:crypto';
+import {
+  inviteEmail, savedEmail, responseEmail, optOutEmail, declineEmail, rejoinEmail, spotRemovedEmail, itineraryEmail,
+} from './tripEmails.js';
+
+// ctx = { origin, send(tripId, messages) -> { sent, failed } }. Without one, nothing is emailed.
+const NO_EMAIL = { origin: '', send: async () => ({ sent: 0, failed: 0 }) };
 
 const hex = (n) => randomBytes(n).toString('hex');
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -74,7 +80,7 @@ async function tx(db, fn) {
 
 /* ---------------- create ---------------- */
 
-export async function createTrip(db, input = {}) {
+export async function createTrip(db, input = {}, ctx = NO_EMAIL) {
   const organizerName = str(input.organizerName, 80);
   const organizerEmail = cleanEmail(input.organizerEmail);
   const friends = [...new Set((Array.isArray(input.friends) ? input.friends : []).map(cleanEmail))]
@@ -126,7 +132,12 @@ export async function createTrip(db, input = {}) {
     }
     return { tripId: trip.id, invitees };
   });
-  return { status: 201, body: { friendToken, organizerToken, invitees: out.invitees } };
+  const { rows: [t] } = await db.pool.query('SELECT * FROM trips WHERE id = $1', [out.tripId]);
+  const emailed = await ctx.send(t.id, [
+    ...out.invitees.map((inv) => inviteEmail(t, inv, ctx.origin)),
+    savedEmail(t, out.invitees.length, ctx.origin),
+  ]);
+  return { status: 201, body: { friendToken, organizerToken, invited: out.invitees.map((i) => i.email), emailed } };
 }
 
 /* ---------------- reading ---------------- */
@@ -193,7 +204,7 @@ export async function getJoin(db, friendToken) {
   return ok({
     ...tripPublic(t, invitees),
     friends: invitees.filter(live).map((i) => ({
-      email: i.email, declined: !!i.declined_at, note: i.declined_at ? i.decline_note : null, extra: i.added_later, answers: answersOf(i),
+      email: i.email, name: i.display_name || null, declined: !!i.declined_at, note: i.declined_at ? i.decline_note : null, extra: i.added_later, answers: answersOf(i),
     })),
   });
 }
@@ -220,7 +231,7 @@ export async function getManage(db, organizerToken) {
     ...tripPublic(t, invitees),
     friendToken: t.friend_token, organizerEmail: t.organizer_email,
     friends: invitees.filter(live).map((i) => ({
-      id: i.id, email: i.email, extra: i.added_later, declined: !!i.declined_at, note: i.decline_note,
+      id: i.id, email: i.email, name: i.display_name || null, extra: i.added_later, declined: !!i.declined_at, note: i.decline_note,
       replaces: i.replaces_invitee_id && byId[i.replaces_invitee_id] ? byId[i.replaces_invitee_id].email : null,
       answers: answersOf(i),
     })),
@@ -240,13 +251,15 @@ async function findInvitee(db, tripId, { email, token }) {
   return i || null;
 }
 
-export async function saveAnswers(db, friendToken, input = {}) {
+export async function saveAnswers(db, friendToken, input = {}, ctx = NO_EMAIL) {
   const t = await loadTrip(db, 'friend', friendToken);
   if (!t) return notFound();
   const i = await findInvitee(db, t.id, { email: input.email });
   if (!i || !live(i)) return { status: 404, body: { error: 'not_invited', detail: "That email isn't on this trip." } };
   if (i.declined_at) return { status: 409, body: { error: 'declined', detail: "You've said you can't make it. Switch back in first." } };
 
+  const displayName = str(input.name, 60);
+  if (!displayName) return bad('Add your name.');
   const stayIn = input.stay === 'in';
   const otherName = stayIn ? null : str(String(input.stay || '').replace(/^h:/, ''), 200);
   if (!stayIn && !otherName) return bad('Say where you are staying.');
@@ -277,37 +290,53 @@ export async function saveAnswers(db, friendToken, input = {}) {
     for (const id of courses) await c.query('INSERT INTO course_interests (invitee_id, course_id, course_name) VALUES ($1,$2,$2)', [i.id, id]);
     await c.query('DELETE FROM availability WHERE invitee_id = $1', [i.id]);
     for (const [day, slot] of avail) await c.query('INSERT INTO availability (invitee_id, day, slot) VALUES ($1,$2,$3)', [i.id, day, slot]);
-    await c.query('UPDATE invitees SET responded_at = now() WHERE id = $1', [i.id]);
+    await c.query('UPDATE invitees SET responded_at = now(), display_name = $2 WHERE id = $1', [i.id, displayName]);
   });
-  const after = splitCount(t.group_size, await loadInvitees(db, t.id));
-  return ok({ saved: true, first, split: { before, after } });
+  const now = await loadInvitees(db, t.id);
+  const after = splitCount(t.group_size, now);
+  const me = now.find((x) => x.id === i.id);
+  const messages = [responseEmail(t, me, first, ctx.origin)];
+  if (t.stay_type === 'rental' && t.stay_total_cost_cents && after < before) {
+    const staying = now.filter((x) => live(x) && !x.declined_at && x.id !== i.id && x.stay === 'group').map((x) => x.email);
+    messages.push(optOutEmail(t, me, before, after, [t.organizer_email, ...staying]));
+  }
+  const emailed = await ctx.send(t.id, messages);
+  await maybeItinerary(db, t, ctx);
+  return ok({ saved: true, first, split: { before, after }, emailed });
 }
 
-export async function decline(db, friendToken, input = {}) {
+export async function decline(db, friendToken, input = {}, ctx = NO_EMAIL) {
   const t = await loadTrip(db, 'friend', friendToken);
   if (!t) return notFound();
   const i = await findInvitee(db, t.id, input);
   if (!i) return notFound();
   if (!live(i)) return { status: 409, body: { error: 'filled', detail: 'This spot has been filled.' } };
   const note = str(input.note, 1000) || null;
-  await db.pool.query('UPDATE invitees SET declined_at = now(), decline_note = $2 WHERE id = $1', [i.id, note]);
-  return ok({ declined: true, email: i.email });
+  if (i.declined_at) return ok({ declined: true, email: i.email });
+  const displayName = str(input.name, 60) || i.display_name || null;
+  await db.pool.query('UPDATE invitees SET declined_at = now(), decline_note = $2, display_name = $3 WHERE id = $1', [i.id, note, displayName]);
+  i.display_name = displayName;
+  const emailed = await ctx.send(t.id, [declineEmail(t, i, note, ctx.origin)]);
+  await maybeItinerary(db, t, ctx);
+  return ok({ declined: true, email: i.email, emailed });
 }
 
-export async function rejoin(db, friendToken, input = {}) {
+export async function rejoin(db, friendToken, input = {}, ctx = NO_EMAIL) {
   const t = await loadTrip(db, 'friend', friendToken);
   if (!t) return notFound();
   const i = await findInvitee(db, t.id, input);
   if (!i) return notFound();
   if (!live(i)) return { status: 409, body: { error: 'filled', detail: 'This spot has been filled.' } };
+  if (!i.declined_at) return ok({ rejoined: true, email: i.email, answered: !!i.responded_at });
   await db.pool.query('UPDATE invitees SET declined_at = NULL, decline_note = NULL WHERE id = $1', [i.id]);
-  return ok({ rejoined: true, email: i.email, answered: !!i.responded_at });
+  const emailed = await ctx.send(t.id, [rejoinEmail(t, i, ctx.origin)]);
+  return ok({ rejoined: true, email: i.email, answered: !!i.responded_at, emailed });
 }
 
 /* ---------------- organizer ---------------- */
 
 /** Invite more people, or one person into a declined person's spot. */
-export async function invite(db, organizerToken, input = {}) {
+export async function invite(db, organizerToken, input = {}, ctx = NO_EMAIL) {
   const t = await loadTrip(db, 'organizer', organizerToken);
   if (!t) return notFound();
   const emails = [...new Set((Array.isArray(input.emails) ? input.emails : [input.emails]).map(cleanEmail).filter(Boolean))];
@@ -349,10 +378,11 @@ export async function invite(db, organizerToken, input = {}) {
     }
     return out;
   });
-  return ok({ invited: added, replaced: replacing ? replacing.email : null });
+  const emailed = await ctx.send(t.id, added.map((inv) => inviteEmail(t, inv, ctx.origin)));
+  return ok({ invited: added.map((x) => x.email), replaced: replacing ? replacing.email : null, emailed });
 }
 
-export async function removeSpot(db, organizerToken, input = {}) {
+export async function removeSpot(db, organizerToken, input = {}, ctx = NO_EMAIL) {
   const t = await loadTrip(db, 'organizer', organizerToken);
   if (!t) return notFound();
   const invitees = await loadInvitees(db, t.id);
@@ -361,8 +391,36 @@ export async function removeSpot(db, organizerToken, input = {}) {
   if (!i.declined_at) return bad("Only someone who can't make it can have their spot removed.");
   const before = splitCount(t.group_size, invitees);
   await db.pool.query('UPDATE invitees SET removed_at = now() WHERE id = $1', [i.id]);
-  const after = splitCount(t.group_size, await loadInvitees(db, t.id));
-  return ok({ removed: i.email, split: { before, after } });
+  const now = await loadInvitees(db, t.id);
+  const after = splitCount(t.group_size, now);
+  let emailed = { sent: 0, failed: 0 };
+  if (t.stay_type === 'rental' && t.stay_total_cost_cents && after !== before) {
+    const staying = now.filter((x) => live(x) && !x.declined_at && x.stay === 'group').map((x) => x.email);
+    emailed = await ctx.send(t.id, [spotRemovedEmail(t, i, before, after, [t.organizer_email, ...staying])]);
+  }
+  await maybeItinerary(db, t, ctx);
+  return ok({ removed: i.email, split: { before, after }, emailed });
+}
+
+/* ---------------- itinerary ---------------- */
+
+/** Everyone still on the trip has answered or said they can't make it: send it once. */
+async function maybeItinerary(db, t, ctx) {
+  const people = (await loadInvitees(db, t.id)).filter(live);
+  if (!people.length || !people.every((p) => p.responded_at || p.declined_at)) return null;
+  const { rows } = await db.pool.query('UPDATE trips SET itinerary_sent_at = now() WHERE id = $1 AND itinerary_sent_at IS NULL RETURNING id', [t.id]);
+  if (!rows.length) return null;
+  return ctx.send(t.id, [itineraryEmail(t, people, 'Everyone has responded, so here it is.', ctx.origin)]);
+}
+
+/** The organizer's "Send itinerary now" button. */
+export async function sendItinerary(db, organizerToken, ctx = NO_EMAIL) {
+  const t = await loadTrip(db, 'organizer', organizerToken);
+  if (!t) return notFound();
+  const people = (await loadInvitees(db, t.id)).filter(live);
+  await db.pool.query('UPDATE trips SET itinerary_sent_at = now() WHERE id = $1', [t.id]);
+  const emailed = await ctx.send(t.id, [itineraryEmail(t, people, `${t.organizer_name} sent this so everyone has the latest plan.`, ctx.origin)]);
+  return ok({ sent: true, emailed });
 }
 
 export { splitCount };

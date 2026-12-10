@@ -1,7 +1,8 @@
 import { getDatabase } from '@netlify/database';
 import {
-  createTrip, getJoin, getPerson, getManage, saveAnswers, decline, rejoin, invite, removeSpot,
+  createTrip, getJoin, getPerson, getManage, saveAnswers, decline, rejoin, invite, removeSpot, sendItinerary,
 } from '../../packages/server/src/trips.js';
+import { sendTripEmails } from '../../packages/server/src/email.js';
 
 // Group trips API.
 //   POST /api/trips                              save a trip (organizer)
@@ -9,7 +10,7 @@ import {
 //   GET  /api/trips/:friend/person/:token        "can't make it" page
 //   POST /api/trips/:friend/answers|decline|rejoin
 //   GET  /api/manage/:organizer                  organizer's private page
-//   POST /api/manage/:organizer/invite|remove
+//   POST /api/manage/:organizer/invite|remove|itinerary
 
 let db;
 const json = (status, body) => new Response(JSON.stringify(body), {
@@ -24,17 +25,20 @@ export default async (req) => {
   if (req.method === 'POST') {
     try { body = await req.json(); } catch { return json(400, { error: 'bad_request', detail: 'Expected JSON.' }); }
   }
+  // Links in emails point back at whichever site sent them (live site or a preview).
+  const ctx = { origin: new URL(req.url).origin, send: (tripId, messages) => sendTripEmails(db, tripId, messages) };
   try {
     let out;
-    if (area === 'trips' && !token && req.method === 'POST') out = await createTrip(db, body);
+    if (area === 'trips' && !token && req.method === 'POST') out = await createTrip(db, body, ctx);
     else if (area === 'trips' && token && !action && req.method === 'GET') out = await getJoin(db, token);
     else if (area === 'trips' && action === 'person' && req.method === 'GET') out = await getPerson(db, token, arg);
-    else if (area === 'trips' && action === 'answers' && req.method === 'POST') out = await saveAnswers(db, token, body);
-    else if (area === 'trips' && action === 'decline' && req.method === 'POST') out = await decline(db, token, body);
-    else if (area === 'trips' && action === 'rejoin' && req.method === 'POST') out = await rejoin(db, token, body);
+    else if (area === 'trips' && action === 'answers' && req.method === 'POST') out = await saveAnswers(db, token, body, ctx);
+    else if (area === 'trips' && action === 'decline' && req.method === 'POST') out = await decline(db, token, body, ctx);
+    else if (area === 'trips' && action === 'rejoin' && req.method === 'POST') out = await rejoin(db, token, body, ctx);
     else if (area === 'manage' && token && !action && req.method === 'GET') out = await getManage(db, token);
-    else if (area === 'manage' && action === 'invite' && req.method === 'POST') out = await invite(db, token, body);
-    else if (area === 'manage' && action === 'remove' && req.method === 'POST') out = await removeSpot(db, token, body);
+    else if (area === 'manage' && action === 'invite' && req.method === 'POST') out = await invite(db, token, body, ctx);
+    else if (area === 'manage' && action === 'remove' && req.method === 'POST') out = await removeSpot(db, token, body, ctx);
+    else if (area === 'manage' && action === 'itinerary' && req.method === 'POST') out = await sendItinerary(db, token, ctx);
     else out = { status: 404, body: { error: 'not_found' } };
     return json(out.status, out.body);
   } catch (err) {
