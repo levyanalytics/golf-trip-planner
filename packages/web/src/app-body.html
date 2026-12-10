@@ -332,6 +332,9 @@
     .pin .tag { font-size: 12px; font-weight: 700; color: var(--mint); margin-bottom: 6px; display: flex; gap: 8px; align-items: center; }
     .pin h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
     .pin p { margin: 4px 0 0; color: var(--ink2); font-size: 14px; }
+    .pin .lphoto { aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden; margin: 4px 0 12px; background: var(--card); }
+    .pin .lphoto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pin .lphoto.ph { background: var(--card) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='xMidYMid slice'><g fill='none' stroke='%230c8a5f' stroke-width='1.4'><ellipse cx='200' cy='112' rx='24' ry='12' stroke-opacity='0.55'/><ellipse cx='200' cy='112' rx='54' ry='28' stroke-opacity='0.48'/><ellipse cx='200' cy='112' rx='84' ry='44' stroke-opacity='0.41'/><ellipse cx='200' cy='112' rx='114' ry='60' stroke-opacity='0.34'/><ellipse cx='200' cy='112' rx='144' ry='76' stroke-opacity='0.27'/><ellipse cx='200' cy='112' rx='174' ry='92' stroke-opacity='0.20'/><ellipse cx='200' cy='112' rx='204' ry='108' stroke-opacity='0.13'/><ellipse cx='200' cy='112' rx='234' ry='124' stroke-opacity='0.12'/></g><path d='M200 112V62' stroke='%230c8a5f' stroke-width='2.4' stroke-linecap='round'/><path d='M201.5 62l20 7.5-20 7.5z' fill='%230c8a5f'/><circle cx='200' cy='112' r='3.5' fill='%230c8a5f'/></svg>") center / cover no-repeat; }
     .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 620px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
     label.f { display: grid; gap: 6px; font-weight: 600; font-size: 14px; color: var(--ink2); }

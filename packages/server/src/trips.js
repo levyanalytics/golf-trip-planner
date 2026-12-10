@@ -115,14 +115,15 @@ export async function createTrip(db, input = {}, ctx = NO_EMAIL) {
       `INSERT INTO trips (friend_token, organizer_token, organizer_name, organizer_email, destination_id, destination_name,
          start_date, end_date, group_size, budget_per_person_cents, organizer_home_airport, arrival_airport,
          group_arrive_local, group_depart_local, organizer_flight, stay_type, stay_name, stay_url, stay_lat, stay_lon,
-         stay_bedrooms, stay_total_cost_cents, stay_nightly_rate_cents)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23)
+         stay_bedrooms, stay_total_cost_cents, stay_nightly_rate_cents, stay_photo_url)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24)
        RETURNING id`,
       [friendToken, organizerToken, organizerName, organizerEmail, str(input.destinationId, 60), str(input.destinationName, 120),
         input.start, input.end, groupSize, cents(input.budget), input.homeAirport, input.arrivalAirport,
         input.arrive, input.depart, JSON.stringify(flight), stayType, str(s.name, 200), url, lat, lon,
         Number.isFinite(+s.bedrooms) && +s.bedrooms > 0 ? Math.round(+s.bedrooms) : null,
-        stayType === 'rental' ? cents(s.totalCost) : null, stayType === 'hotel' ? cents(s.nightlyRate) : null],
+        stayType === 'rental' ? cents(s.totalCost) : null, stayType === 'hotel' ? cents(s.nightlyRate) : null,
+        stayType === 'rental' && /^https:\/\//i.test(str(s.photo, 1000)) ? str(s.photo, 1000) : null],
     );
     const invitees = [];
     for (const email of friends) {
@@ -179,7 +180,7 @@ function tripPublic(t, invitees) {
     arrive: hm(t.group_arrive_local), depart: hm(t.group_depart_local),
     flight: t.organizer_flight,
     stay: {
-      type: t.stay_type, name: t.stay_name, url: t.stay_url, lat: t.stay_lat, lon: t.stay_lon, bedrooms: t.stay_bedrooms,
+      type: t.stay_type, name: t.stay_name, url: t.stay_url, lat: t.stay_lat, lon: t.stay_lon, bedrooms: t.stay_bedrooms, photo: t.stay_photo_url,
       totalCost: dollars(t.stay_total_cost_cents), nightlyRate: dollars(t.stay_nightly_rate_cents),
     },
     split: splitCount(t.group_size, invitees),
@@ -230,6 +231,8 @@ export async function getManage(db, organizerToken) {
   return ok({
     ...tripPublic(t, invitees),
     friendToken: t.friend_token, organizerEmail: t.organizer_email,
+    autoItinerary: await autoStatus(db, t),
+    deleteAfter: isoDate(t.delete_after),
     friends: invitees.filter(live).map((i) => ({
       id: i.id, email: i.email, name: i.display_name || null, extra: i.added_later, declined: !!i.declined_at, note: i.decline_note,
       replaces: i.replaces_invitee_id && byId[i.replaces_invitee_id] ? byId[i.replaces_invitee_id].email : null,
@@ -421,6 +424,94 @@ export async function sendItinerary(db, organizerToken, ctx = NO_EMAIL) {
   await db.pool.query('UPDATE trips SET itinerary_sent_at = now() WHERE id = $1', [t.id]);
   const emailed = await ctx.send(t.id, [itineraryEmail(t, people, `${t.organizer_name} sent this so everyone has the latest plan.`, ctx.origin)]);
   return ok({ sent: true, emailed });
+}
+
+/* ---------------- 7-day itinerary and cleanup ---------------- */
+// One daily job, at 9 AM Central (netlify/functions/daily-trips.js):
+//   1. Trips 7 days out: the latest itinerary goes to the organizer and everyone
+//      who has answered, even if one went out before. Skipped if the organizer
+//      turned it off, or if the trip was saved on or after its 7-day date.
+//   2. Trips more than 30 days past their end date are deleted, with
+//      everything that belongs to them.
+
+const CENTRAL = 'America/Chicago';
+const TODAY_C = `(now() AT TIME ZONE '${CENTRAL}')::date`;
+const SAVED_C = `(created_at AT TIME ZONE '${CENTRAL}')::date`;
+
+/** What the organizer's page says about the 7-day email. */
+async function autoStatus(db, t) {
+  const { rows: [r] } = await db.pool.query(
+    `SELECT to_char(auto_itinerary_on, 'YYYY-MM-DD') AS on_date, auto_itinerary_enabled AS enabled, auto_itinerary_sent_at AS sent_at,
+            ${SAVED_C} >= auto_itinerary_on AS saved_late,
+            ${TODAY_C} > auto_itinerary_on OR (${TODAY_C} = auto_itinerary_on AND extract(hour FROM now() AT TIME ZONE '${CENTRAL}') >= 9) AS past
+       FROM trips WHERE id = $1`, [t.id]);
+  const state = r.sent_at ? 'sent' : r.saved_late || r.past ? 'passed' : r.enabled ? 'scheduled' : 'off';
+  return { date: r.on_date, enabled: r.enabled, sentAt: r.sent_at, state };
+}
+
+/** The organizer's on/off toggle. */
+export async function setAutoItinerary(db, organizerToken, input = {}, ctx = NO_EMAIL) {
+  const t = await loadTrip(db, 'organizer', organizerToken);
+  if (!t) return notFound();
+  if (typeof input.on !== 'boolean') return bad('Say on or off.');
+  await db.pool.query('UPDATE trips SET auto_itinerary_enabled = $2 WHERE id = $1', [t.id, input.on]);
+  return ok({ autoItinerary: await autoStatus(db, { ...t, auto_itinerary_enabled: input.on }) });
+}
+
+/** Claim and send one trip's 7-day email. Returns null if it was already sent. */
+async function sendWeekOut(db, t, ctx) {
+  const { rows } = await db.pool.query(
+    'UPDATE trips SET auto_itinerary_sent_at = now(), itinerary_sent_at = now() WHERE id = $1 AND auto_itinerary_sent_at IS NULL RETURNING id', [t.id]);
+  if (!rows.length) return null;
+  const people = (await loadInvitees(db, t.id)).filter(live);
+  return ctx.send(t.id, [itineraryEmail(t, people, 'The trip is one week out, so here is the latest plan.', ctx.origin, {
+    onlyResponded: true, subject: `One week out: your ${t.destination_name} trip itinerary`,
+  })]);
+}
+
+/** Trips whose 7-day email is due today. */
+export async function dueWeekOut(db) {
+  const { rows } = await db.pool.query(
+    `SELECT * FROM trips
+      WHERE auto_itinerary_enabled AND auto_itinerary_sent_at IS NULL
+        AND auto_itinerary_on = ${TODAY_C}
+        AND ${SAVED_C} < auto_itinerary_on`);
+  return rows;
+}
+
+/** Delete trips more than 30 days past their end. Invitees, answers and the email log go with them. */
+export async function deleteExpired(db) {
+  const { rows } = await db.pool.query(`DELETE FROM trips WHERE delete_after < ${TODAY_C} RETURNING id`);
+  return rows.length;
+}
+
+export async function runDailyJobs(db, ctx = NO_EMAIL) {
+  let sent = 0, failed = 0;
+  for (const t of await dueWeekOut(db)) {
+    try {
+      const r = await sendWeekOut(db, t, ctx);
+      if (r) { sent += r.sent; failed += r.failed; }
+    } catch (err) { failed += 1; console.error('7-day itinerary failed', t.id, err && err.message); }
+  }
+  const deleted = await deleteExpired(db);
+  return { sent, failed, deleted };
+}
+
+/** Deploy previews only: run a job for one trip now, ignoring the date. */
+export async function testJob(db, organizerToken, input = {}, ctx = NO_EMAIL) {
+  const t = await loadTrip(db, 'organizer', organizerToken);
+  if (!t) return notFound();
+  if (input.job === 'week-out') {
+    if (!t.auto_itinerary_enabled) return bad('The 7-day email is turned off for this trip.');
+    await db.pool.query('UPDATE trips SET auto_itinerary_sent_at = NULL WHERE id = $1', [t.id]);
+    const emailed = await sendWeekOut(db, t, ctx);
+    return ok({ job: 'week-out', emailed });
+  }
+  if (input.job === 'delete') {
+    await db.pool.query('DELETE FROM trips WHERE id = $1', [t.id]);
+    return ok({ job: 'delete', deleted: 1 });
+  }
+  return bad('Unknown job.');
 }
 
 export { splitCount };
