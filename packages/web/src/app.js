@@ -991,7 +991,7 @@ function linkInvalid(what, res) {
 function tripEnded() {
   setLogoClickable(true);
   $('tripHero').innerHTML = `<h1>This trip has ended</h1><p class="tmeta">It's no longer available on Fourball.</p>`;
-  $('tripMain').innerHTML = `<div class="sec" style="text-align:center"><p class="lede">Planning the next one?</p><a class="btn go" href="#">Plan a new trip →</a></div>`;
+  $('tripMain').innerHTML = `<div class="in grid one"><section class="sec"><p class="lede">Planning the next one?</p><a class="btn go" href="#">Plan a new trip →</a></section></div>`;
   document.title = 'Trip ended · Fourball';
 }
 const loadingHero = () => { $('tripHero').innerHTML = '<p class="tmeta">Loading the trip…</p>'; $('tripMain').innerHTML = ''; };
