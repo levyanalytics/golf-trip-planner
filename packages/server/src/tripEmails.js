@@ -7,6 +7,8 @@ const day = (iso) => new Date(isoDate(iso) + 'T12:00:00Z').toLocaleDateString('e
 const short = (iso) => new Date(isoDate(iso) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const year = (iso) => isoDate(iso).slice(0, 4);
 const name = (email) => String(email || '').split('@')[0];
+/** The name a friend gave on the Join page, or the front of their email. */
+const whoOf = (inv) => (inv && inv.display_name) || name(inv && inv.email);
 /** "13:05" or "2027-05-06T13:05:00" -> "1:05 PM" */
 function clock(v) {
   const m = /(\d{2}):(\d{2})/.exec(String(v || ''));
@@ -88,7 +90,7 @@ export function savedEmail(t, count, origin) {
 }
 
 export function responseEmail(t, inv, first, origin) {
-  const L = links(origin, t), who = name(inv.email);
+  const L = links(origin, t), who = whoOf(inv);
   const stay = inv.stay === 'group' ? `Staying at ${t.stay_name}` : `Staying at ${inv.other_stay_name || 'somewhere else'}`;
   const courses = (inv.courses || []).join(', ') || 'No preference';
   return {
@@ -103,7 +105,7 @@ export function responseEmail(t, inv, first, origin) {
 
 /** Someone's choice pushed the rental cost up for everyone staying there. */
 export function optOutEmail(t, inv, before, after, recipients) {
-  const who = name(inv.email), cost = t.stay_total_cost_cents / 100;
+  const who = whoOf(inv), cost = t.stay_total_cost_cents / 100;
   const oldShare = cost / before, newShare = cost / after;
   return {
     kind: 'opt_out', to: recipients, replyTo: t.organizer_email,
@@ -117,7 +119,7 @@ export function optOutEmail(t, inv, before, after, recipients) {
 }
 
 export function declineEmail(t, inv, note, origin) {
-  const L = links(origin, t), who = name(inv.email);
+  const L = links(origin, t), who = whoOf(inv);
   return {
     kind: 'decline', to: [t.organizer_email], replyTo: inv.email,
     subject: `${who} can't make the trip: ${t.destination_name}`,
@@ -132,7 +134,7 @@ export function declineEmail(t, inv, note, origin) {
 }
 
 export function rejoinEmail(t, inv, origin) {
-  const L = links(origin, t), who = name(inv.email);
+  const L = links(origin, t), who = whoOf(inv);
   return {
     kind: 'rejoin', to: [t.organizer_email], replyTo: inv.email,
     subject: `${who} can make it after all: ${t.destination_name} trip`,
@@ -146,7 +148,7 @@ export function rejoinEmail(t, inv, origin) {
 }
 
 export function spotRemovedEmail(t, inv, before, after, recipients) {
-  const who = name(inv.email), cost = t.stay_total_cost_cents / 100;
+  const who = whoOf(inv), cost = t.stay_total_cost_cents / 100;
   const oldShare = cost / before, newShare = cost / after;
   return {
     kind: 'spot_removed', to: recipients, replyTo: t.organizer_email,
@@ -168,7 +170,7 @@ export function itineraryEmail(t, people, why, origin) {
     `${t.organizer_name} (organizer)`, `  Flight: ${flightText(t.organizer_flight)}`, `  Stay: ${t.stay_name}`, '',
   ];
   for (const p of people) {
-    lines.push(name(p.email));
+    lines.push(whoOf(p));
     if (p.declined_at) { lines.push("  Can't make it", ''); continue; }
     if (!p.responded_at) { lines.push("  Hasn't responded yet", ''); continue; }
     lines.push(`  Flight: ${flightText(p.flight)}`, `  Stay: ${p.stay === 'group' ? t.stay_name : p.other_stay_name || 'Elsewhere'}`, '');

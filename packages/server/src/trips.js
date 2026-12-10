@@ -204,7 +204,7 @@ export async function getJoin(db, friendToken) {
   return ok({
     ...tripPublic(t, invitees),
     friends: invitees.filter(live).map((i) => ({
-      email: i.email, declined: !!i.declined_at, note: i.declined_at ? i.decline_note : null, extra: i.added_later, answers: answersOf(i),
+      email: i.email, name: i.display_name || null, declined: !!i.declined_at, note: i.declined_at ? i.decline_note : null, extra: i.added_later, answers: answersOf(i),
     })),
   });
 }
@@ -231,7 +231,7 @@ export async function getManage(db, organizerToken) {
     ...tripPublic(t, invitees),
     friendToken: t.friend_token, organizerEmail: t.organizer_email,
     friends: invitees.filter(live).map((i) => ({
-      id: i.id, email: i.email, extra: i.added_later, declined: !!i.declined_at, note: i.decline_note,
+      id: i.id, email: i.email, name: i.display_name || null, extra: i.added_later, declined: !!i.declined_at, note: i.decline_note,
       replaces: i.replaces_invitee_id && byId[i.replaces_invitee_id] ? byId[i.replaces_invitee_id].email : null,
       answers: answersOf(i),
     })),
@@ -258,6 +258,8 @@ export async function saveAnswers(db, friendToken, input = {}, ctx = NO_EMAIL) {
   if (!i || !live(i)) return { status: 404, body: { error: 'not_invited', detail: "That email isn't on this trip." } };
   if (i.declined_at) return { status: 409, body: { error: 'declined', detail: "You've said you can't make it. Switch back in first." } };
 
+  const displayName = str(input.name, 60);
+  if (!displayName) return bad('Add your name.');
   const stayIn = input.stay === 'in';
   const otherName = stayIn ? null : str(String(input.stay || '').replace(/^h:/, ''), 200);
   if (!stayIn && !otherName) return bad('Say where you are staying.');
@@ -288,7 +290,7 @@ export async function saveAnswers(db, friendToken, input = {}, ctx = NO_EMAIL) {
     for (const id of courses) await c.query('INSERT INTO course_interests (invitee_id, course_id, course_name) VALUES ($1,$2,$2)', [i.id, id]);
     await c.query('DELETE FROM availability WHERE invitee_id = $1', [i.id]);
     for (const [day, slot] of avail) await c.query('INSERT INTO availability (invitee_id, day, slot) VALUES ($1,$2,$3)', [i.id, day, slot]);
-    await c.query('UPDATE invitees SET responded_at = now() WHERE id = $1', [i.id]);
+    await c.query('UPDATE invitees SET responded_at = now(), display_name = $2 WHERE id = $1', [i.id, displayName]);
   });
   const now = await loadInvitees(db, t.id);
   const after = splitCount(t.group_size, now);
@@ -311,7 +313,9 @@ export async function decline(db, friendToken, input = {}, ctx = NO_EMAIL) {
   if (!live(i)) return { status: 409, body: { error: 'filled', detail: 'This spot has been filled.' } };
   const note = str(input.note, 1000) || null;
   if (i.declined_at) return ok({ declined: true, email: i.email });
-  await db.pool.query('UPDATE invitees SET declined_at = now(), decline_note = $2 WHERE id = $1', [i.id, note]);
+  const displayName = str(input.name, 60) || i.display_name || null;
+  await db.pool.query('UPDATE invitees SET declined_at = now(), decline_note = $2, display_name = $3 WHERE id = $1', [i.id, note, displayName]);
+  i.display_name = displayName;
   const emailed = await ctx.send(t.id, [declineEmail(t, i, note, ctx.origin)]);
   await maybeItinerary(db, t, ctx);
   return ok({ declined: true, email: i.email, emailed });

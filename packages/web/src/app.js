@@ -805,6 +805,8 @@ async function api(path, body) {
 }
 
 const nm = (e) => String(e || '').split('@')[0];
+/** A friend's name from the Join page, or the front of their email until they give one. */
+const whoName = (f) => (f && f.name) || nm(f && f.email);
 const toMin = (hhmmStr) => { const m = /^(\d{2}):(\d{2})/.exec(hhmmStr || ''); return m ? +m[1] * 60 + +m[2] : null; };
 const legMin = (local) => { const m = /T(\d{2}):(\d{2})/.exec(local || ''); return m ? +m[1] * 60 + +m[2] : null; };
 const hm12 = (hhmmStr) => (hhmmStr ? fmtTime('T' + hhmmStr) : '');
@@ -877,7 +879,7 @@ function joinUI(t) {
   return G.joinUI[key] || (G.joinUI[key] = freshJoinUI(t, ''));
 }
 function freshJoinUI(t, who) {
-  return { who, loaded: false, home: '', travelers: 1, airport: t.airport, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
+  return { who, name: '', loaded: false, home: '', travelers: 1, airport: t.airport, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
 }
 
 function renderJoin() {
@@ -885,6 +887,7 @@ function renderJoin() {
   if (!ui.airport) ui.airport = t.airport;
   const me = t.friends.find((f) => f.email === ui.who) || null;
   if (ui.who && !me) ui.who = '';
+  if (me && me.name && !ui.name) ui.name = me.name;
   if (me && me.answers && !ui.loaded) {
     const a = me.answers;
     Object.assign(ui, { home: a.home || ui.home, travelers: a.travelers || 1, airport: a.airport || t.airport, flight: a.flight || null,
@@ -906,12 +909,13 @@ function renderJoin() {
   const picker = `<section class="sec" id="whoSec"><h2><i>✓</i>Which one are you?</h2>
     <p class="lede">Pick your email so ${esc(t.organizer)} knows who's answering.</p>
     <div class="picker" role="group" aria-label="Your email">${t.friends.map((f) => `<button type="button" class="pick" data-who="${esc(f.email)}" aria-pressed="${f.email === ui.who}">${esc(f.email)}${f.declined ? "<small>Said they can't make it</small>" : f.answers ? '<small>Answered · you can update it</small>' : ''}</button>`).join('')}</div>
+    ${me && !me.declined ? `<label class="f" style="margin-top:6px;max-width:360px">Your name<input type="text" id="jName" autocomplete="name" maxlength="60" placeholder="First and last name" value="${esc(ui.name)}"></label>` : ''}
   </section>`;
 
   if (me && ui.confirmCant && !me.declined) {
     $('tripMain').innerHTML = `<div class="in grid one">${picker}${cantForm(t, me.email)}</div>`;
     bindCantForm(async (note) => {
-      const r = await api(`/api/trips/${G.join.token}/decline`, { email: me.email, note });
+      const r = await api(`/api/trips/${G.join.token}/decline`, { email: me.email, note, name: String(ui.name || '').trim() });
       if (!r.ok) return r;
       ui.confirmCant = false; await openJoin(G.join.token, true); toast(`Sent to ${t.organizer}`); return r;
     }, () => { ui.confirmCant = false; renderJoinKeep(); });
@@ -963,7 +967,7 @@ function renderJoin() {
       <div class="pin"><div class="tag">${PIN}The group is staying here</div>
         <h3>${esc(st.name)}</h3><p>${st.bedrooms ? `${st.bedrooms} bedrooms · ` : ''}${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">View listing ↗</a>` : ''}</p>
         <div class="ledger" style="margin-top:10px"><div><span>Total for the stay</span><span>${money(st.totalCost)}</span></div><div><span>Your share (÷ ${nSplit})</span><span>${money(share)}</span></div></div>
-        <p style="margin-top:10px"><span class="pill">${inCount} of ${t.split} in</span> <span class="m" style="color:var(--muted);font-size:13px">${esc(t.organizer)}${ins.map((f) => ', ' + esc(nm(f.email))).join('')}</span></p>
+        <p style="margin-top:10px"><span class="pill">${inCount} of ${t.split} in</span> <span class="m" style="color:var(--muted);font-size:13px">${esc(t.organizer)}${ins.map((f) => ', ' + esc(whoName(f))).join('')}</span></p>
         <div style="margin-top:14px">${ui.stay === 'in' ? `<div class="btn go big" role="status" style="cursor:default">✓ You're in</div>` : `<button type="button" class="btn go big" id="optIn">Opt in: stay with the group</button>`}</div>
         <div style="text-align:center;margin-top:8px"><button type="button" class="btn link" id="cantStay">${ui.showHotels ? 'Hide other places' : "I can't stay with the group"}</button></div>
       </div>`
@@ -1080,6 +1084,7 @@ async function loadJoinHotels(t, placeName) {
 
 function bindJoin(t, ui) {
   $('jHome').onchange = (e) => { ui.home = e.target.value; ui.flight = null; renderJoinKeep(); };
+  if ($('jName')) $('jName').oninput = (e) => { ui.name = e.target.value; };
   if ($('optIn')) $('optIn').onclick = () => { ui.stay = 'in'; ui.showHotels = false; renderJoinKeep(); };
   if ($('cantStay')) $('cantStay').onclick = () => { ui.showHotels = !ui.showHotels; if (ui.showHotels && ui.stay === 'in') ui.stay = null; renderJoinKeep(); };
   if ($('stayGroupHotel')) $('stayGroupHotel').onclick = () => { ui.stay = 'in'; renderJoinKeep(); };
@@ -1100,11 +1105,12 @@ async function submitAnswers(t, ui) {
   const err = $('joinErr'), btn = $('sendAnswers');
   const missing = [];
   if (!ui.who) missing.push('pick your email at the top');
+  else if (!String(ui.name || '').trim()) missing.push('add your name under your email');
   if (!ui.stay) missing.push(t.stay.type === 'rental' ? "opt in, or choose where you're staying" : "say where you're staying");
   if (missing.length) { err.hidden = false; err.textContent = 'Before sending: ' + missing.join(', ') + '.'; return; }
   err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
   const r = await api(`/api/trips/${G.join.token}/answers`, {
-    email: ui.who, home: ui.home || null, travelers: ui.travelers, airport: ui.airport, flight: ui.flight, stay: ui.stay,
+    email: ui.who, name: String(ui.name || '').trim(), home: ui.home || null, travelers: ui.travelers, airport: ui.airport, flight: ui.flight, stay: ui.stay,
     courses: Object.keys(ui.courses).filter((k) => ui.courses[k]), avail: ui.avail,
   });
   if (!r.ok) { btn.disabled = false; btn.textContent = `Send my answers to ${t.organizer}`; err.hidden = false; err.textContent = r.data.detail || "Couldn't send that. Try again."; return; }
@@ -1169,7 +1175,7 @@ async function openCant(arg) {
 }
 /** Open the Join page with this person already picked. */
 function openJoinAs(ft, email) {
-  G.joinUI[ft] = { who: email, loaded: false, home: '', travelers: 1, airport: null, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
+  G.joinUI[ft] = { who: email, name: '', loaded: false, home: '', travelers: 1, airport: null, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
   location.hash = '#join/' + ft;
 }
 
@@ -1201,7 +1207,7 @@ function renderManage() {
   const counts = courseNames.map((c) => ({ c, who: Gn.filter((f) => f.answers && (f.answers.courses || []).includes(c.name)) })).map((x) => ({ ...x, k: x.who.length })).sort((a, b) => b.k - a.k);
 
   const declRow = (f) => {
-    const n = esc(nm(f.email));
+    const n = esc(whoName(f));
     const body = M.rep === f.id
       ? `<div class="rep"><p>Who's taking ${n}'s spot? They get the same invite email.</p><input type="email" id="repEmail" placeholder="new@example.com" aria-label="Email of the person taking ${n}'s spot"><button type="button" class="btn go small" id="repSend">Send invite</button><button type="button" class="btn link" data-mcancel>Cancel</button><div class="err" id="repErr" hidden></div></div>`
       : M.rem === f.id
@@ -1228,7 +1234,7 @@ function renderManage() {
   <section class="sec"><h2><i>1</i>Who's booked what</h2>
     <div class="tbl"><table><thead><tr><th>Golfer</th><th>Flight</th><th>Lands</th><th>Leaves</th><th>Stay</th></tr></thead><tbody>
       ${row(t.organizer + ' (you)', { flight: t.flight, stay: 'in' }, null, true)}
-      ${L.map((f) => row(nm(f.email), f.answers, f, false)).join('')}
+      ${L.map((f) => row(whoName(f), f.answers, f, false)).join('')}
     </tbody></table></div>
     ${rental && t.stay.totalCost ? `<p class="fine">Rental: ${ins} of ${N} in · ${money(t.stay.totalCost / N)} per person right now.${open ? ` ${open === 1 ? '1 open spot is' : open + ' open spots are'} held in the split until you replace or remove ${open === 1 ? 'it' : 'them'}.` : ''}</p>` : ''}
     <div class="more"><h3>Invite more</h3>
@@ -1238,12 +1244,12 @@ function renderManage() {
   </section>
   <section class="sec"><h2><i>2</i>When people can golf</h2>
     <div class="tbl"><table><thead><tr><th>Golfer</th>${days.map((x) => `<th>${dayLabel(x)}</th>`).join('')}</tr></thead><tbody>
-      ${Gn.map((f) => `<tr><td><b>${esc(nm(f.email))}</b></td>${days.map((x) => `<td>${!f.answers ? '<span class="cell-q">—</span>' : cell((f.answers.avail || {})[x] || {})}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${days.length + 1}" class="cell-q">No one yet.</td></tr>`}
+      ${Gn.map((f) => `<tr><td><b>${esc(whoName(f))}</b></td>${days.map((x) => `<td>${!f.answers ? '<span class="cell-q">—</span>' : cell((f.answers.avail || {})[x] || {})}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${days.length + 1}" class="cell-q">No one yet.</td></tr>`}
     </tbody></table></div>
     <p class="fine">You're assumed available the whole trip.</p>
     <h3 style="margin:18px 0 6px;font-size:16px">Course interest</h3>
     ${counts.map((x) => `<details class="cx"><summary><span class="rk">#${x.c.rank}</span><span class="nm">${esc(x.c.name)}</span><span class="pill ${x.k ? '' : 'grey'}">${x.k} of ${Gn.length}</span><span class="chev" aria-hidden="true">›</span></summary>
-      ${x.k ? `<div class="tbl cxin"><table><thead><tr><th>Interested</th>${days.map((dd) => `<th>${dayLabel(dd)}</th>`).join('')}</tr></thead><tbody>${x.who.map((f) => `<tr><td><b>${esc(nm(f.email))}</b></td>${days.map((dd) => `<td>${cell((f.answers.avail || {})[dd] || {})}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="fine cxin">No one has picked this course yet.</p>'}
+      ${x.k ? `<div class="tbl cxin"><table><thead><tr><th>Interested</th>${days.map((dd) => `<th>${dayLabel(dd)}</th>`).join('')}</tr></thead><tbody>${x.who.map((f) => `<tr><td><b>${esc(whoName(f))}</b></td>${days.map((dd) => `<td>${cell((f.answers.avail || {})[dd] || {})}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="fine cxin">No one has picked this course yet.</p>'}
     </details>`).join('')}
   </section>
   <section class="sec"><h2><i>3</i>Itinerary</h2>
