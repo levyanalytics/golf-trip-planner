@@ -182,6 +182,8 @@ export async function searchHotels(q = {}, headers = {}) {
       .map((p) => ({
         name: p.name,
         miles: Math.round(miles(lat, lon, p.gps_coordinates.latitude, p.gps_coordinates.longitude) * 10) / 10,
+        lat: p.gps_coordinates.latitude,
+        lon: p.gps_coordinates.longitude,
         rate: p.rate_per_night.extracted_lowest,
         rating: p.overall_rating || null,
         stars: p.extracted_hotel_class || null,

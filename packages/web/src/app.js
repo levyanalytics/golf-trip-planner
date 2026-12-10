@@ -474,6 +474,8 @@ let searchScrollY = 0;
 
 /* ---------- routing ---------- */
 function route() {
+  const g = /^#(join|cant|manage)\/([\w-]+)$/.exec(location.hash);
+  if (g) return groupRoute(g[1], g[2]);
   const m = /^#trip\/([\w-]+)$/.exec(location.hash);
   const r = m && findDest(m[1]);
   if (m && !r) { history.replaceState(null, '', location.pathname); }
@@ -485,9 +487,8 @@ function route() {
     if (wasTrip) window.scrollTo(0, searchScrollY);
     return;
   }
-  if (!$('searchView').hidden) searchScrollY = window.scrollY;
-  $('searchView').hidden = true;
-  $('tripView').hidden = false;
+  showTripView();
+  setLogoClickable(true);
   window.scrollTo(0, 0);
   // New destination, or the search's airport or dates changed: start over.
   if (trip.key !== tripKey(r.id)) { trip = freshTrip(r.id); trip.airport = r.airports[0].iata; }
@@ -524,7 +525,7 @@ function renderTrip(r) {
   $('tripHero').innerHTML = `
     <a class="back" href="#">← All destinations</a>
     <h1>${esc(r.name)}</h1>
-    <p class="tmeta"><b>${n} golfers</b> · from <b>${esc(state.origin)}</b> · <b>${fmtShort(state.start)}–${fmtShort(state.end)}, ${state.start.slice(0, 4)}</b> · ${nights} ${nights === 1 ? 'night' : 'nights'}</p>`;
+    <p class="tmeta"><b>${n} golfers</b> · from <b>${esc(state.origin)}</b> · <b>${shortRange(state.start, state.end)}, ${state.start.slice(0, 4)}</b> · ${nights} ${nights === 1 ? 'night' : 'nights'}</p>`;
 
   $('tripMain').innerHTML = `<div class="in grid">
   <div>
@@ -564,13 +565,53 @@ function renderTrip(r) {
     <p class="lede">Send this once your flight and the group's stay are set. Fourball emails each friend a Join trip link.</p>
     <div class="row2"><label class="f">Your name<input type="text" id="oName" value="${esc(trip.name)}" placeholder="Alex" autocomplete="name"></label><label class="f">Your email<input type="email" id="oEmail" value="${esc(trip.email)}" placeholder="you@example.com" autocomplete="email"></label></div>
     <label class="f" style="margin-top:12px">Friends' emails<textarea id="oFriends" placeholder="sam@example.com, jordan@example.com, chris@example.com">${esc(trip.friends)}</textarea></label>
-    <button type="button" class="btn go big" style="margin-top:16px" disabled>Save trip &amp; send invites</button>
-    <p class="fine">Coming next: saving the trip and emailing invites. Everything above already works.</p>
+    <div class="err" id="saveErr" hidden></div>
+    <button type="button" class="btn go big" id="saveTrip" style="margin-top:16px">Save trip</button>
+    <p class="fine">Emailing invites starts in the next update. For now, saving gives you a link to send your friends.</p>
+    <div id="saved">${trip.saved ? savedHtml() : ''}</div>
   </section>
   </div>
   <aside class="side"><div class="card" id="tripCost"></div></aside></div>`;
   renderTripCost(r);
   bindTrip();
+}
+
+function savedHtml() {
+  const base = `${location.origin}${location.pathname}`;
+  const join = `${base}#join/${trip.saved.friendToken}`, mine = `${base}#manage/${trip.saved.organizerToken}`;
+  return `<div class="done"><h3>Trip saved.</h3>
+    <div class="linkbox"><b>Your friends' link</b> Send this to everyone you invited.<code>${esc(join)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(join)}">Copy link</button><a class="btn small" href="#join/${trip.saved.friendToken}">Open as a friend →</a></div></div>
+    <div class="linkbox" style="margin-top:14px"><b>Your private organizer link</b> Keep this one to yourself: it's how you see everyone's answers.<code>${esc(mine)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(mine)}">Copy link</button><a class="btn small go" href="#manage/${trip.saved.organizerToken}">Open your organizer page →</a></div></div></div>`;
+}
+
+async function saveTrip(r) {
+  const err = $('saveErr'), btn = $('saveTrip');
+  const friends = trip.friends.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
+  const missing = [];
+  if (!trip.flight) missing.push('mark the flight you booked');
+  if (trip.stayMode === 'hotel' && !trip.hotel) missing.push('choose the group hotel');
+  if (trip.stayMode === 'rental' && !(+trip.rental.cost > 0 && trip.rental.title.trim())) missing.push("add the rental's title and total cost");
+  if (!trip.name.trim()) missing.push('add your name');
+  if (!emailOk(trip.email.trim())) missing.push('add your email');
+  if (!friends.length) missing.push("add at least one friend's email");
+  const badOnes = friends.filter((x) => !emailOk(x));
+  if (badOnes.length) missing.push(`fix ${badOnes.join(', ')}`);
+  if (trip.flight && (!trip.arrive || !trip.depart)) missing.push("set the group's arrival and departure times");
+  if (missing.length) { err.hidden = false; err.textContent = 'Before saving: ' + missing.join(', ') + '.'; return; }
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Saving…';
+  const stay = trip.stayMode === 'rental'
+    ? { type: 'rental', name: trip.rental.title.trim(), url: trip.rental.url.trim(), bedrooms: +trip.rental.bedrooms || null, totalCost: +trip.rental.cost, lat: r.lat, lon: r.lon }
+    : { type: 'hotel', name: trip.hotel.name, url: trip.hotel.url, nightlyRate: trip.hotel.rate, lat: trip.hotel.lat, lon: trip.hotel.lon };
+  const res = await api('/api/trips', {
+    organizerName: trip.name.trim(), organizerEmail: trip.email.trim(), friends,
+    destinationId: r.id, destinationName: r.name, start: state.start, end: state.end, groupSize: state.groupSize, budget: state.budget,
+    homeAirport: state.origin, arrivalAirport: trip.airport, arrive: trip.arrive, depart: trip.depart, flight: trip.flight, stay,
+  });
+  if (!res.ok) { btn.disabled = false; btn.textContent = 'Save trip'; err.hidden = false; err.textContent = res.data.detail || "Couldn't save the trip. Try again."; return; }
+  trip.saved = res.data;
+  btn.textContent = '✓ Trip saved';
+  $('saved').innerHTML = savedHtml();
+  $('saved').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function rentalPinHtml() {
@@ -701,6 +742,7 @@ async function loadHotels(r) {
 function bindTrip() {
   const keep = { oName: 'name', oEmail: 'email', oFriends: 'friends' };
   for (const [elId, key] of Object.entries(keep)) { const el = $(elId); if (el) el.oninput = () => { trip[key] = el.value; }; }
+  if ($('saveTrip')) { if (trip.saved) { $('saveTrip').disabled = true; $('saveTrip').textContent = '✓ Trip saved'; } $('saveTrip').onclick = () => { const r = currentDest(); if (r) saveTrip(r); }; }
   if ($('gArr')) { $('gArr').oninput = (e) => { trip.arrive = e.target.value; }; $('gDep').oninput = (e) => { trip.depart = e.target.value; }; }
   if ($('rUrl')) {
     $('rUrl').oninput = (e) => { trip.rental.url = e.target.value; };
@@ -742,6 +784,529 @@ document.addEventListener('click', (ev) => {
     const h = Array.isArray(trip.hotels) && trip.hotels[Number(b.dataset.ho)];
     if (h) { trip.hotel = h; rerender(); }
   }
+});
+
+/* ================= Group trips: Join trip, can't make it, organizer page =================
+   #join/<friendToken>            friends answer: flight, stay, courses, availability
+   #cant/<friendToken>-<token>    one person says they can't make it (from their invite email)
+   #manage/<organizerToken>       the organizer's private page
+   Data lives in the database behind /api/trips and /api/manage. */
+
+const G = { join: null, manage: null, joinUI: {}, mUI: { rep: null, rem: null }, joinFlights: {}, joinHotels: {} };
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  let res, data = null;
+  try { res = await fetch(path, opt); data = await res.json().catch(() => null); } catch { return { ok: false, status: 0, data: { detail: "Couldn't reach Fourball. Check your connection and try again." } }; }
+  return { ok: res.ok, status: res.status, data: data || {} };
+}
+
+const nm = (e) => String(e || '').split('@')[0];
+const toMin = (hhmmStr) => { const m = /^(\d{2}):(\d{2})/.exec(hhmmStr || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const legMin = (local) => { const m = /T(\d{2}):(\d{2})/.exec(local || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const hm12 = (hhmmStr) => (hhmmStr ? fmtTime('T' + hhmmStr) : '');
+const tripDays = (a, b) => { const out = []; const d = new Date(a + 'T12:00:00'); const e = new Date(b + 'T12:00:00'); while (d <= e && out.length < 15) { out.push(d.toISOString().slice(0, 10)); d.setDate(d.getDate() + 1); } return out; };
+const dayLabel = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+const longRange = (a, b) => `${fmtDay(a)} – ${fmtDay(b)}`;
+/** "May 6–9", or "May 30–Jun 2" across months */
+const shortRange = (a, b) => (a.slice(0, 7) === b.slice(0, 7) ? `${fmtShort(a)}–${+b.slice(8)}` : `${fmtShort(a)}–${fmtShort(b)}`);
+const destOf = (id) => INDEX.destinations.find((d) => d.id === id) || null;
+const HUBS = () => AIRPORTS.filter((a) => a.tier === 'L' || a.tier === 'M').sort((a, b) => a.city.localeCompare(b.city));
+
+function diffTag(mine, group, kind) {
+  if (mine == null || group == null) return '';
+  const d = mine - group, a = Math.abs(d);
+  const verb = kind === 'land' ? 'Lands' : 'Leaves';
+  if (a <= 60) return `<span class="tt ok">${verb} with the group</span>`;
+  const t = `${Math.floor(a / 60)}h ${String(a % 60).padStart(2, '0')}m`;
+  return `<span class="tt ${a > 180 ? 'far' : 'warn'}">${verb} ${t} ${d > 0 ? 'after' : 'before'} the group</span>`;
+}
+
+/** Modeled on-the-ground costs for a saved trip's destination and dates. */
+function estimateFor(t) {
+  const out = search(INDEX, {
+    groupSize: t.groupSize, budgets: Array(t.groupSize).fill(1e6), amenities: [], bookingChannels: ['online', 'resort', 'phone'],
+    lodgingStyle: 'any', startDate: t.start, endDate: t.end, originIata: t.homeAirport, loyalty: {},
+    airportsByIata: Object.fromEntries(AIRPORTS.map((a) => [a.iata, a])),
+  });
+  const r = out.results.find((x) => x.id === t.destinationId);
+  return r ? { ...r.cost.perPerson, rounds: out.query.tripRounds } : null;
+}
+
+function setLogoClickable(on) {
+  const l = $('tripLogo');
+  l.style.pointerEvents = on ? '' : 'none';
+  if (on) { l.removeAttribute('aria-disabled'); l.href = '#'; } else { l.setAttribute('aria-disabled', 'true'); l.removeAttribute('href'); }
+}
+function showTripView() {
+  if (!$('searchView').hidden) searchScrollY = window.scrollY;
+  $('searchView').hidden = true;
+  $('tripView').hidden = false;
+}
+function groupRoute(kind, token) {
+  showTripView();
+  window.scrollTo(0, 0);
+  setLogoClickable(kind === 'manage');
+  if (kind === 'join') return openJoin(token);
+  if (kind === 'cant') return openCant(token);
+  return openManage(token);
+}
+function linkInvalid(what) {
+  $('tripHero').innerHTML = `<h1>This ${what} link isn't valid</h1><p class="tmeta">Ask the organizer to send it again.</p>`;
+  $('tripMain').innerHTML = '';
+  document.title = 'Fourball';
+}
+const loadingHero = () => { $('tripHero').innerHTML = '<p class="tmeta">Loading the trip…</p>'; $('tripMain').innerHTML = ''; };
+
+/* ---------------- Join trip ---------------- */
+
+async function openJoin(token, keepScroll) {
+  if (!keepScroll) loadingHero();
+  const res = await api(`/api/trips/${token}`);
+  if (location.hash !== '#join/' + token) return;
+  if (!res.ok) return linkInvalid('trip');
+  G.join = { token, t: res.data };
+  renderJoin();
+}
+
+function joinUI(t) {
+  const key = G.join.token;
+  return G.joinUI[key] || (G.joinUI[key] = freshJoinUI(t, ''));
+}
+function freshJoinUI(t, who) {
+  return { who, loaded: false, home: '', travelers: 1, airport: t.airport, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
+}
+
+function renderJoin() {
+  const t = G.join.t, ui = joinUI(t), d = destOf(t.destinationId);
+  if (!ui.airport) ui.airport = t.airport;
+  const me = t.friends.find((f) => f.email === ui.who) || null;
+  if (ui.who && !me) ui.who = '';
+  if (me && me.answers && !ui.loaded) {
+    const a = me.answers;
+    Object.assign(ui, { home: a.home || ui.home, travelers: a.travelers || 1, airport: a.airport || t.airport, flight: a.flight || null,
+      stay: a.stay || null, courses: Object.fromEntries((a.courses || []).map((c) => [c, true])), avail: JSON.parse(JSON.stringify(a.avail || {})) });
+    ui.loaded = true;
+  }
+  document.title = `${t.destinationName} golf trip · Fourball`;
+  const st = t.stay;
+  $('tripHero').innerHTML = `<div class="eyebrow">${esc(t.organizer)} invited you</div><h1>${esc(t.destinationName)} golf trip</h1>
+    <div class="facts"><div class="fact">Dates<b>${longRange(t.start, t.end)}</b></div><div class="fact">Group lands<b>${esc(t.airport)} · ${fmtShort(t.start)} ${hm12(t.arrive)}</b></div><div class="fact">Group leaves<b>${fmtShort(t.end)} ${hm12(t.depart)}</b></div><div class="fact">Staying at<b>${esc(st.name)}</b></div></div>
+    <p class="cantlink"><button type="button" class="btn link" id="cantMake">I can't make it this time</button></p>`;
+  // From the Join page we know the person by email, so the confirm step runs inline here.
+  $('cantMake').onclick = () => {
+    if (!me) { toast('Pick your email below first'); $('whoSec').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (me.declined) { toast(`You've already told ${t.organizer}`); return; }
+    ui.confirmCant = true; renderJoinKeep();
+  };
+
+  const picker = `<section class="sec" id="whoSec"><h2><i>✓</i>Which one are you?</h2>
+    <p class="lede">Pick your email so ${esc(t.organizer)} knows who's answering.</p>
+    <div class="picker" role="group" aria-label="Your email">${t.friends.map((f) => `<button type="button" class="pick" data-who="${esc(f.email)}" aria-pressed="${f.email === ui.who}">${esc(f.email)}${f.declined ? "<small>Said they can't make it</small>" : f.answers ? '<small>Answered · you can update it</small>' : ''}</button>`).join('')}</div>
+  </section>`;
+
+  if (me && ui.confirmCant && !me.declined) {
+    $('tripMain').innerHTML = `<div class="in grid one">${picker}${cantForm(t, me.email)}</div>`;
+    bindCantForm(async (note) => {
+      const r = await api(`/api/trips/${G.join.token}/decline`, { email: me.email, note });
+      if (!r.ok) return r;
+      ui.confirmCant = false; await openJoin(G.join.token, true); toast(`Sent to ${t.organizer}`); return r;
+    }, () => { ui.confirmCant = false; renderJoinKeep(); });
+    return;
+  }
+  if (me && me.declined) {
+    $('tripMain').innerHTML = `<div class="in grid one">${picker}
+      <section class="sec"><h2><i>1</i>You can't make this one</h2>
+        <p class="lede">You told ${esc(t.organizer)} you can't make the trip.${me.note ? ` Your note: “${esc(me.note)}”` : ''}</p>
+        <button type="button" class="btn go big" id="backIn">I can make it after all</button>
+        <p class="fine">Then fill in your flight, where you're staying and when you can golf.</p>
+      </section></div>`;
+    $('backIn').onclick = async () => {
+      const r = await api(`/api/trips/${G.join.token}/rejoin`, { email: me.email });
+      if (!r.ok) { toast(r.data.detail || "Couldn't update that. Try again."); return; }
+      ui.loaded = false; await openJoin(G.join.token, true); toast(`${t.organizer} will see you're back in`);
+    };
+    return;
+  }
+
+  const homes = HUBS();
+  if (!ui.home) ui.home = '';
+  const fk = `${ui.home}|${ui.airport}`;
+  const fl = G.joinFlights[fk];
+  const ins = t.friends.filter((f) => !f.declined && f.answers && f.answers.stay === 'in');
+  const inCount = 1 + ins.length;
+  const pending = me && me.extra && !(me.answers && me.answers.stay === 'in') ? 1 : 0;
+  const nSplit = t.split + pending;
+  const share = st.type === 'rental' && st.totalCost ? st.totalCost / nSplit : 0;
+  const placeName = d ? hotelPlace(d) : t.destinationName;
+  const stayUrl = st.url || `https://www.google.com/travel/search?q=${encodeURIComponent(st.name + ' ' + placeName)}`;
+  const showHotels = st.type === 'hotel' || ui.showHotels;
+  const hotels = G.joinHotels[G.join.token];
+  const days = tripDays(t.start, t.end);
+
+  $('tripMain').innerHTML = `<div class="in grid"><div>
+  ${picker}
+  <section class="sec" aria-labelledby="jh-fl"><h2 id="jh-fl"><i>1</i>Flights</h2>
+    <div class="pin"><div class="tag">${PIN}${esc(t.organizer)}'s flight, the group's times</div><h3>Lands ${esc(t.airport)} ${fmtShort(t.start)} ${hm12(t.arrive)} · Leaves ${fmtShort(t.end)} ${hm12(t.depart)}</h3><p>${esc(airlineName(t.flight.out))} ${esc((t.flight.out.flights || []).join(' / '))} from ${esc(t.homeAirport)}</p></div>
+    <div class="ctl"><div>Your home airport<select id="jHome"><option value="">Choose your airport</option>${homes.map((a) => `<option value="${a.iata}" ${a.iata === ui.home ? 'selected' : ''}>${esc(a.city)}, ${esc(a.state)} (${a.iata})</option>`).join('')}</select></div>
+      <div>Travelers<div class="stepper"><button type="button" data-jtv="-1" aria-label="Fewer travelers">−</button><span>${ui.travelers} ${ui.travelers === 1 ? 'traveler' : 'travelers'}</span><button type="button" data-jtv="1" aria-label="More travelers">+</button></div></div></div>
+    ${d ? `<div class="picker" role="group" aria-label="Fly into">${d.airports.slice(0, 3).map((a) => `<button type="button" class="pick" data-jap="${a.iata}" aria-pressed="${a.iata === ui.airport}">${a.iata} · ${esc(a.city)}<small>${a.driveMinutes} min to the courses</small></button>`).join('')}</div>` : ''}
+    ${ui.flight ? `<div class="pin"><div class="tag">${PIN}Your flight</div><h3>${esc(airlineName(ui.flight.out))} ${esc((ui.flight.out.flights || []).join(' / '))}</h3><p>${esc(ui.flight.out.from)} ${fmtTime(ui.flight.out.depart)} → ${esc(ui.flight.out.to)} ${fmtTime(ui.flight.out.arrive)}${ui.flight.back ? ` · back ${fmtTime(ui.flight.back.depart)} → ${fmtTime(ui.flight.back.arrive)}` : ''}</p></div>` : ''}
+    <div id="jFlights">${joinFlightsHtml(t, ui, fl)}</div>
+  </section>
+
+  <section class="sec" aria-labelledby="jh-st"><h2 id="jh-st"><i>2</i>Where you're staying</h2>
+    ${st.type === 'rental' ? `
+      <div class="pin"><div class="tag">${PIN}The group is staying here</div>
+        <h3>${esc(st.name)}</h3><p>${st.bedrooms ? `${st.bedrooms} bedrooms · ` : ''}${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">View listing ↗</a>` : ''}</p>
+        <div class="ledger" style="margin-top:10px"><div><span>Total for the stay</span><span>${money(st.totalCost)}</span></div><div><span>Your share (÷ ${nSplit})</span><span>${money(share)}</span></div></div>
+        <p style="margin-top:10px"><span class="pill">${inCount} of ${t.split} in</span> <span class="m" style="color:var(--muted);font-size:13px">${esc(t.organizer)}${ins.map((f) => ', ' + esc(nm(f.email))).join('')}</span></p>
+        <div style="margin-top:14px">${ui.stay === 'in' ? `<div class="btn go big" role="status" style="cursor:default">✓ You're in</div>` : `<button type="button" class="btn go big" id="optIn">Opt in: stay with the group</button>`}</div>
+        <div style="text-align:center;margin-top:8px"><button type="button" class="btn link" id="cantStay">${ui.showHotels ? 'Hide other places' : "I can't stay with the group"}</button></div>
+      </div>`
+    : `<div class="pin"><div class="tag">${PIN}The group's hotel</div><h3>${esc(st.name)}</h3>${st.nightlyRate ? `<p>From ${money(st.nightlyRate)} a night</p>` : ''}
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn go" href="${esc(stayUrl)}" target="_blank" rel="noopener">Book a room here ↗</a><button type="button" class="btn" id="stayGroupHotel">${ui.stay === 'in' ? '✓ Staying here' : 'I booked here'}</button></div></div>`}
+    ${showHotels ? `<p class="lede" style="margin-top:4px">Other places nearby, closest to ${st.type === 'rental' ? "the group's rental" : "the group's hotel"} first:</p><div id="jHotels">${joinHotelsHtml(t, ui, hotels, placeName)}</div>` : ''}
+  </section>
+
+  <section class="sec" aria-labelledby="jh-go"><h2 id="jh-go"><i>3</i>Golf</h2>
+    <p class="lede">${esc(t.organizer)} books the tee times. Tick the courses you'd like to play, then when you can golf.</p>
+    ${(d ? d.courses : []).map((c) => `<label class="crow box"><input type="checkbox" data-course="${esc(c.name)}" ${ui.courses[c.name] ? 'checked' : ''}><span class="rk">#${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="how ${c.booking}">${HOW[c.booking] || ''}</span></label>`).join('')}
+    <div class="avail"><table><thead><tr><th scope="col">Availability</th>${days.map((x) => `<th scope="col">${dayLabel(x)}</th>`).join('')}</tr></thead><tbody>
+      ${[['am', 'AM'], ['pm', 'PM'], ['no', "Can't golf"]].map(([k, l]) => `<tr class="${k === 'no' ? 'cant' : ''}"><th scope="row">${l}</th>${days.map((x) => `<td><input type="checkbox" aria-label="${l} ${dayLabel(x)}" data-day="${x}" data-slot="${k}" ${(ui.avail[x] || {})[k] ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+  </section>
+
+  <section class="sec" aria-labelledby="jh-sd"><h2 id="jh-sd"><i>4</i>Send your answers</h2>
+    <p class="lede">${esc(t.organizer)} sees your choices on their trip page. You can come back to this link and change them anytime.</p>
+    <div class="err" id="joinErr" hidden></div>
+    <button type="button" class="btn go big" id="sendAnswers">Send my answers to ${esc(t.organizer)}</button>
+  </section>
+  </div>
+  <aside class="side"><div class="card" id="joinCost"></div></aside></div>`;
+  renderJoinCost(t, ui, fl, share);
+  bindJoin(t, ui);
+  if (ui.home && fl === undefined) loadJoinFlights(t, ui);
+  if (showHotels && hotels === undefined) loadJoinHotels(t, placeName);
+}
+function renderJoinKeep() { const y = window.scrollY; renderJoin(); window.scrollTo(0, y); }
+
+function joinFlightsHtml(t, ui, fl) {
+  if (!ui.home) return '<p class="fine" style="margin-top:0">Choose your home airport to see flights.</p>';
+  const q = { from: ui.home, to: ui.airport, depart: t.start, ret: t.end, adults: ui.travelers }, gf = googleFlightsUrl(q);
+  if (q.from === q.to) return `<p class="fine">You live at the trip's airport. No flight needed.</p>`;
+  if (fl === undefined || fl === null) return '<div class="loading">Finding flights…</div>';
+  if (fl === 'unavailable') return `<div class="soon"><b>Live flight prices aren't available right now.</b> Every airline still has these flights on its own site.</div><a class="btn go" href="${gf}" target="_blank" rel="noopener">Compare flights on Google Flights ↗</a>`;
+  if (!fl.length) return `<div class="soon"><b>No round trips found ${esc(q.from)} → ${esc(q.to)} for these dates.</b> Try another airport above.</div><a class="btn" href="${gf}" target="_blank" rel="noopener">Google Flights ↗</a>`;
+  const ga = toMin(t.arrive), gd = toMin(t.depart);
+  const off = (f) => Math.abs((legMin(f.out.arrive) ?? 9999) - ga) + (f.back ? Math.abs((legMin(f.back.depart) ?? 9999) - gd) : 0);
+  const list = fl.map((f, i) => ({ f, i })).sort((a, b) => off(a.f) - off(b.f));
+  return `<div class="offers">${list.map(({ f, i }) => {
+    const name = airlineName(f.out), chosen = ui.flight && ui.flight.id === f.id;
+    const link = `/api/fare-link?${new URLSearchParams({ id: f.id, fallback: gf })}`;
+    return `<div class="offer${chosen ? ' chosen' : ''}">
+      <div class="who">${esc(name)}<span class="pill grey">${esc(f.out.flights.join(' / '))}</span></div>
+      <div class="legs">
+        <div>${fmtTime(f.out.depart)} → ${fmtTime(f.out.arrive)}${nextDay(f.out.depart, f.out.arrive)} <span class="m">· ${esc(f.out.from)}–${esc(f.out.to)} · ${stopsText(f.out)}</span> ${diffTag(legMin(f.out.arrive), ga, 'land')}</div>
+        ${f.back ? `<div>${fmtTime(f.back.depart)} → ${fmtTime(f.back.arrive)}${nextDay(f.back.depart, f.back.arrive)} <span class="m">· ${esc(f.back.from)}–${esc(f.back.to)} · ${stopsText(f.back)}</span> ${diffTag(legMin(f.back.depart), gd, 'leave')}</div>` : ''}
+      </div>
+      <div class="price"><b>${money(f.price)}</b><small>per person</small></div>
+      <div class="acts"><a class="btn go small" href="${link}" target="_blank" rel="noopener">Book on ${esc(name)} ↗</a><button type="button" class="btn small" data-jfl="${i}">${chosen ? '✓ Booked this' : 'I booked this'}</button></div>
+    </div>`;
+  }).join('')}</div>
+  <p class="fine">Closest to the group's times first. Round trip, per person. <a href="${gf}" target="_blank" rel="noopener">Compare on Google Flights ↗</a></p>`;
+}
+
+function joinHotelsHtml(t, ui, hotels, placeName) {
+  if (hotels === undefined || hotels === null) return '<div class="loading">Finding places to stay…</div>';
+  const gh = `https://www.google.com/travel/search?q=${encodeURIComponent('hotels near ' + placeName)}`;
+  if (hotels === 'unavailable' || !hotels.length) return `<div class="soon"><b>Live hotel rates aren't available right now.</b></div><a class="btn" href="${gh}" target="_blank" rel="noopener">Search hotels near ${esc(placeName)} ↗</a>`;
+  return `<div class="offers">${hotels.filter((h) => h.name !== t.stay.name).map((h) => {
+    const chosen = ui.stay === 'h:' + h.name;
+    const url = h.url || `https://www.google.com/travel/search?q=${encodeURIComponent(h.name + ' ' + placeName)}`;
+    return `<div class="offer${chosen ? ' chosen' : ''}"><div class="who">${esc(h.name)}</div>
+      <div class="legs"><div>${h.distance} mi away <span class="m">${h.stars ? `· ${h.stars}-star ` : ''}${h.rating ? `· ${h.rating} rating` : ''}</span></div></div>
+      <div class="price"><b>${money(h.rate)}</b><small>from, per night</small></div>
+      <div class="acts"><a class="btn go small" href="${esc(url)}" target="_blank" rel="noopener">Book direct ↗</a><button type="button" class="btn small" data-jho="${esc(h.name)}">${chosen ? '✓ Booked this' : 'I booked this'}</button></div></div>`;
+  }).join('')}</div>`;
+}
+
+function renderJoinCost(t, ui, fl, share) {
+  const est = estimateFor(t);
+  if (!est || !$('joinCost')) return;
+  let lodg, label;
+  if (ui.stay && ui.stay.startsWith('h:')) {
+    const h = Array.isArray(G.joinHotels[G.join.token]) && G.joinHotels[G.join.token].find((x) => 'h:' + x.name === ui.stay);
+    lodg = h ? h.rate * tripNightsOf(t) : est.lodging; label = h ? 'Your hotel' : 'Your stay (est.)';
+  } else if (t.stay.type === 'rental' && t.stay.totalCost) { lodg = share; label = 'Rental share'; }
+  else if (t.stay.type === 'hotel' && t.stay.nightlyRate) { lodg = (t.stay.nightlyRate * tripNightsOf(t)) / 2; label = 'Group hotel (shared room)'; }
+  else { lodg = est.lodging; label = 'Lodging (est.)'; }
+  const cheapest = Array.isArray(fl) && fl.length ? Math.min(...fl.map((f) => f.price)) : null;
+  const flight = ui.flight ? ui.flight.price : cheapest;
+  const ground = est.golf + lodg + est.ground + est.dining;
+  $('joinCost').innerHTML = `<div class="tot">${money(ground + (flight || 0))}</div><div class="sub">your trip, per person${flight == null ? ', before your flight' : ''}</div>
+    <div class="ledger">
+      <div><span>Your flight${ui.flight ? '<em class="src live">booked</em>' : cheapest != null ? '<em class="src">cheapest</em>' : ''}</span><span>${flight != null ? money(flight) : '—'}</span></div>
+      <div><span>${label}</span><span>${money(lodg)}</span></div>
+      <div><span>Golf · ${est.rounds} rounds<em class="src">est.</em></span><span>${money(est.golf)}</span></div>
+      <div><span>Ground</span><span>${money(est.ground)}</span></div>
+      <div><span>Food</span><span>${money(est.dining)}</span></div>
+    </div>
+    <p class="fine">Golf, ground and food are estimates. ${esc(t.organizer)} books the tee times.</p>`;
+}
+const tripNightsOf = (t) => Math.max(1, Math.round((Date.parse(t.end) - Date.parse(t.start)) / 864e5));
+
+async function loadJoinFlights(t, ui) {
+  const key = `${ui.home}|${ui.airport}`;
+  if (G.joinFlights[key] !== undefined || ui.home === ui.airport) return;
+  G.joinFlights[key] = null;
+  const r = await api(`/api/fares?${new URLSearchParams({ from: ui.home, to: ui.airport, depart: t.start, ret: t.end })}`);
+  G.joinFlights[key] = r.ok && Array.isArray(r.data.flights) ? r.data.flights : 'unavailable';
+  if (G.join && G.join.t === t && location.hash === '#join/' + G.join.token) renderJoinKeep();
+}
+async function loadJoinHotels(t, placeName) {
+  const key = G.join.token;
+  if (G.joinHotels[key] !== undefined) return;
+  G.joinHotels[key] = null;
+  const d = destOf(t.destinationId);
+  const lat = t.stay.lat ?? (d && d.lat), lon = t.stay.lon ?? (d && d.lon);
+  const r = await api(`/api/hotels?${new URLSearchParams({ place: placeName, lat, lon, checkIn: t.start, checkOut: t.end, adults: 2 })}`);
+  G.joinHotels[key] = r.ok && Array.isArray(r.data.hotels) ? r.data.hotels.map((h) => ({ ...h, distance: h.miles })) : 'unavailable';
+  if (G.join && G.join.t === t && location.hash === '#join/' + G.join.token) renderJoinKeep();
+}
+
+function bindJoin(t, ui) {
+  $('jHome').onchange = (e) => { ui.home = e.target.value; ui.flight = null; renderJoinKeep(); };
+  if ($('optIn')) $('optIn').onclick = () => { ui.stay = 'in'; ui.showHotels = false; renderJoinKeep(); };
+  if ($('cantStay')) $('cantStay').onclick = () => { ui.showHotels = !ui.showHotels; if (ui.showHotels && ui.stay === 'in') ui.stay = null; renderJoinKeep(); };
+  if ($('stayGroupHotel')) $('stayGroupHotel').onclick = () => { ui.stay = 'in'; renderJoinKeep(); };
+  document.querySelectorAll('[data-course]').forEach((c) => { c.onchange = () => { ui.courses[c.dataset.course] = c.checked; }; });
+  document.querySelectorAll('[data-day]').forEach((c) => {
+    c.onchange = () => {
+      const day = c.dataset.day, k = c.dataset.slot, a = ui.avail[day] || (ui.avail[day] = {});
+      a[k] = c.checked;
+      if (c.checked && k === 'no') { a.am = a.pm = false; }
+      if (c.checked && k !== 'no') { a.no = false; }
+      document.querySelectorAll(`[data-day="${day}"]`).forEach((x) => { x.checked = !!a[x.dataset.slot]; });
+    };
+  });
+  $('sendAnswers').onclick = () => submitAnswers(t, ui);
+}
+
+async function submitAnswers(t, ui) {
+  const err = $('joinErr'), btn = $('sendAnswers');
+  const missing = [];
+  if (!ui.who) missing.push('pick your email at the top');
+  if (!ui.stay) missing.push(t.stay.type === 'rental' ? "opt in, or choose where you're staying" : "say where you're staying");
+  if (missing.length) { err.hidden = false; err.textContent = 'Before sending: ' + missing.join(', ') + '.'; return; }
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
+  const r = await api(`/api/trips/${G.join.token}/answers`, {
+    email: ui.who, home: ui.home || null, travelers: ui.travelers, airport: ui.airport, flight: ui.flight, stay: ui.stay,
+    courses: Object.keys(ui.courses).filter((k) => ui.courses[k]), avail: ui.avail,
+  });
+  if (!r.ok) { btn.disabled = false; btn.textContent = `Send my answers to ${t.organizer}`; err.hidden = false; err.textContent = r.data.detail || "Couldn't send that. Try again."; return; }
+  ui.loaded = true;
+  await openJoin(G.join.token, true);
+  toast(`Sent to ${t.organizer}`);
+}
+
+/* ---------------- Can't make it ---------------- */
+
+function cantForm(t, email) {
+  return `<section class="sec"><h2><i>✓</i>Let ${esc(t.organizer)} know</h2>
+    <p class="lede">You're answering as <b>${esc(email)}</b>. Only ${esc(t.organizer)} sees this.</p>
+    <label class="f">Note to ${esc(t.organizer)} (optional)<textarea id="cantNote" maxlength="1000" placeholder="Sorry, that's my sister's wedding weekend."></textarea></label>
+    <div class="err" id="cantErr" hidden></div>
+    <button type="button" class="btn go big" id="cantYes" style="margin-top:16px">Confirm: I can't make it</button>
+    <div style="margin-top:10px"><button type="button" class="btn link" id="cantNo">Never mind, take me to the trip</button></div>
+  </section>`;
+}
+function bindCantForm(onYes, onNo) {
+  $('cantNo').onclick = onNo;
+  $('cantYes').onclick = async () => {
+    $('cantYes').disabled = true;
+    const r = await onYes($('cantNote').value.trim());
+    if (r && !r.ok) { $('cantYes').disabled = false; $('cantErr').hidden = false; $('cantErr').textContent = r.data.detail || "Couldn't send that. Try again."; }
+  };
+}
+
+async function openCant(arg) {
+  const [ft, tok] = arg.split('-');
+  loadingHero();
+  const r = await api(`/api/trips/${ft}/person/${tok}`);
+  if (location.hash !== '#cant/' + arg) return;
+  if (!r.ok) return linkInvalid('');
+  const p = r.data;
+  const org = esc(p.organizer), when = `${esc(p.destinationName)} · ${longRange(p.start, p.end)}`;
+  document.title = `${p.destinationName} golf trip · Fourball`;
+  if (p.filled) {
+    $('tripHero').innerHTML = `<div class="eyebrow">${when}</div><h1>This spot has been filled</h1><p class="tmeta">Contact ${org} if your plans change.</p>`;
+    $('tripMain').innerHTML = '';
+    return;
+  }
+  if (p.declined) {
+    $('tripHero').innerHTML = `<div class="eyebrow">${when}</div><h1>Got it. ${org} has been told.</h1><p class="tmeta">Changed your mind? You can still join until ${org} fills your spot.</p>`;
+    $('tripMain').innerHTML = `<div class="in grid one"><section class="sec"><h2><i>✓</i>Plans changed?</h2>
+      <p class="lede">You're answering as <b>${esc(p.email)}</b>.</p>
+      <button type="button" class="btn go big" id="backIn">I can make it after all</button></section></div>`;
+    $('backIn').onclick = async () => {
+      const x = await api(`/api/trips/${ft}/rejoin`, { token: tok });
+      if (!x.ok) { toast(x.data.detail || "Couldn't update that. Try again."); return openCant(arg); }
+      openJoinAs(ft, p.email); toast(`${p.organizer} will see you're back in`);
+    };
+    return;
+  }
+  $('tripHero').innerHTML = `<div class="eyebrow">${org} invited you</div><h1>Can't make it this time?</h1><p class="tmeta">${when}</p>`;
+  $('tripMain').innerHTML = `<div class="in grid one">${cantForm({ organizer: p.organizer }, p.email)}</div>`;
+  bindCantForm(async (note) => {
+    const x = await api(`/api/trips/${ft}/decline`, { token: tok, note });
+    if (x.ok) { window.scrollTo(0, 0); openCant(arg); toast(`Sent to ${p.organizer}`); }
+    return x;
+  }, () => openJoinAs(ft, p.email));
+}
+/** Open the Join page with this person already picked. */
+function openJoinAs(ft, email) {
+  G.joinUI[ft] = { who: email, loaded: false, home: '', travelers: 1, airport: null, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
+  location.hash = '#join/' + ft;
+}
+
+/* ---------------- Organizer's private page ---------------- */
+
+async function openManage(token, keep) {
+  if (!keep) loadingHero();
+  const r = await api(`/api/manage/${token}`);
+  if (location.hash !== '#manage/' + token) return;
+  if (!r.ok) return linkInvalid('organizer');
+  G.manage = { token, t: r.data };
+  const y = window.scrollY; renderManage(); if (keep) window.scrollTo(0, y);
+}
+
+function renderManage() {
+  const { token, t } = G.manage, M = G.mUI, d = destOf(t.destinationId);
+  const L = t.friends, Gn = L.filter((f) => !f.declined), rental = t.stay.type === 'rental';
+  const answered = L.filter((f) => f.answers || f.declined).length;
+  const days = tripDays(t.start, t.end);
+  const joinLink = `${location.origin}${location.pathname}#join/${t.friendToken}`;
+  document.title = `Your trip: ${t.destinationName} · Fourball`;
+  $('tripHero').innerHTML = `<div class="eyebrow">Your organizer page · private</div><h1>${esc(t.destinationName)} · ${shortRange(t.start, t.end)}</h1>
+    <div class="facts"><div class="fact">Responses<b>${answered} of ${L.length}</b></div><div class="fact">Group lands<b>${esc(t.airport)} · ${fmtShort(t.start)} ${hm12(t.arrive)}</b></div><div class="fact">Group leaves<b>${fmtShort(t.end)} ${hm12(t.depart)}</b></div><div class="fact">Staying at<b>${esc(t.stay.name)}</b></div></div>`;
+  const cell = (a) => (a.no ? '<span class="cell-x">Can\'t</span>' : a.am && a.pm ? '<span class="cell-ok">AM · PM</span>' : a.am ? '<span class="cell-ok">AM</span>' : a.pm ? '<span class="cell-ok">PM</span>' : '<span class="cell-q">No answer</span>');
+  const tagOf = (f) => (f.replaces ? `<span class="cell-q"> · took ${esc(nm(f.replaces))}'s spot</span>` : f.extra ? '<span class="cell-q"> · added later</span>' : '');
+  const N = t.split, open = L.filter((f) => f.declined).length;
+  const ins = 1 + Gn.filter((f) => f.answers && f.answers.stay === 'in').length;
+  const courseNames = d ? d.courses.map((c) => ({ rank: c.rank, name: c.name })) : [];
+  const counts = courseNames.map((c) => ({ c, who: Gn.filter((f) => f.answers && (f.answers.courses || []).includes(c.name)) })).map((x) => ({ ...x, k: x.who.length })).sort((a, b) => b.k - a.k);
+
+  const declRow = (f) => {
+    const n = esc(nm(f.email));
+    const body = M.rep === f.id
+      ? `<div class="rep"><p>Who's taking ${n}'s spot?</p><input type="email" id="repEmail" placeholder="new@example.com" aria-label="Email of the person taking ${n}'s spot"><button type="button" class="btn go small" id="repSend">Add to the trip</button><button type="button" class="btn link" data-mcancel>Cancel</button><div class="err" id="repErr" hidden></div></div>`
+      : M.rem === f.id
+        ? `<div class="rep"><p>Remove ${n}'s spot?${rental ? ` The rental is split ${Math.max(1, N - (f.extra ? 0 : 1))} ways instead of ${N}.` : ''}</p><button type="button" class="btn go small" id="remYes">Remove spot</button><button type="button" class="btn link" data-mcancel>Cancel</button></div>`
+        : `<div class="acts2"><button type="button" class="btn small" data-replace="${f.id}">Replace</button><button type="button" class="btn small" data-remove="${f.id}">Remove spot</button></div>`;
+    return `<tr class="decl"><td><b>${n}</b>${tagOf(f)}</td><td colspan="4"><span class="cell-x">Can't make it</span>${f.note ? ` <span class="cell-q">“${esc(f.note)}”</span>` : ''}${body}</td></tr>`;
+  };
+  const row = (name, a, f, org) => {
+    if (f && f.declined) return declRow(f);
+    if (!a) return `<tr><td>${esc(name)}${f ? tagOf(f) : ''}</td><td class="cell-q" colspan="4">Hasn't responded yet</td></tr>`;
+    const fl = a.flight;
+    return `<tr><td><b>${esc(name)}</b>${f ? tagOf(f) : ''}</td><td>${fl ? esc(airlineName(fl.out) + ' ' + (fl.out.flights || []).join(' / ')) : '<span class="cell-q">Not booked yet</span>'}</td>
+      <td>${fl ? `${esc(fl.out.to)} ${fmtTime(fl.out.arrive)} ${org ? '' : diffTag(legMin(fl.out.arrive), toMin(t.arrive), 'land')}` : '—'}</td>
+      <td>${fl && fl.back ? `${fmtTime(fl.back.depart)} ${org ? '' : diffTag(legMin(fl.back.depart), toMin(t.depart), 'leave')}` : '—'}</td>
+      <td>${a.stay === 'in' ? '<span class="cell-ok">With the group</span>' : `<span class="cell-x">Elsewhere</span> <span class="cell-q">${esc(String(a.stay).slice(2))}</span>`}</td></tr>`;
+  };
+
+  $('tripMain').innerHTML = `<div class="in grid one">
+  <section class="sec"><h2><i>✓</i>Your friends' link</h2>
+    <p class="lede">Everyone you invited uses this one link. Invites by email start in the next update, so for now send it to them yourself.</p>
+    <div class="linkbox"><code id="joinLinkText">${esc(joinLink)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(joinLink)}">Copy link</button><a class="btn small" href="#join/${t.friendToken}">Open as a friend →</a></div></div>
+    <p class="fine">Keep this page's own link to yourself: it's how you get back here.</p>
+  </section>
+  <section class="sec"><h2><i>1</i>Who's booked what</h2>
+    <div class="tbl"><table><thead><tr><th>Golfer</th><th>Flight</th><th>Lands</th><th>Leaves</th><th>Stay</th></tr></thead><tbody>
+      ${row(t.organizer + ' (you)', { flight: t.flight, stay: 'in' }, null, true)}
+      ${L.map((f) => row(nm(f.email), f.answers, f, false)).join('')}
+    </tbody></table></div>
+    ${rental && t.stay.totalCost ? `<p class="fine">Rental: ${ins} of ${N} in · ${money(t.stay.totalCost / N)} per person right now.${open ? ` ${open === 1 ? '1 open spot is' : open + ' open spots are'} held in the split until you replace or remove ${open === 1 ? 'it' : 'them'}.` : ''}</p>` : ''}
+    <div class="more"><h3>Invite more</h3>
+      <p class="fine" style="margin-top:0">They use the same friends' link.${rental ? ' They join the rental split once they opt in.' : ''}</p>
+      <div class="rep"><input type="email" id="moreEmail" placeholder="friend@example.com, another@example.com" aria-label="Emails to invite"><button type="button" class="btn small" id="moreSend">Add to the trip</button></div>
+      <div class="err" id="moreErr" hidden></div></div>
+  </section>
+  <section class="sec"><h2><i>2</i>When people can golf</h2>
+    <div class="tbl"><table><thead><tr><th>Golfer</th>${days.map((x) => `<th>${dayLabel(x)}</th>`).join('')}</tr></thead><tbody>
+      ${Gn.map((f) => `<tr><td><b>${esc(nm(f.email))}</b></td>${days.map((x) => `<td>${!f.answers ? '<span class="cell-q">—</span>' : cell((f.answers.avail || {})[x] || {})}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${days.length + 1}" class="cell-q">No one yet.</td></tr>`}
+    </tbody></table></div>
+    <p class="fine">You're assumed available the whole trip.</p>
+    <h3 style="margin:18px 0 6px;font-size:16px">Course interest</h3>
+    ${counts.map((x) => `<details class="cx"><summary><span class="rk">#${x.c.rank}</span><span class="nm">${esc(x.c.name)}</span><span class="pill ${x.k ? '' : 'grey'}">${x.k} of ${Gn.length}</span><span class="chev" aria-hidden="true">›</span></summary>
+      ${x.k ? `<div class="tbl cxin"><table><thead><tr><th>Interested</th>${days.map((dd) => `<th>${dayLabel(dd)}</th>`).join('')}</tr></thead><tbody>${x.who.map((f) => `<tr><td><b>${esc(nm(f.email))}</b></td>${days.map((dd) => `<td>${cell((f.answers.avail || {})[dd] || {})}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="fine cxin">No one has picked this course yet.</p>'}
+    </details>`).join('')}
+  </section>
+  <section class="sec"><h2><i>3</i>Itinerary</h2>
+    <p class="lede">Emails to the whole group automatically once everyone has responded, and 7 days before the trip with whoever has. Or send it now.</p>
+    <button type="button" class="btn go" disabled>Send itinerary now</button>
+    <p class="fine">Emails start in the next update.</p>
+  </section></div>`;
+  bindManage(token, t);
+}
+
+function bindManage(token, t) {
+  const M = G.mUI, re = () => openManage(token, true);
+  document.querySelectorAll('[data-replace]').forEach((b) => { b.onclick = () => { M.rep = b.dataset.replace; M.rem = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); $('repEmail').focus(); }; });
+  document.querySelectorAll('[data-remove]').forEach((b) => { b.onclick = () => { M.rem = b.dataset.remove; M.rep = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); }; });
+  document.querySelectorAll('[data-mcancel]').forEach((b) => { b.onclick = () => { M.rep = M.rem = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); }; });
+  if ($('repSend')) $('repSend').onclick = async () => {
+    const e = $('repEmail').value.trim();
+    if (!emailOk(e)) { $('repErr').hidden = false; $('repErr').textContent = 'Enter a valid email.'; return; }
+    $('repSend').disabled = true;
+    const r = await api(`/api/manage/${token}/invite`, { emails: [e], replaces: M.rep });
+    if (!r.ok) { $('repSend').disabled = false; $('repErr').hidden = false; $('repErr').textContent = r.data.detail || "Couldn't add them. Try again."; return; }
+    M.rep = null; await re(); toast(`${nm(e)} added. Send them your friends' link.`);
+  };
+  if ($('remYes')) $('remYes').onclick = async () => {
+    $('remYes').disabled = true;
+    const r = await api(`/api/manage/${token}/remove`, { id: M.rem });
+    M.rem = null;
+    if (!r.ok) { toast(r.data.detail || "Couldn't remove that spot. Try again."); }
+    await re();
+  };
+  $('moreSend').onclick = async () => {
+    const list = $('moreEmail').value.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean), err = $('moreErr');
+    const badOnes = list.filter((x) => !emailOk(x));
+    if (!list.length || badOnes.length) { err.hidden = false; err.textContent = list.length ? `Check this email: ${badOnes.join(', ')}` : 'Enter at least one email.'; return; }
+    $('moreSend').disabled = true;
+    const r = await api(`/api/manage/${token}/invite`, { emails: list });
+    if (!r.ok) { $('moreSend').disabled = false; err.hidden = false; err.textContent = r.data.detail || "Couldn't add them. Try again."; return; }
+    await re(); toast(`Added ${list.length === 1 ? nm(list[0]) : list.length + ' people'}. Send them your friends' link.`);
+  };
+}
+
+/* ---------------- shared ---------------- */
+
+function toast(msg) {
+  let el = $('fbToast');
+  if (!el) { el = document.createElement('div'); el.id = 'fbToast'; el.className = 'fb-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(el._h); el._h = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+document.addEventListener('click', async (ev) => {
+  const c = ev.target.closest('[data-copy]');
+  if (c) {
+    const text = c.dataset.copy;
+    try { await navigator.clipboard.writeText(text); toast('Link copied'); }
+    catch { const sel = window.getSelection(), code = c.closest('.linkbox').querySelector('code'); const range = document.createRange(); range.selectNodeContents(code); sel.removeAllRanges(); sel.addRange(range); toast('Press Copy to copy the selected link'); }
+    return;
+  }
+  if (!G.join || !/^#join\//.test(location.hash)) return;
+  const t = G.join.t, ui = joinUI(t);
+  let b;
+  if ((b = ev.target.closest('[data-who]'))) { G.joinUI[G.join.token] = freshJoinUI(t, b.dataset.who); renderJoinKeep(); return; }
+  if ((b = ev.target.closest('[data-jtv]'))) { ui.travelers = Math.max(1, Math.min(9, ui.travelers + Number(b.dataset.jtv))); renderJoinKeep(); return; }
+  if ((b = ev.target.closest('[data-jap]'))) { if (b.dataset.jap !== ui.airport) { ui.airport = b.dataset.jap; ui.flight = null; renderJoinKeep(); } return; }
+  if ((b = ev.target.closest('[data-jfl]'))) { const list = G.joinFlights[`${ui.home}|${ui.airport}`]; const f = Array.isArray(list) && list[Number(b.dataset.jfl)]; if (f) { ui.flight = f; renderJoinKeep(); } return; }
+  if ((b = ev.target.closest('[data-jho]'))) { ui.stay = 'h:' + b.dataset.jho; renderJoinKeep(); }
 });
 
 init();

@@ -403,7 +403,55 @@
     .loading { color: var(--muted); padding: 18px 0; }
     .soon { background: var(--amberTint); color: var(--ink2); border-radius: 14px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; }
     .soon b { color: var(--ink); }
+    .eyebrow { font-weight: 600; color: var(--ink2); font-size: 15px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .fact { background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 14px; color: var(--ink2); }
+    .fact b { display: block; color: var(--ink); font-size: 15px; }
+    .grid.one { grid-template-columns: minmax(0, 1fr); }
+    .cantlink { margin-top: 10px; }
+    .cantlink .btn.link { min-height: 0; padding-block: 4px; font-size: 15px; }
+    .btn.link { border: 0; background: none; color: var(--ink2); text-decoration: underline; text-underline-offset: 4px; font-weight: 600; padding-inline: 0; box-shadow: none; }
+    .tt { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
+    .tt.ok { color: var(--mint); background: var(--tint); } .tt.warn { color: var(--amber); background: var(--amberTint); } .tt.far { color: var(--over); background: var(--overTint); }
+    .crow.box { grid-template-columns: auto 3em minmax(0, 1fr) auto; cursor: pointer; }
+    .crow input { width: 18px; height: 18px; accent-color: var(--btn); margin: 0; }
+    .avail { overflow-x: auto; margin-top: 18px; }
+    .avail table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+    .avail th, .avail td { padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--line); font-size: 14px; white-space: nowrap; }
+    .avail th { font-weight: 700; color: var(--ink2); }
+    .avail th:first-child, .avail td:first-child { text-align: left; font-weight: 600; color: var(--ink2); }
+    .avail input { width: 22px; height: 22px; accent-color: var(--btn); cursor: pointer; }
+    .avail tr.cant input { accent-color: var(--over); }
+    .err { color: var(--over); font-size: 14px; font-weight: 600; margin-top: 10px; }
+    .done { background: var(--tint); border-radius: 16px; padding: 18px; margin-top: 16px; }
+    .done h3 { margin: 0 0 8px; }
+    .linkbox { display: grid; gap: 6px; margin-top: 10px; font-size: 14px; }
+    .linkbox code { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; overflow-wrap: anywhere; font-size: 13px; }
+    .tbl { overflow-x: auto; }
+    .tbl table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    .tbl th, .tbl td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl th { color: var(--ink2); font-weight: 700; white-space: nowrap; }
+    .cell-ok { color: var(--mint); font-weight: 700; } .cell-x { color: var(--over); font-weight: 700; } .cell-q { color: var(--muted); }
+    .acts2 { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .rep { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .rep input { flex: 1 1 220px; width: auto; min-width: 0; }
+    .rep p { flex: 1 1 100%; margin: 0; font-size: 14px; color: var(--ink2); }
+    .more { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .more h3 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+    tr.decl td { background: color-mix(in srgb, var(--over) 6%, transparent); }
+    details.cx { border-top: 1px solid var(--line); }
+    details.cx:first-of-type { border-top: 0; }
+    details.cx summary { display: grid; grid-template-columns: 3em minmax(0, 1fr) auto 20px; gap: 12px; align-items: center; padding: 12px 0; cursor: pointer; list-style: none; min-height: 44px; }
+    details.cx summary::-webkit-details-marker { display: none; }
+    details.cx summary .rk { color: var(--muted); font-variant-numeric: tabular-nums; }
+    details.cx summary .nm { font-weight: 600; }
+    details.cx .chev { font-size: 20px; color: var(--muted); transition: transform .15s; text-align: center; }
+    details.cx[open] .chev { transform: rotate(90deg); }
+    .cxin { background: var(--panel); border-radius: 12px; padding: 4px 10px; margin: 0 0 12px 3.6em; }
+    @media (max-width: 560px) { .cxin { margin-left: 0; } }
+    p.cxin { padding: 8px 12px; margin-top: 0; }
   }
+  .fb-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 30; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-weight: 600; font-size: 14px; max-width: calc(100vw - 32px); }
 </style>
 
 <div class="wrap" id="searchView">
@@ -541,7 +589,7 @@
   <header class="hero">
     <svg class="map" id="tripMap" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div class="in">
-      <nav><a class="logo" href="#"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="triplogoclip"><rect width="64" height="64" rx="15"/></clipPath></defs><rect width="64" height="64" rx="15" fill="#0c8a5f"/><g clip-path="url(#triplogoclip)"><path d="M46.2 40.0C46.3 40.6 46.2 41.3 46.1 41.9C45.9 42.5 45.6 43.1 45.1 43.7C44.7 44.2 44.1 44.8 43.5 45.2C42.8 45.7 42.1 46.0 41.3 46.3C40.6 46.7 39.8 46.9 38.9 47.1C38.1 47.3 37.3 47.4 36.5 47.5C35.7 47.6 34.8 47.6 34.0 47.6C33.2 47.6 32.3 47.6 31.5 47.5C30.7 47.4 29.9 47.2 29.1 47.0C28.3 46.8 27.5 46.5 26.8 46.2C26.1 45.9 25.5 45.4 24.9 45.0C24.4 44.5 23.9 44.0 23.5 43.5C23.1 43.0 22.8 42.4 22.6 41.8C22.4 41.2 22.3 40.6 22.3 40.0C22.3 39.4 22.4 38.8 22.6 38.2C22.7 37.6 23.0 37.0 23.3 36.5C23.7 35.9 24.1 35.4 24.7 34.9C25.2 34.4 25.8 33.9 26.5 33.5C27.2 33.1 28.0 32.8 28.8 32.6C29.6 32.3 30.5 32.1 31.4 32.1C32.2 32.0 33.1 32.0 34.0 32.1C34.9 32.1 35.7 32.3 36.5 32.5C37.3 32.7 38.0 32.9 38.7 33.2C39.5 33.5 40.1 33.8 40.8 34.1C41.4 34.5 42.0 34.9 42.6 35.3C43.2 35.7 43.8 36.1 44.2 36.6C44.7 37.1 45.2 37.6 45.5 38.2C45.8 38.8 46.1 39.4 46.2 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.63"/><path d="M58.3 40.0C58.4 41.2 58.4 42.6 58.0 43.8C57.7 45.0 57.0 46.3 56.1 47.4C55.3 48.5 54.1 49.5 52.8 50.4C51.6 51.2 50.1 52.0 48.5 52.6C47.0 53.2 45.4 53.6 43.8 54.0C42.1 54.3 40.5 54.5 38.9 54.7C37.2 54.8 35.6 54.9 34.0 54.9C32.4 54.9 30.8 54.8 29.1 54.7C27.5 54.5 25.9 54.3 24.3 53.9C22.7 53.6 21.0 53.1 19.5 52.5C18.0 51.9 16.6 51.1 15.3 50.3C14.1 49.4 13.0 48.4 12.1 47.3C11.3 46.2 10.7 44.9 10.3 43.7C9.9 42.5 9.8 41.2 10.0 40.0C10.1 38.8 10.4 37.5 10.9 36.4C11.5 35.2 12.2 34.1 13.0 33.0C13.9 32.0 14.9 31.0 16.0 30.1C17.1 29.2 18.3 28.3 19.7 27.6C21.0 26.9 22.5 26.2 24.0 25.7C25.6 25.2 27.2 24.8 28.9 24.6C30.5 24.3 32.3 24.2 34.0 24.2C35.7 24.3 37.4 24.4 39.1 24.7C40.7 25.0 42.3 25.5 43.8 26.0C45.3 26.5 46.7 27.2 48.0 27.9C49.3 28.6 50.6 29.4 51.7 30.3C52.8 31.1 53.9 32.1 54.8 33.1C55.7 34.1 56.5 35.2 57.1 36.4C57.7 37.5 58.1 38.8 58.3 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.51"/><path d="M69.6 40.0C69.6 41.8 69.4 43.7 68.9 45.5C68.3 47.3 67.4 49.1 66.2 50.7C65.0 52.3 63.4 53.9 61.6 55.2C59.9 56.5 57.7 57.7 55.6 58.7C53.4 59.6 51.0 60.4 48.6 61.0C46.3 61.5 43.8 61.9 41.3 62.2C38.9 62.4 36.4 62.5 34.0 62.5C31.6 62.6 29.1 62.4 26.7 62.2C24.2 62.0 21.7 61.6 19.3 61.1C16.9 60.5 14.4 59.9 12.1 59.0C9.8 58.0 7.5 56.9 5.6 55.6C3.7 54.3 1.9 52.8 0.6 51.1C-0.7 49.4 -1.7 47.6 -2.2 45.7C-2.8 43.9 -2.8 41.9 -2.6 40.0C-2.3 38.1 -1.5 36.3 -0.6 34.6C0.4 32.8 1.7 31.2 3.1 29.7C4.5 28.3 6.2 26.9 7.9 25.6C9.6 24.4 11.5 23.3 13.4 22.2C15.4 21.2 17.4 20.2 19.6 19.4C21.8 18.6 24.1 17.9 26.5 17.3C28.9 16.8 31.5 16.4 34.0 16.3C36.5 16.1 39.2 16.2 41.8 16.5C44.3 16.8 46.9 17.4 49.3 18.1C51.7 18.8 54.0 19.8 56.0 21.0C58.1 22.1 59.9 23.4 61.6 24.8C63.2 26.3 64.6 27.8 65.7 29.5C66.9 31.1 67.8 32.8 68.5 34.6C69.1 36.3 69.5 38.2 69.6 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.39"/><path d="M79.8 40.0C79.7 42.4 79.2 44.7 78.4 47.0C77.6 49.3 76.5 51.5 75.0 53.6C73.6 55.7 71.8 57.8 69.7 59.6C67.6 61.5 65.2 63.2 62.5 64.7C59.9 66.1 56.9 67.4 53.8 68.4C50.7 69.3 47.4 70.1 44.1 70.6C40.8 71.0 37.4 71.2 34.0 71.2C30.6 71.3 27.2 71.0 23.9 70.6C20.5 70.2 17.2 69.5 14.0 68.7C10.8 67.8 7.6 66.7 4.6 65.4C1.7 64.1 -1.2 62.5 -3.7 60.7C-6.1 58.9 -8.4 56.8 -10.1 54.6C-11.8 52.4 -13.1 50.0 -13.8 47.5C-14.5 45.1 -14.6 42.5 -14.3 40.0C-13.9 37.5 -13.0 35.1 -11.7 32.8C-10.4 30.6 -8.6 28.4 -6.7 26.5C-4.8 24.5 -2.6 22.8 -0.3 21.2C2.0 19.5 4.5 18.1 7.1 16.7C9.7 15.4 12.3 14.1 15.1 13.0C18.0 11.9 20.9 10.8 24.1 10.0C27.2 9.2 30.6 8.5 34.0 8.2C37.4 7.8 41.1 7.7 44.6 7.9C48.1 8.2 51.8 8.8 55.1 9.7C58.5 10.7 61.7 12.0 64.5 13.6C67.3 15.2 69.8 17.1 71.9 19.2C74.0 21.2 75.6 23.5 76.8 25.8C78.1 28.1 78.9 30.5 79.4 32.9C79.9 35.2 80.0 37.6 79.8 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.27"/><path d="M89.6 40.0C89.2 42.9 88.4 45.7 87.3 48.4C86.3 51.1 85.0 53.8 83.4 56.4C81.7 59.0 79.9 61.6 77.6 64.0C75.3 66.4 72.6 68.7 69.6 70.8C66.6 72.8 63.1 74.8 59.3 76.3C55.6 77.8 51.4 79.0 47.2 79.8C42.9 80.6 38.4 81.0 34.0 81.0C29.6 81.0 25.1 80.6 20.8 79.8C16.6 79.1 12.3 78.0 8.4 76.6C4.5 75.3 0.7 73.6 -2.7 71.7C-6.1 69.8 -9.3 67.6 -12.0 65.3C-14.8 63.0 -17.3 60.4 -19.2 57.7C-21.1 55.0 -22.7 52.0 -23.6 49.1C-24.5 46.1 -24.9 43.0 -24.7 40.0C-24.5 37.0 -23.6 34.0 -22.3 31.1C-21.1 28.3 -19.1 25.6 -17.0 23.1C-14.8 20.6 -12.1 18.3 -9.3 16.2C-6.5 14.1 -3.4 12.2 -0.2 10.4C3.0 8.7 6.5 7.1 10.1 5.7C13.7 4.3 17.5 3.1 21.5 2.1C25.4 1.1 29.7 0.2 34.0 -0.2C38.3 -0.6 42.9 -0.8 47.4 -0.5C51.9 -0.2 56.5 0.5 60.8 1.7C65.0 2.9 69.2 4.6 72.7 6.6C76.2 8.6 79.4 11.1 81.9 13.7C84.3 16.3 86.2 19.3 87.6 22.2C88.9 25.1 89.6 28.2 89.9 31.2C90.3 34.2 90.1 37.1 89.6 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.18"/><path d="M100.1 40.0C99.6 43.4 98.5 46.7 97.3 50.0C96.0 53.2 94.5 56.3 92.6 59.5C90.7 62.6 88.6 65.7 86.0 68.6C83.4 71.6 80.5 74.5 77.0 77.1C73.4 79.8 69.4 82.3 65.0 84.4C60.5 86.4 55.4 88.1 50.3 89.2C45.1 90.3 39.4 90.9 34.0 90.9C28.6 90.9 22.9 90.3 17.7 89.3C12.5 88.2 7.4 86.5 2.9 84.6C-1.7 82.7 -5.9 80.2 -9.6 77.7C-13.4 75.2 -16.7 72.4 -19.5 69.4C-22.4 66.5 -24.9 63.4 -27.0 60.3C-29.0 57.1 -30.7 53.8 -31.9 50.4C-33.1 47.0 -33.9 43.5 -34.0 40.0C-34.1 36.5 -33.8 32.9 -32.8 29.5C-31.8 26.1 -30.1 22.6 -28.0 19.4C-25.8 16.2 -22.9 13.2 -19.8 10.4C-16.6 7.7 -12.8 5.2 -8.8 3.0C-4.8 0.8 -0.4 -1.1 4.2 -2.7C8.7 -4.3 13.6 -5.7 18.6 -6.6C23.5 -7.6 28.8 -8.3 34.0 -8.6C39.2 -8.9 44.7 -8.8 50.0 -8.3C55.2 -7.7 60.7 -6.7 65.6 -5.3C70.6 -3.8 75.5 -1.8 79.6 0.6C83.8 2.9 87.6 5.8 90.6 8.9C93.6 11.9 95.9 15.4 97.6 18.9C99.2 22.3 100.1 26.0 100.5 29.5C100.9 33.0 100.6 36.6 100.1 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.18"/></g><path d="M32 44V12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M33.3 12l14 5.2-14 5.2z" fill="#fff"/><circle cx="32" cy="44" r="2.6" fill="#fff"/></svg>Fourball</a></nav>
+      <nav><a class="logo" id="tripLogo" href="#"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="triplogoclip"><rect width="64" height="64" rx="15"/></clipPath></defs><rect width="64" height="64" rx="15" fill="#0c8a5f"/><g clip-path="url(#triplogoclip)"><path d="M46.2 40.0C46.3 40.6 46.2 41.3 46.1 41.9C45.9 42.5 45.6 43.1 45.1 43.7C44.7 44.2 44.1 44.8 43.5 45.2C42.8 45.7 42.1 46.0 41.3 46.3C40.6 46.7 39.8 46.9 38.9 47.1C38.1 47.3 37.3 47.4 36.5 47.5C35.7 47.6 34.8 47.6 34.0 47.6C33.2 47.6 32.3 47.6 31.5 47.5C30.7 47.4 29.9 47.2 29.1 47.0C28.3 46.8 27.5 46.5 26.8 46.2C26.1 45.9 25.5 45.4 24.9 45.0C24.4 44.5 23.9 44.0 23.5 43.5C23.1 43.0 22.8 42.4 22.6 41.8C22.4 41.2 22.3 40.6 22.3 40.0C22.3 39.4 22.4 38.8 22.6 38.2C22.7 37.6 23.0 37.0 23.3 36.5C23.7 35.9 24.1 35.4 24.7 34.9C25.2 34.4 25.8 33.9 26.5 33.5C27.2 33.1 28.0 32.8 28.8 32.6C29.6 32.3 30.5 32.1 31.4 32.1C32.2 32.0 33.1 32.0 34.0 32.1C34.9 32.1 35.7 32.3 36.5 32.5C37.3 32.7 38.0 32.9 38.7 33.2C39.5 33.5 40.1 33.8 40.8 34.1C41.4 34.5 42.0 34.9 42.6 35.3C43.2 35.7 43.8 36.1 44.2 36.6C44.7 37.1 45.2 37.6 45.5 38.2C45.8 38.8 46.1 39.4 46.2 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.63"/><path d="M58.3 40.0C58.4 41.2 58.4 42.6 58.0 43.8C57.7 45.0 57.0 46.3 56.1 47.4C55.3 48.5 54.1 49.5 52.8 50.4C51.6 51.2 50.1 52.0 48.5 52.6C47.0 53.2 45.4 53.6 43.8 54.0C42.1 54.3 40.5 54.5 38.9 54.7C37.2 54.8 35.6 54.9 34.0 54.9C32.4 54.9 30.8 54.8 29.1 54.7C27.5 54.5 25.9 54.3 24.3 53.9C22.7 53.6 21.0 53.1 19.5 52.5C18.0 51.9 16.6 51.1 15.3 50.3C14.1 49.4 13.0 48.4 12.1 47.3C11.3 46.2 10.7 44.9 10.3 43.7C9.9 42.5 9.8 41.2 10.0 40.0C10.1 38.8 10.4 37.5 10.9 36.4C11.5 35.2 12.2 34.1 13.0 33.0C13.9 32.0 14.9 31.0 16.0 30.1C17.1 29.2 18.3 28.3 19.7 27.6C21.0 26.9 22.5 26.2 24.0 25.7C25.6 25.2 27.2 24.8 28.9 24.6C30.5 24.3 32.3 24.2 34.0 24.2C35.7 24.3 37.4 24.4 39.1 24.7C40.7 25.0 42.3 25.5 43.8 26.0C45.3 26.5 46.7 27.2 48.0 27.9C49.3 28.6 50.6 29.4 51.7 30.3C52.8 31.1 53.9 32.1 54.8 33.1C55.7 34.1 56.5 35.2 57.1 36.4C57.7 37.5 58.1 38.8 58.3 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.51"/><path d="M69.6 40.0C69.6 41.8 69.4 43.7 68.9 45.5C68.3 47.3 67.4 49.1 66.2 50.7C65.0 52.3 63.4 53.9 61.6 55.2C59.9 56.5 57.7 57.7 55.6 58.7C53.4 59.6 51.0 60.4 48.6 61.0C46.3 61.5 43.8 61.9 41.3 62.2C38.9 62.4 36.4 62.5 34.0 62.5C31.6 62.6 29.1 62.4 26.7 62.2C24.2 62.0 21.7 61.6 19.3 61.1C16.9 60.5 14.4 59.9 12.1 59.0C9.8 58.0 7.5 56.9 5.6 55.6C3.7 54.3 1.9 52.8 0.6 51.1C-0.7 49.4 -1.7 47.6 -2.2 45.7C-2.8 43.9 -2.8 41.9 -2.6 40.0C-2.3 38.1 -1.5 36.3 -0.6 34.6C0.4 32.8 1.7 31.2 3.1 29.7C4.5 28.3 6.2 26.9 7.9 25.6C9.6 24.4 11.5 23.3 13.4 22.2C15.4 21.2 17.4 20.2 19.6 19.4C21.8 18.6 24.1 17.9 26.5 17.3C28.9 16.8 31.5 16.4 34.0 16.3C36.5 16.1 39.2 16.2 41.8 16.5C44.3 16.8 46.9 17.4 49.3 18.1C51.7 18.8 54.0 19.8 56.0 21.0C58.1 22.1 59.9 23.4 61.6 24.8C63.2 26.3 64.6 27.8 65.7 29.5C66.9 31.1 67.8 32.8 68.5 34.6C69.1 36.3 69.5 38.2 69.6 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.39"/><path d="M79.8 40.0C79.7 42.4 79.2 44.7 78.4 47.0C77.6 49.3 76.5 51.5 75.0 53.6C73.6 55.7 71.8 57.8 69.7 59.6C67.6 61.5 65.2 63.2 62.5 64.7C59.9 66.1 56.9 67.4 53.8 68.4C50.7 69.3 47.4 70.1 44.1 70.6C40.8 71.0 37.4 71.2 34.0 71.2C30.6 71.3 27.2 71.0 23.9 70.6C20.5 70.2 17.2 69.5 14.0 68.7C10.8 67.8 7.6 66.7 4.6 65.4C1.7 64.1 -1.2 62.5 -3.7 60.7C-6.1 58.9 -8.4 56.8 -10.1 54.6C-11.8 52.4 -13.1 50.0 -13.8 47.5C-14.5 45.1 -14.6 42.5 -14.3 40.0C-13.9 37.5 -13.0 35.1 -11.7 32.8C-10.4 30.6 -8.6 28.4 -6.7 26.5C-4.8 24.5 -2.6 22.8 -0.3 21.2C2.0 19.5 4.5 18.1 7.1 16.7C9.7 15.4 12.3 14.1 15.1 13.0C18.0 11.9 20.9 10.8 24.1 10.0C27.2 9.2 30.6 8.5 34.0 8.2C37.4 7.8 41.1 7.7 44.6 7.9C48.1 8.2 51.8 8.8 55.1 9.7C58.5 10.7 61.7 12.0 64.5 13.6C67.3 15.2 69.8 17.1 71.9 19.2C74.0 21.2 75.6 23.5 76.8 25.8C78.1 28.1 78.9 30.5 79.4 32.9C79.9 35.2 80.0 37.6 79.8 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.27"/><path d="M89.6 40.0C89.2 42.9 88.4 45.7 87.3 48.4C86.3 51.1 85.0 53.8 83.4 56.4C81.7 59.0 79.9 61.6 77.6 64.0C75.3 66.4 72.6 68.7 69.6 70.8C66.6 72.8 63.1 74.8 59.3 76.3C55.6 77.8 51.4 79.0 47.2 79.8C42.9 80.6 38.4 81.0 34.0 81.0C29.6 81.0 25.1 80.6 20.8 79.8C16.6 79.1 12.3 78.0 8.4 76.6C4.5 75.3 0.7 73.6 -2.7 71.7C-6.1 69.8 -9.3 67.6 -12.0 65.3C-14.8 63.0 -17.3 60.4 -19.2 57.7C-21.1 55.0 -22.7 52.0 -23.6 49.1C-24.5 46.1 -24.9 43.0 -24.7 40.0C-24.5 37.0 -23.6 34.0 -22.3 31.1C-21.1 28.3 -19.1 25.6 -17.0 23.1C-14.8 20.6 -12.1 18.3 -9.3 16.2C-6.5 14.1 -3.4 12.2 -0.2 10.4C3.0 8.7 6.5 7.1 10.1 5.7C13.7 4.3 17.5 3.1 21.5 2.1C25.4 1.1 29.7 0.2 34.0 -0.2C38.3 -0.6 42.9 -0.8 47.4 -0.5C51.9 -0.2 56.5 0.5 60.8 1.7C65.0 2.9 69.2 4.6 72.7 6.6C76.2 8.6 79.4 11.1 81.9 13.7C84.3 16.3 86.2 19.3 87.6 22.2C88.9 25.1 89.6 28.2 89.9 31.2C90.3 34.2 90.1 37.1 89.6 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.18"/><path d="M100.1 40.0C99.6 43.4 98.5 46.7 97.3 50.0C96.0 53.2 94.5 56.3 92.6 59.5C90.7 62.6 88.6 65.7 86.0 68.6C83.4 71.6 80.5 74.5 77.0 77.1C73.4 79.8 69.4 82.3 65.0 84.4C60.5 86.4 55.4 88.1 50.3 89.2C45.1 90.3 39.4 90.9 34.0 90.9C28.6 90.9 22.9 90.3 17.7 89.3C12.5 88.2 7.4 86.5 2.9 84.6C-1.7 82.7 -5.9 80.2 -9.6 77.7C-13.4 75.2 -16.7 72.4 -19.5 69.4C-22.4 66.5 -24.9 63.4 -27.0 60.3C-29.0 57.1 -30.7 53.8 -31.9 50.4C-33.1 47.0 -33.9 43.5 -34.0 40.0C-34.1 36.5 -33.8 32.9 -32.8 29.5C-31.8 26.1 -30.1 22.6 -28.0 19.4C-25.8 16.2 -22.9 13.2 -19.8 10.4C-16.6 7.7 -12.8 5.2 -8.8 3.0C-4.8 0.8 -0.4 -1.1 4.2 -2.7C8.7 -4.3 13.6 -5.7 18.6 -6.6C23.5 -7.6 28.8 -8.3 34.0 -8.6C39.2 -8.9 44.7 -8.8 50.0 -8.3C55.2 -7.7 60.7 -6.7 65.6 -5.3C70.6 -3.8 75.5 -1.8 79.6 0.6C83.8 2.9 87.6 5.8 90.6 8.9C93.6 11.9 95.9 15.4 97.6 18.9C99.2 22.3 100.1 26.0 100.5 29.5C100.9 33.0 100.6 36.6 100.1 40.0Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity="0.18"/></g><path d="M32 44V12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M33.3 12l14 5.2-14 5.2z" fill="#fff"/><circle cx="32" cy="44" r="2.6" fill="#fff"/></svg>Fourball</a></nav>
       <div class="herobody" id="tripHero"></div>
     </div>
   </header>
@@ -1670,6 +1718,8 @@ let searchScrollY = 0;
 
 /* ---------- routing ---------- */
 function route() {
+  const g = /^#(join|cant|manage)\/([\w-]+)$/.exec(location.hash);
+  if (g) return groupRoute(g[1], g[2]);
   const m = /^#trip\/([\w-]+)$/.exec(location.hash);
   const r = m && findDest(m[1]);
   if (m && !r) { history.replaceState(null, '', location.pathname); }
@@ -1681,9 +1731,8 @@ function route() {
     if (wasTrip) window.scrollTo(0, searchScrollY);
     return;
   }
-  if (!$('searchView').hidden) searchScrollY = window.scrollY;
-  $('searchView').hidden = true;
-  $('tripView').hidden = false;
+  showTripView();
+  setLogoClickable(true);
   window.scrollTo(0, 0);
   // New destination, or the search's airport or dates changed: start over.
   if (trip.key !== tripKey(r.id)) { trip = freshTrip(r.id); trip.airport = r.airports[0].iata; }
@@ -1720,7 +1769,7 @@ function renderTrip(r) {
   $('tripHero').innerHTML = `
     <a class="back" href="#">← All destinations</a>
     <h1>${esc(r.name)}</h1>
-    <p class="tmeta"><b>${n} golfers</b> · from <b>${esc(state.origin)}</b> · <b>${fmtShort(state.start)}–${fmtShort(state.end)}, ${state.start.slice(0, 4)}</b> · ${nights} ${nights === 1 ? 'night' : 'nights'}</p>`;
+    <p class="tmeta"><b>${n} golfers</b> · from <b>${esc(state.origin)}</b> · <b>${shortRange(state.start, state.end)}, ${state.start.slice(0, 4)}</b> · ${nights} ${nights === 1 ? 'night' : 'nights'}</p>`;
 
   $('tripMain').innerHTML = `<div class="in grid">
   <div>
@@ -1760,13 +1809,53 @@ function renderTrip(r) {
     <p class="lede">Send this once your flight and the group's stay are set. Fourball emails each friend a Join trip link.</p>
     <div class="row2"><label class="f">Your name<input type="text" id="oName" value="${esc(trip.name)}" placeholder="Alex" autocomplete="name"></label><label class="f">Your email<input type="email" id="oEmail" value="${esc(trip.email)}" placeholder="you@example.com" autocomplete="email"></label></div>
     <label class="f" style="margin-top:12px">Friends' emails<textarea id="oFriends" placeholder="sam@example.com, jordan@example.com, chris@example.com">${esc(trip.friends)}</textarea></label>
-    <button type="button" class="btn go big" style="margin-top:16px" disabled>Save trip &amp; send invites</button>
-    <p class="fine">Coming next: saving the trip and emailing invites. Everything above already works.</p>
+    <div class="err" id="saveErr" hidden></div>
+    <button type="button" class="btn go big" id="saveTrip" style="margin-top:16px">Save trip</button>
+    <p class="fine">Emailing invites starts in the next update. For now, saving gives you a link to send your friends.</p>
+    <div id="saved">${trip.saved ? savedHtml() : ''}</div>
   </section>
   </div>
   <aside class="side"><div class="card" id="tripCost"></div></aside></div>`;
   renderTripCost(r);
   bindTrip();
+}
+
+function savedHtml() {
+  const base = `${location.origin}${location.pathname}`;
+  const join = `${base}#join/${trip.saved.friendToken}`, mine = `${base}#manage/${trip.saved.organizerToken}`;
+  return `<div class="done"><h3>Trip saved.</h3>
+    <div class="linkbox"><b>Your friends' link</b> Send this to everyone you invited.<code>${esc(join)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(join)}">Copy link</button><a class="btn small" href="#join/${trip.saved.friendToken}">Open as a friend →</a></div></div>
+    <div class="linkbox" style="margin-top:14px"><b>Your private organizer link</b> Keep this one to yourself: it's how you see everyone's answers.<code>${esc(mine)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(mine)}">Copy link</button><a class="btn small go" href="#manage/${trip.saved.organizerToken}">Open your organizer page →</a></div></div></div>`;
+}
+
+async function saveTrip(r) {
+  const err = $('saveErr'), btn = $('saveTrip');
+  const friends = trip.friends.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
+  const missing = [];
+  if (!trip.flight) missing.push('mark the flight you booked');
+  if (trip.stayMode === 'hotel' && !trip.hotel) missing.push('choose the group hotel');
+  if (trip.stayMode === 'rental' && !(+trip.rental.cost > 0 && trip.rental.title.trim())) missing.push("add the rental's title and total cost");
+  if (!trip.name.trim()) missing.push('add your name');
+  if (!emailOk(trip.email.trim())) missing.push('add your email');
+  if (!friends.length) missing.push("add at least one friend's email");
+  const badOnes = friends.filter((x) => !emailOk(x));
+  if (badOnes.length) missing.push(`fix ${badOnes.join(', ')}`);
+  if (trip.flight && (!trip.arrive || !trip.depart)) missing.push("set the group's arrival and departure times");
+  if (missing.length) { err.hidden = false; err.textContent = 'Before saving: ' + missing.join(', ') + '.'; return; }
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Saving…';
+  const stay = trip.stayMode === 'rental'
+    ? { type: 'rental', name: trip.rental.title.trim(), url: trip.rental.url.trim(), bedrooms: +trip.rental.bedrooms || null, totalCost: +trip.rental.cost, lat: r.lat, lon: r.lon }
+    : { type: 'hotel', name: trip.hotel.name, url: trip.hotel.url, nightlyRate: trip.hotel.rate, lat: trip.hotel.lat, lon: trip.hotel.lon };
+  const res = await api('/api/trips', {
+    organizerName: trip.name.trim(), organizerEmail: trip.email.trim(), friends,
+    destinationId: r.id, destinationName: r.name, start: state.start, end: state.end, groupSize: state.groupSize, budget: state.budget,
+    homeAirport: state.origin, arrivalAirport: trip.airport, arrive: trip.arrive, depart: trip.depart, flight: trip.flight, stay,
+  });
+  if (!res.ok) { btn.disabled = false; btn.textContent = 'Save trip'; err.hidden = false; err.textContent = res.data.detail || "Couldn't save the trip. Try again."; return; }
+  trip.saved = res.data;
+  btn.textContent = '✓ Trip saved';
+  $('saved').innerHTML = savedHtml();
+  $('saved').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function rentalPinHtml() {
@@ -1897,6 +1986,7 @@ async function loadHotels(r) {
 function bindTrip() {
   const keep = { oName: 'name', oEmail: 'email', oFriends: 'friends' };
   for (const [elId, key] of Object.entries(keep)) { const el = $(elId); if (el) el.oninput = () => { trip[key] = el.value; }; }
+  if ($('saveTrip')) { if (trip.saved) { $('saveTrip').disabled = true; $('saveTrip').textContent = '✓ Trip saved'; } $('saveTrip').onclick = () => { const r = currentDest(); if (r) saveTrip(r); }; }
   if ($('gArr')) { $('gArr').oninput = (e) => { trip.arrive = e.target.value; }; $('gDep').oninput = (e) => { trip.depart = e.target.value; }; }
   if ($('rUrl')) {
     $('rUrl').oninput = (e) => { trip.rental.url = e.target.value; };
@@ -1938,6 +2028,529 @@ document.addEventListener('click', (ev) => {
     const h = Array.isArray(trip.hotels) && trip.hotels[Number(b.dataset.ho)];
     if (h) { trip.hotel = h; rerender(); }
   }
+});
+
+/* ================= Group trips: Join trip, can't make it, organizer page =================
+   #join/<friendToken>            friends answer: flight, stay, courses, availability
+   #cant/<friendToken>-<token>    one person says they can't make it (from their invite email)
+   #manage/<organizerToken>       the organizer's private page
+   Data lives in the database behind /api/trips and /api/manage. */
+
+const G = { join: null, manage: null, joinUI: {}, mUI: { rep: null, rem: null }, joinFlights: {}, joinHotels: {} };
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  let res, data = null;
+  try { res = await fetch(path, opt); data = await res.json().catch(() => null); } catch { return { ok: false, status: 0, data: { detail: "Couldn't reach Fourball. Check your connection and try again." } }; }
+  return { ok: res.ok, status: res.status, data: data || {} };
+}
+
+const nm = (e) => String(e || '').split('@')[0];
+const toMin = (hhmmStr) => { const m = /^(\d{2}):(\d{2})/.exec(hhmmStr || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const legMin = (local) => { const m = /T(\d{2}):(\d{2})/.exec(local || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const hm12 = (hhmmStr) => (hhmmStr ? fmtTime('T' + hhmmStr) : '');
+const tripDays = (a, b) => { const out = []; const d = new Date(a + 'T12:00:00'); const e = new Date(b + 'T12:00:00'); while (d <= e && out.length < 15) { out.push(d.toISOString().slice(0, 10)); d.setDate(d.getDate() + 1); } return out; };
+const dayLabel = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+const longRange = (a, b) => `${fmtDay(a)} – ${fmtDay(b)}`;
+/** "May 6–9", or "May 30–Jun 2" across months */
+const shortRange = (a, b) => (a.slice(0, 7) === b.slice(0, 7) ? `${fmtShort(a)}–${+b.slice(8)}` : `${fmtShort(a)}–${fmtShort(b)}`);
+const destOf = (id) => INDEX.destinations.find((d) => d.id === id) || null;
+const HUBS = () => AIRPORTS.filter((a) => a.tier === 'L' || a.tier === 'M').sort((a, b) => a.city.localeCompare(b.city));
+
+function diffTag(mine, group, kind) {
+  if (mine == null || group == null) return '';
+  const d = mine - group, a = Math.abs(d);
+  const verb = kind === 'land' ? 'Lands' : 'Leaves';
+  if (a <= 60) return `<span class="tt ok">${verb} with the group</span>`;
+  const t = `${Math.floor(a / 60)}h ${String(a % 60).padStart(2, '0')}m`;
+  return `<span class="tt ${a > 180 ? 'far' : 'warn'}">${verb} ${t} ${d > 0 ? 'after' : 'before'} the group</span>`;
+}
+
+/** Modeled on-the-ground costs for a saved trip's destination and dates. */
+function estimateFor(t) {
+  const out = search(INDEX, {
+    groupSize: t.groupSize, budgets: Array(t.groupSize).fill(1e6), amenities: [], bookingChannels: ['online', 'resort', 'phone'],
+    lodgingStyle: 'any', startDate: t.start, endDate: t.end, originIata: t.homeAirport, loyalty: {},
+    airportsByIata: Object.fromEntries(AIRPORTS.map((a) => [a.iata, a])),
+  });
+  const r = out.results.find((x) => x.id === t.destinationId);
+  return r ? { ...r.cost.perPerson, rounds: out.query.tripRounds } : null;
+}
+
+function setLogoClickable(on) {
+  const l = $('tripLogo');
+  l.style.pointerEvents = on ? '' : 'none';
+  if (on) { l.removeAttribute('aria-disabled'); l.href = '#'; } else { l.setAttribute('aria-disabled', 'true'); l.removeAttribute('href'); }
+}
+function showTripView() {
+  if (!$('searchView').hidden) searchScrollY = window.scrollY;
+  $('searchView').hidden = true;
+  $('tripView').hidden = false;
+}
+function groupRoute(kind, token) {
+  showTripView();
+  window.scrollTo(0, 0);
+  setLogoClickable(kind === 'manage');
+  if (kind === 'join') return openJoin(token);
+  if (kind === 'cant') return openCant(token);
+  return openManage(token);
+}
+function linkInvalid(what) {
+  $('tripHero').innerHTML = `<h1>This ${what} link isn't valid</h1><p class="tmeta">Ask the organizer to send it again.</p>`;
+  $('tripMain').innerHTML = '';
+  document.title = 'Fourball';
+}
+const loadingHero = () => { $('tripHero').innerHTML = '<p class="tmeta">Loading the trip…</p>'; $('tripMain').innerHTML = ''; };
+
+/* ---------------- Join trip ---------------- */
+
+async function openJoin(token, keepScroll) {
+  if (!keepScroll) loadingHero();
+  const res = await api(`/api/trips/${token}`);
+  if (location.hash !== '#join/' + token) return;
+  if (!res.ok) return linkInvalid('trip');
+  G.join = { token, t: res.data };
+  renderJoin();
+}
+
+function joinUI(t) {
+  const key = G.join.token;
+  return G.joinUI[key] || (G.joinUI[key] = freshJoinUI(t, ''));
+}
+function freshJoinUI(t, who) {
+  return { who, loaded: false, home: '', travelers: 1, airport: t.airport, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
+}
+
+function renderJoin() {
+  const t = G.join.t, ui = joinUI(t), d = destOf(t.destinationId);
+  if (!ui.airport) ui.airport = t.airport;
+  const me = t.friends.find((f) => f.email === ui.who) || null;
+  if (ui.who && !me) ui.who = '';
+  if (me && me.answers && !ui.loaded) {
+    const a = me.answers;
+    Object.assign(ui, { home: a.home || ui.home, travelers: a.travelers || 1, airport: a.airport || t.airport, flight: a.flight || null,
+      stay: a.stay || null, courses: Object.fromEntries((a.courses || []).map((c) => [c, true])), avail: JSON.parse(JSON.stringify(a.avail || {})) });
+    ui.loaded = true;
+  }
+  document.title = `${t.destinationName} golf trip · Fourball`;
+  const st = t.stay;
+  $('tripHero').innerHTML = `<div class="eyebrow">${esc(t.organizer)} invited you</div><h1>${esc(t.destinationName)} golf trip</h1>
+    <div class="facts"><div class="fact">Dates<b>${longRange(t.start, t.end)}</b></div><div class="fact">Group lands<b>${esc(t.airport)} · ${fmtShort(t.start)} ${hm12(t.arrive)}</b></div><div class="fact">Group leaves<b>${fmtShort(t.end)} ${hm12(t.depart)}</b></div><div class="fact">Staying at<b>${esc(st.name)}</b></div></div>
+    <p class="cantlink"><button type="button" class="btn link" id="cantMake">I can't make it this time</button></p>`;
+  // From the Join page we know the person by email, so the confirm step runs inline here.
+  $('cantMake').onclick = () => {
+    if (!me) { toast('Pick your email below first'); $('whoSec').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (me.declined) { toast(`You've already told ${t.organizer}`); return; }
+    ui.confirmCant = true; renderJoinKeep();
+  };
+
+  const picker = `<section class="sec" id="whoSec"><h2><i>✓</i>Which one are you?</h2>
+    <p class="lede">Pick your email so ${esc(t.organizer)} knows who's answering.</p>
+    <div class="picker" role="group" aria-label="Your email">${t.friends.map((f) => `<button type="button" class="pick" data-who="${esc(f.email)}" aria-pressed="${f.email === ui.who}">${esc(f.email)}${f.declined ? "<small>Said they can't make it</small>" : f.answers ? '<small>Answered · you can update it</small>' : ''}</button>`).join('')}</div>
+  </section>`;
+
+  if (me && ui.confirmCant && !me.declined) {
+    $('tripMain').innerHTML = `<div class="in grid one">${picker}${cantForm(t, me.email)}</div>`;
+    bindCantForm(async (note) => {
+      const r = await api(`/api/trips/${G.join.token}/decline`, { email: me.email, note });
+      if (!r.ok) return r;
+      ui.confirmCant = false; await openJoin(G.join.token, true); toast(`Sent to ${t.organizer}`); return r;
+    }, () => { ui.confirmCant = false; renderJoinKeep(); });
+    return;
+  }
+  if (me && me.declined) {
+    $('tripMain').innerHTML = `<div class="in grid one">${picker}
+      <section class="sec"><h2><i>1</i>You can't make this one</h2>
+        <p class="lede">You told ${esc(t.organizer)} you can't make the trip.${me.note ? ` Your note: “${esc(me.note)}”` : ''}</p>
+        <button type="button" class="btn go big" id="backIn">I can make it after all</button>
+        <p class="fine">Then fill in your flight, where you're staying and when you can golf.</p>
+      </section></div>`;
+    $('backIn').onclick = async () => {
+      const r = await api(`/api/trips/${G.join.token}/rejoin`, { email: me.email });
+      if (!r.ok) { toast(r.data.detail || "Couldn't update that. Try again."); return; }
+      ui.loaded = false; await openJoin(G.join.token, true); toast(`${t.organizer} will see you're back in`);
+    };
+    return;
+  }
+
+  const homes = HUBS();
+  if (!ui.home) ui.home = '';
+  const fk = `${ui.home}|${ui.airport}`;
+  const fl = G.joinFlights[fk];
+  const ins = t.friends.filter((f) => !f.declined && f.answers && f.answers.stay === 'in');
+  const inCount = 1 + ins.length;
+  const pending = me && me.extra && !(me.answers && me.answers.stay === 'in') ? 1 : 0;
+  const nSplit = t.split + pending;
+  const share = st.type === 'rental' && st.totalCost ? st.totalCost / nSplit : 0;
+  const placeName = d ? hotelPlace(d) : t.destinationName;
+  const stayUrl = st.url || `https://www.google.com/travel/search?q=${encodeURIComponent(st.name + ' ' + placeName)}`;
+  const showHotels = st.type === 'hotel' || ui.showHotels;
+  const hotels = G.joinHotels[G.join.token];
+  const days = tripDays(t.start, t.end);
+
+  $('tripMain').innerHTML = `<div class="in grid"><div>
+  ${picker}
+  <section class="sec" aria-labelledby="jh-fl"><h2 id="jh-fl"><i>1</i>Flights</h2>
+    <div class="pin"><div class="tag">${PIN}${esc(t.organizer)}'s flight, the group's times</div><h3>Lands ${esc(t.airport)} ${fmtShort(t.start)} ${hm12(t.arrive)} · Leaves ${fmtShort(t.end)} ${hm12(t.depart)}</h3><p>${esc(airlineName(t.flight.out))} ${esc((t.flight.out.flights || []).join(' / '))} from ${esc(t.homeAirport)}</p></div>
+    <div class="ctl"><div>Your home airport<select id="jHome"><option value="">Choose your airport</option>${homes.map((a) => `<option value="${a.iata}" ${a.iata === ui.home ? 'selected' : ''}>${esc(a.city)}, ${esc(a.state)} (${a.iata})</option>`).join('')}</select></div>
+      <div>Travelers<div class="stepper"><button type="button" data-jtv="-1" aria-label="Fewer travelers">−</button><span>${ui.travelers} ${ui.travelers === 1 ? 'traveler' : 'travelers'}</span><button type="button" data-jtv="1" aria-label="More travelers">+</button></div></div></div>
+    ${d ? `<div class="picker" role="group" aria-label="Fly into">${d.airports.slice(0, 3).map((a) => `<button type="button" class="pick" data-jap="${a.iata}" aria-pressed="${a.iata === ui.airport}">${a.iata} · ${esc(a.city)}<small>${a.driveMinutes} min to the courses</small></button>`).join('')}</div>` : ''}
+    ${ui.flight ? `<div class="pin"><div class="tag">${PIN}Your flight</div><h3>${esc(airlineName(ui.flight.out))} ${esc((ui.flight.out.flights || []).join(' / '))}</h3><p>${esc(ui.flight.out.from)} ${fmtTime(ui.flight.out.depart)} → ${esc(ui.flight.out.to)} ${fmtTime(ui.flight.out.arrive)}${ui.flight.back ? ` · back ${fmtTime(ui.flight.back.depart)} → ${fmtTime(ui.flight.back.arrive)}` : ''}</p></div>` : ''}
+    <div id="jFlights">${joinFlightsHtml(t, ui, fl)}</div>
+  </section>
+
+  <section class="sec" aria-labelledby="jh-st"><h2 id="jh-st"><i>2</i>Where you're staying</h2>
+    ${st.type === 'rental' ? `
+      <div class="pin"><div class="tag">${PIN}The group is staying here</div>
+        <h3>${esc(st.name)}</h3><p>${st.bedrooms ? `${st.bedrooms} bedrooms · ` : ''}${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">View listing ↗</a>` : ''}</p>
+        <div class="ledger" style="margin-top:10px"><div><span>Total for the stay</span><span>${money(st.totalCost)}</span></div><div><span>Your share (÷ ${nSplit})</span><span>${money(share)}</span></div></div>
+        <p style="margin-top:10px"><span class="pill">${inCount} of ${t.split} in</span> <span class="m" style="color:var(--muted);font-size:13px">${esc(t.organizer)}${ins.map((f) => ', ' + esc(nm(f.email))).join('')}</span></p>
+        <div style="margin-top:14px">${ui.stay === 'in' ? `<div class="btn go big" role="status" style="cursor:default">✓ You're in</div>` : `<button type="button" class="btn go big" id="optIn">Opt in: stay with the group</button>`}</div>
+        <div style="text-align:center;margin-top:8px"><button type="button" class="btn link" id="cantStay">${ui.showHotels ? 'Hide other places' : "I can't stay with the group"}</button></div>
+      </div>`
+    : `<div class="pin"><div class="tag">${PIN}The group's hotel</div><h3>${esc(st.name)}</h3>${st.nightlyRate ? `<p>From ${money(st.nightlyRate)} a night</p>` : ''}
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn go" href="${esc(stayUrl)}" target="_blank" rel="noopener">Book a room here ↗</a><button type="button" class="btn" id="stayGroupHotel">${ui.stay === 'in' ? '✓ Staying here' : 'I booked here'}</button></div></div>`}
+    ${showHotels ? `<p class="lede" style="margin-top:4px">Other places nearby, closest to ${st.type === 'rental' ? "the group's rental" : "the group's hotel"} first:</p><div id="jHotels">${joinHotelsHtml(t, ui, hotels, placeName)}</div>` : ''}
+  </section>
+
+  <section class="sec" aria-labelledby="jh-go"><h2 id="jh-go"><i>3</i>Golf</h2>
+    <p class="lede">${esc(t.organizer)} books the tee times. Tick the courses you'd like to play, then when you can golf.</p>
+    ${(d ? d.courses : []).map((c) => `<label class="crow box"><input type="checkbox" data-course="${esc(c.name)}" ${ui.courses[c.name] ? 'checked' : ''}><span class="rk">#${c.rank}</span><span class="nm">${esc(c.name)}</span><span class="how ${c.booking}">${HOW[c.booking] || ''}</span></label>`).join('')}
+    <div class="avail"><table><thead><tr><th scope="col">Availability</th>${days.map((x) => `<th scope="col">${dayLabel(x)}</th>`).join('')}</tr></thead><tbody>
+      ${[['am', 'AM'], ['pm', 'PM'], ['no', "Can't golf"]].map(([k, l]) => `<tr class="${k === 'no' ? 'cant' : ''}"><th scope="row">${l}</th>${days.map((x) => `<td><input type="checkbox" aria-label="${l} ${dayLabel(x)}" data-day="${x}" data-slot="${k}" ${(ui.avail[x] || {})[k] ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+  </section>
+
+  <section class="sec" aria-labelledby="jh-sd"><h2 id="jh-sd"><i>4</i>Send your answers</h2>
+    <p class="lede">${esc(t.organizer)} sees your choices on their trip page. You can come back to this link and change them anytime.</p>
+    <div class="err" id="joinErr" hidden></div>
+    <button type="button" class="btn go big" id="sendAnswers">Send my answers to ${esc(t.organizer)}</button>
+  </section>
+  </div>
+  <aside class="side"><div class="card" id="joinCost"></div></aside></div>`;
+  renderJoinCost(t, ui, fl, share);
+  bindJoin(t, ui);
+  if (ui.home && fl === undefined) loadJoinFlights(t, ui);
+  if (showHotels && hotels === undefined) loadJoinHotels(t, placeName);
+}
+function renderJoinKeep() { const y = window.scrollY; renderJoin(); window.scrollTo(0, y); }
+
+function joinFlightsHtml(t, ui, fl) {
+  if (!ui.home) return '<p class="fine" style="margin-top:0">Choose your home airport to see flights.</p>';
+  const q = { from: ui.home, to: ui.airport, depart: t.start, ret: t.end, adults: ui.travelers }, gf = googleFlightsUrl(q);
+  if (q.from === q.to) return `<p class="fine">You live at the trip's airport. No flight needed.</p>`;
+  if (fl === undefined || fl === null) return '<div class="loading">Finding flights…</div>';
+  if (fl === 'unavailable') return `<div class="soon"><b>Live flight prices aren't available right now.</b> Every airline still has these flights on its own site.</div><a class="btn go" href="${gf}" target="_blank" rel="noopener">Compare flights on Google Flights ↗</a>`;
+  if (!fl.length) return `<div class="soon"><b>No round trips found ${esc(q.from)} → ${esc(q.to)} for these dates.</b> Try another airport above.</div><a class="btn" href="${gf}" target="_blank" rel="noopener">Google Flights ↗</a>`;
+  const ga = toMin(t.arrive), gd = toMin(t.depart);
+  const off = (f) => Math.abs((legMin(f.out.arrive) ?? 9999) - ga) + (f.back ? Math.abs((legMin(f.back.depart) ?? 9999) - gd) : 0);
+  const list = fl.map((f, i) => ({ f, i })).sort((a, b) => off(a.f) - off(b.f));
+  return `<div class="offers">${list.map(({ f, i }) => {
+    const name = airlineName(f.out), chosen = ui.flight && ui.flight.id === f.id;
+    const link = `/api/fare-link?${new URLSearchParams({ id: f.id, fallback: gf })}`;
+    return `<div class="offer${chosen ? ' chosen' : ''}">
+      <div class="who">${esc(name)}<span class="pill grey">${esc(f.out.flights.join(' / '))}</span></div>
+      <div class="legs">
+        <div>${fmtTime(f.out.depart)} → ${fmtTime(f.out.arrive)}${nextDay(f.out.depart, f.out.arrive)} <span class="m">· ${esc(f.out.from)}–${esc(f.out.to)} · ${stopsText(f.out)}</span> ${diffTag(legMin(f.out.arrive), ga, 'land')}</div>
+        ${f.back ? `<div>${fmtTime(f.back.depart)} → ${fmtTime(f.back.arrive)}${nextDay(f.back.depart, f.back.arrive)} <span class="m">· ${esc(f.back.from)}–${esc(f.back.to)} · ${stopsText(f.back)}</span> ${diffTag(legMin(f.back.depart), gd, 'leave')}</div>` : ''}
+      </div>
+      <div class="price"><b>${money(f.price)}</b><small>per person</small></div>
+      <div class="acts"><a class="btn go small" href="${link}" target="_blank" rel="noopener">Book on ${esc(name)} ↗</a><button type="button" class="btn small" data-jfl="${i}">${chosen ? '✓ Booked this' : 'I booked this'}</button></div>
+    </div>`;
+  }).join('')}</div>
+  <p class="fine">Closest to the group's times first. Round trip, per person. <a href="${gf}" target="_blank" rel="noopener">Compare on Google Flights ↗</a></p>`;
+}
+
+function joinHotelsHtml(t, ui, hotels, placeName) {
+  if (hotels === undefined || hotels === null) return '<div class="loading">Finding places to stay…</div>';
+  const gh = `https://www.google.com/travel/search?q=${encodeURIComponent('hotels near ' + placeName)}`;
+  if (hotels === 'unavailable' || !hotels.length) return `<div class="soon"><b>Live hotel rates aren't available right now.</b></div><a class="btn" href="${gh}" target="_blank" rel="noopener">Search hotels near ${esc(placeName)} ↗</a>`;
+  return `<div class="offers">${hotels.filter((h) => h.name !== t.stay.name).map((h) => {
+    const chosen = ui.stay === 'h:' + h.name;
+    const url = h.url || `https://www.google.com/travel/search?q=${encodeURIComponent(h.name + ' ' + placeName)}`;
+    return `<div class="offer${chosen ? ' chosen' : ''}"><div class="who">${esc(h.name)}</div>
+      <div class="legs"><div>${h.distance} mi away <span class="m">${h.stars ? `· ${h.stars}-star ` : ''}${h.rating ? `· ${h.rating} rating` : ''}</span></div></div>
+      <div class="price"><b>${money(h.rate)}</b><small>from, per night</small></div>
+      <div class="acts"><a class="btn go small" href="${esc(url)}" target="_blank" rel="noopener">Book direct ↗</a><button type="button" class="btn small" data-jho="${esc(h.name)}">${chosen ? '✓ Booked this' : 'I booked this'}</button></div></div>`;
+  }).join('')}</div>`;
+}
+
+function renderJoinCost(t, ui, fl, share) {
+  const est = estimateFor(t);
+  if (!est || !$('joinCost')) return;
+  let lodg, label;
+  if (ui.stay && ui.stay.startsWith('h:')) {
+    const h = Array.isArray(G.joinHotels[G.join.token]) && G.joinHotels[G.join.token].find((x) => 'h:' + x.name === ui.stay);
+    lodg = h ? h.rate * tripNightsOf(t) : est.lodging; label = h ? 'Your hotel' : 'Your stay (est.)';
+  } else if (t.stay.type === 'rental' && t.stay.totalCost) { lodg = share; label = 'Rental share'; }
+  else if (t.stay.type === 'hotel' && t.stay.nightlyRate) { lodg = (t.stay.nightlyRate * tripNightsOf(t)) / 2; label = 'Group hotel (shared room)'; }
+  else { lodg = est.lodging; label = 'Lodging (est.)'; }
+  const cheapest = Array.isArray(fl) && fl.length ? Math.min(...fl.map((f) => f.price)) : null;
+  const flight = ui.flight ? ui.flight.price : cheapest;
+  const ground = est.golf + lodg + est.ground + est.dining;
+  $('joinCost').innerHTML = `<div class="tot">${money(ground + (flight || 0))}</div><div class="sub">your trip, per person${flight == null ? ', before your flight' : ''}</div>
+    <div class="ledger">
+      <div><span>Your flight${ui.flight ? '<em class="src live">booked</em>' : cheapest != null ? '<em class="src">cheapest</em>' : ''}</span><span>${flight != null ? money(flight) : '—'}</span></div>
+      <div><span>${label}</span><span>${money(lodg)}</span></div>
+      <div><span>Golf · ${est.rounds} rounds<em class="src">est.</em></span><span>${money(est.golf)}</span></div>
+      <div><span>Ground</span><span>${money(est.ground)}</span></div>
+      <div><span>Food</span><span>${money(est.dining)}</span></div>
+    </div>
+    <p class="fine">Golf, ground and food are estimates. ${esc(t.organizer)} books the tee times.</p>`;
+}
+const tripNightsOf = (t) => Math.max(1, Math.round((Date.parse(t.end) - Date.parse(t.start)) / 864e5));
+
+async function loadJoinFlights(t, ui) {
+  const key = `${ui.home}|${ui.airport}`;
+  if (G.joinFlights[key] !== undefined || ui.home === ui.airport) return;
+  G.joinFlights[key] = null;
+  const r = await api(`/api/fares?${new URLSearchParams({ from: ui.home, to: ui.airport, depart: t.start, ret: t.end })}`);
+  G.joinFlights[key] = r.ok && Array.isArray(r.data.flights) ? r.data.flights : 'unavailable';
+  if (G.join && G.join.t === t && location.hash === '#join/' + G.join.token) renderJoinKeep();
+}
+async function loadJoinHotels(t, placeName) {
+  const key = G.join.token;
+  if (G.joinHotels[key] !== undefined) return;
+  G.joinHotels[key] = null;
+  const d = destOf(t.destinationId);
+  const lat = t.stay.lat ?? (d && d.lat), lon = t.stay.lon ?? (d && d.lon);
+  const r = await api(`/api/hotels?${new URLSearchParams({ place: placeName, lat, lon, checkIn: t.start, checkOut: t.end, adults: 2 })}`);
+  G.joinHotels[key] = r.ok && Array.isArray(r.data.hotels) ? r.data.hotels.map((h) => ({ ...h, distance: h.miles })) : 'unavailable';
+  if (G.join && G.join.t === t && location.hash === '#join/' + G.join.token) renderJoinKeep();
+}
+
+function bindJoin(t, ui) {
+  $('jHome').onchange = (e) => { ui.home = e.target.value; ui.flight = null; renderJoinKeep(); };
+  if ($('optIn')) $('optIn').onclick = () => { ui.stay = 'in'; ui.showHotels = false; renderJoinKeep(); };
+  if ($('cantStay')) $('cantStay').onclick = () => { ui.showHotels = !ui.showHotels; if (ui.showHotels && ui.stay === 'in') ui.stay = null; renderJoinKeep(); };
+  if ($('stayGroupHotel')) $('stayGroupHotel').onclick = () => { ui.stay = 'in'; renderJoinKeep(); };
+  document.querySelectorAll('[data-course]').forEach((c) => { c.onchange = () => { ui.courses[c.dataset.course] = c.checked; }; });
+  document.querySelectorAll('[data-day]').forEach((c) => {
+    c.onchange = () => {
+      const day = c.dataset.day, k = c.dataset.slot, a = ui.avail[day] || (ui.avail[day] = {});
+      a[k] = c.checked;
+      if (c.checked && k === 'no') { a.am = a.pm = false; }
+      if (c.checked && k !== 'no') { a.no = false; }
+      document.querySelectorAll(`[data-day="${day}"]`).forEach((x) => { x.checked = !!a[x.dataset.slot]; });
+    };
+  });
+  $('sendAnswers').onclick = () => submitAnswers(t, ui);
+}
+
+async function submitAnswers(t, ui) {
+  const err = $('joinErr'), btn = $('sendAnswers');
+  const missing = [];
+  if (!ui.who) missing.push('pick your email at the top');
+  if (!ui.stay) missing.push(t.stay.type === 'rental' ? "opt in, or choose where you're staying" : "say where you're staying");
+  if (missing.length) { err.hidden = false; err.textContent = 'Before sending: ' + missing.join(', ') + '.'; return; }
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
+  const r = await api(`/api/trips/${G.join.token}/answers`, {
+    email: ui.who, home: ui.home || null, travelers: ui.travelers, airport: ui.airport, flight: ui.flight, stay: ui.stay,
+    courses: Object.keys(ui.courses).filter((k) => ui.courses[k]), avail: ui.avail,
+  });
+  if (!r.ok) { btn.disabled = false; btn.textContent = `Send my answers to ${t.organizer}`; err.hidden = false; err.textContent = r.data.detail || "Couldn't send that. Try again."; return; }
+  ui.loaded = true;
+  await openJoin(G.join.token, true);
+  toast(`Sent to ${t.organizer}`);
+}
+
+/* ---------------- Can't make it ---------------- */
+
+function cantForm(t, email) {
+  return `<section class="sec"><h2><i>✓</i>Let ${esc(t.organizer)} know</h2>
+    <p class="lede">You're answering as <b>${esc(email)}</b>. Only ${esc(t.organizer)} sees this.</p>
+    <label class="f">Note to ${esc(t.organizer)} (optional)<textarea id="cantNote" maxlength="1000" placeholder="Sorry, that's my sister's wedding weekend."></textarea></label>
+    <div class="err" id="cantErr" hidden></div>
+    <button type="button" class="btn go big" id="cantYes" style="margin-top:16px">Confirm: I can't make it</button>
+    <div style="margin-top:10px"><button type="button" class="btn link" id="cantNo">Never mind, take me to the trip</button></div>
+  </section>`;
+}
+function bindCantForm(onYes, onNo) {
+  $('cantNo').onclick = onNo;
+  $('cantYes').onclick = async () => {
+    $('cantYes').disabled = true;
+    const r = await onYes($('cantNote').value.trim());
+    if (r && !r.ok) { $('cantYes').disabled = false; $('cantErr').hidden = false; $('cantErr').textContent = r.data.detail || "Couldn't send that. Try again."; }
+  };
+}
+
+async function openCant(arg) {
+  const [ft, tok] = arg.split('-');
+  loadingHero();
+  const r = await api(`/api/trips/${ft}/person/${tok}`);
+  if (location.hash !== '#cant/' + arg) return;
+  if (!r.ok) return linkInvalid('');
+  const p = r.data;
+  const org = esc(p.organizer), when = `${esc(p.destinationName)} · ${longRange(p.start, p.end)}`;
+  document.title = `${p.destinationName} golf trip · Fourball`;
+  if (p.filled) {
+    $('tripHero').innerHTML = `<div class="eyebrow">${when}</div><h1>This spot has been filled</h1><p class="tmeta">Contact ${org} if your plans change.</p>`;
+    $('tripMain').innerHTML = '';
+    return;
+  }
+  if (p.declined) {
+    $('tripHero').innerHTML = `<div class="eyebrow">${when}</div><h1>Got it. ${org} has been told.</h1><p class="tmeta">Changed your mind? You can still join until ${org} fills your spot.</p>`;
+    $('tripMain').innerHTML = `<div class="in grid one"><section class="sec"><h2><i>✓</i>Plans changed?</h2>
+      <p class="lede">You're answering as <b>${esc(p.email)}</b>.</p>
+      <button type="button" class="btn go big" id="backIn">I can make it after all</button></section></div>`;
+    $('backIn').onclick = async () => {
+      const x = await api(`/api/trips/${ft}/rejoin`, { token: tok });
+      if (!x.ok) { toast(x.data.detail || "Couldn't update that. Try again."); return openCant(arg); }
+      openJoinAs(ft, p.email); toast(`${p.organizer} will see you're back in`);
+    };
+    return;
+  }
+  $('tripHero').innerHTML = `<div class="eyebrow">${org} invited you</div><h1>Can't make it this time?</h1><p class="tmeta">${when}</p>`;
+  $('tripMain').innerHTML = `<div class="in grid one">${cantForm({ organizer: p.organizer }, p.email)}</div>`;
+  bindCantForm(async (note) => {
+    const x = await api(`/api/trips/${ft}/decline`, { token: tok, note });
+    if (x.ok) { window.scrollTo(0, 0); openCant(arg); toast(`Sent to ${p.organizer}`); }
+    return x;
+  }, () => openJoinAs(ft, p.email));
+}
+/** Open the Join page with this person already picked. */
+function openJoinAs(ft, email) {
+  G.joinUI[ft] = { who: email, loaded: false, home: '', travelers: 1, airport: null, flight: null, stay: null, showHotels: false, courses: {}, avail: {} };
+  location.hash = '#join/' + ft;
+}
+
+/* ---------------- Organizer's private page ---------------- */
+
+async function openManage(token, keep) {
+  if (!keep) loadingHero();
+  const r = await api(`/api/manage/${token}`);
+  if (location.hash !== '#manage/' + token) return;
+  if (!r.ok) return linkInvalid('organizer');
+  G.manage = { token, t: r.data };
+  const y = window.scrollY; renderManage(); if (keep) window.scrollTo(0, y);
+}
+
+function renderManage() {
+  const { token, t } = G.manage, M = G.mUI, d = destOf(t.destinationId);
+  const L = t.friends, Gn = L.filter((f) => !f.declined), rental = t.stay.type === 'rental';
+  const answered = L.filter((f) => f.answers || f.declined).length;
+  const days = tripDays(t.start, t.end);
+  const joinLink = `${location.origin}${location.pathname}#join/${t.friendToken}`;
+  document.title = `Your trip: ${t.destinationName} · Fourball`;
+  $('tripHero').innerHTML = `<div class="eyebrow">Your organizer page · private</div><h1>${esc(t.destinationName)} · ${shortRange(t.start, t.end)}</h1>
+    <div class="facts"><div class="fact">Responses<b>${answered} of ${L.length}</b></div><div class="fact">Group lands<b>${esc(t.airport)} · ${fmtShort(t.start)} ${hm12(t.arrive)}</b></div><div class="fact">Group leaves<b>${fmtShort(t.end)} ${hm12(t.depart)}</b></div><div class="fact">Staying at<b>${esc(t.stay.name)}</b></div></div>`;
+  const cell = (a) => (a.no ? '<span class="cell-x">Can\'t</span>' : a.am && a.pm ? '<span class="cell-ok">AM · PM</span>' : a.am ? '<span class="cell-ok">AM</span>' : a.pm ? '<span class="cell-ok">PM</span>' : '<span class="cell-q">No answer</span>');
+  const tagOf = (f) => (f.replaces ? `<span class="cell-q"> · took ${esc(nm(f.replaces))}'s spot</span>` : f.extra ? '<span class="cell-q"> · added later</span>' : '');
+  const N = t.split, open = L.filter((f) => f.declined).length;
+  const ins = 1 + Gn.filter((f) => f.answers && f.answers.stay === 'in').length;
+  const courseNames = d ? d.courses.map((c) => ({ rank: c.rank, name: c.name })) : [];
+  const counts = courseNames.map((c) => ({ c, who: Gn.filter((f) => f.answers && (f.answers.courses || []).includes(c.name)) })).map((x) => ({ ...x, k: x.who.length })).sort((a, b) => b.k - a.k);
+
+  const declRow = (f) => {
+    const n = esc(nm(f.email));
+    const body = M.rep === f.id
+      ? `<div class="rep"><p>Who's taking ${n}'s spot?</p><input type="email" id="repEmail" placeholder="new@example.com" aria-label="Email of the person taking ${n}'s spot"><button type="button" class="btn go small" id="repSend">Add to the trip</button><button type="button" class="btn link" data-mcancel>Cancel</button><div class="err" id="repErr" hidden></div></div>`
+      : M.rem === f.id
+        ? `<div class="rep"><p>Remove ${n}'s spot?${rental ? ` The rental is split ${Math.max(1, N - (f.extra ? 0 : 1))} ways instead of ${N}.` : ''}</p><button type="button" class="btn go small" id="remYes">Remove spot</button><button type="button" class="btn link" data-mcancel>Cancel</button></div>`
+        : `<div class="acts2"><button type="button" class="btn small" data-replace="${f.id}">Replace</button><button type="button" class="btn small" data-remove="${f.id}">Remove spot</button></div>`;
+    return `<tr class="decl"><td><b>${n}</b>${tagOf(f)}</td><td colspan="4"><span class="cell-x">Can't make it</span>${f.note ? ` <span class="cell-q">“${esc(f.note)}”</span>` : ''}${body}</td></tr>`;
+  };
+  const row = (name, a, f, org) => {
+    if (f && f.declined) return declRow(f);
+    if (!a) return `<tr><td>${esc(name)}${f ? tagOf(f) : ''}</td><td class="cell-q" colspan="4">Hasn't responded yet</td></tr>`;
+    const fl = a.flight;
+    return `<tr><td><b>${esc(name)}</b>${f ? tagOf(f) : ''}</td><td>${fl ? esc(airlineName(fl.out) + ' ' + (fl.out.flights || []).join(' / ')) : '<span class="cell-q">Not booked yet</span>'}</td>
+      <td>${fl ? `${esc(fl.out.to)} ${fmtTime(fl.out.arrive)} ${org ? '' : diffTag(legMin(fl.out.arrive), toMin(t.arrive), 'land')}` : '—'}</td>
+      <td>${fl && fl.back ? `${fmtTime(fl.back.depart)} ${org ? '' : diffTag(legMin(fl.back.depart), toMin(t.depart), 'leave')}` : '—'}</td>
+      <td>${a.stay === 'in' ? '<span class="cell-ok">With the group</span>' : `<span class="cell-x">Elsewhere</span> <span class="cell-q">${esc(String(a.stay).slice(2))}</span>`}</td></tr>`;
+  };
+
+  $('tripMain').innerHTML = `<div class="in grid one">
+  <section class="sec"><h2><i>✓</i>Your friends' link</h2>
+    <p class="lede">Everyone you invited uses this one link. Invites by email start in the next update, so for now send it to them yourself.</p>
+    <div class="linkbox"><code id="joinLinkText">${esc(joinLink)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(joinLink)}">Copy link</button><a class="btn small" href="#join/${t.friendToken}">Open as a friend →</a></div></div>
+    <p class="fine">Keep this page's own link to yourself: it's how you get back here.</p>
+  </section>
+  <section class="sec"><h2><i>1</i>Who's booked what</h2>
+    <div class="tbl"><table><thead><tr><th>Golfer</th><th>Flight</th><th>Lands</th><th>Leaves</th><th>Stay</th></tr></thead><tbody>
+      ${row(t.organizer + ' (you)', { flight: t.flight, stay: 'in' }, null, true)}
+      ${L.map((f) => row(nm(f.email), f.answers, f, false)).join('')}
+    </tbody></table></div>
+    ${rental && t.stay.totalCost ? `<p class="fine">Rental: ${ins} of ${N} in · ${money(t.stay.totalCost / N)} per person right now.${open ? ` ${open === 1 ? '1 open spot is' : open + ' open spots are'} held in the split until you replace or remove ${open === 1 ? 'it' : 'them'}.` : ''}</p>` : ''}
+    <div class="more"><h3>Invite more</h3>
+      <p class="fine" style="margin-top:0">They use the same friends' link.${rental ? ' They join the rental split once they opt in.' : ''}</p>
+      <div class="rep"><input type="email" id="moreEmail" placeholder="friend@example.com, another@example.com" aria-label="Emails to invite"><button type="button" class="btn small" id="moreSend">Add to the trip</button></div>
+      <div class="err" id="moreErr" hidden></div></div>
+  </section>
+  <section class="sec"><h2><i>2</i>When people can golf</h2>
+    <div class="tbl"><table><thead><tr><th>Golfer</th>${days.map((x) => `<th>${dayLabel(x)}</th>`).join('')}</tr></thead><tbody>
+      ${Gn.map((f) => `<tr><td><b>${esc(nm(f.email))}</b></td>${days.map((x) => `<td>${!f.answers ? '<span class="cell-q">—</span>' : cell((f.answers.avail || {})[x] || {})}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${days.length + 1}" class="cell-q">No one yet.</td></tr>`}
+    </tbody></table></div>
+    <p class="fine">You're assumed available the whole trip.</p>
+    <h3 style="margin:18px 0 6px;font-size:16px">Course interest</h3>
+    ${counts.map((x) => `<details class="cx"><summary><span class="rk">#${x.c.rank}</span><span class="nm">${esc(x.c.name)}</span><span class="pill ${x.k ? '' : 'grey'}">${x.k} of ${Gn.length}</span><span class="chev" aria-hidden="true">›</span></summary>
+      ${x.k ? `<div class="tbl cxin"><table><thead><tr><th>Interested</th>${days.map((dd) => `<th>${dayLabel(dd)}</th>`).join('')}</tr></thead><tbody>${x.who.map((f) => `<tr><td><b>${esc(nm(f.email))}</b></td>${days.map((dd) => `<td>${cell((f.answers.avail || {})[dd] || {})}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="fine cxin">No one has picked this course yet.</p>'}
+    </details>`).join('')}
+  </section>
+  <section class="sec"><h2><i>3</i>Itinerary</h2>
+    <p class="lede">Emails to the whole group automatically once everyone has responded, and 7 days before the trip with whoever has. Or send it now.</p>
+    <button type="button" class="btn go" disabled>Send itinerary now</button>
+    <p class="fine">Emails start in the next update.</p>
+  </section></div>`;
+  bindManage(token, t);
+}
+
+function bindManage(token, t) {
+  const M = G.mUI, re = () => openManage(token, true);
+  document.querySelectorAll('[data-replace]').forEach((b) => { b.onclick = () => { M.rep = b.dataset.replace; M.rem = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); $('repEmail').focus(); }; });
+  document.querySelectorAll('[data-remove]').forEach((b) => { b.onclick = () => { M.rem = b.dataset.remove; M.rep = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); }; });
+  document.querySelectorAll('[data-mcancel]').forEach((b) => { b.onclick = () => { M.rep = M.rem = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); }; });
+  if ($('repSend')) $('repSend').onclick = async () => {
+    const e = $('repEmail').value.trim();
+    if (!emailOk(e)) { $('repErr').hidden = false; $('repErr').textContent = 'Enter a valid email.'; return; }
+    $('repSend').disabled = true;
+    const r = await api(`/api/manage/${token}/invite`, { emails: [e], replaces: M.rep });
+    if (!r.ok) { $('repSend').disabled = false; $('repErr').hidden = false; $('repErr').textContent = r.data.detail || "Couldn't add them. Try again."; return; }
+    M.rep = null; await re(); toast(`${nm(e)} added. Send them your friends' link.`);
+  };
+  if ($('remYes')) $('remYes').onclick = async () => {
+    $('remYes').disabled = true;
+    const r = await api(`/api/manage/${token}/remove`, { id: M.rem });
+    M.rem = null;
+    if (!r.ok) { toast(r.data.detail || "Couldn't remove that spot. Try again."); }
+    await re();
+  };
+  $('moreSend').onclick = async () => {
+    const list = $('moreEmail').value.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean), err = $('moreErr');
+    const badOnes = list.filter((x) => !emailOk(x));
+    if (!list.length || badOnes.length) { err.hidden = false; err.textContent = list.length ? `Check this email: ${badOnes.join(', ')}` : 'Enter at least one email.'; return; }
+    $('moreSend').disabled = true;
+    const r = await api(`/api/manage/${token}/invite`, { emails: list });
+    if (!r.ok) { $('moreSend').disabled = false; err.hidden = false; err.textContent = r.data.detail || "Couldn't add them. Try again."; return; }
+    await re(); toast(`Added ${list.length === 1 ? nm(list[0]) : list.length + ' people'}. Send them your friends' link.`);
+  };
+}
+
+/* ---------------- shared ---------------- */
+
+function toast(msg) {
+  let el = $('fbToast');
+  if (!el) { el = document.createElement('div'); el.id = 'fbToast'; el.className = 'fb-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(el._h); el._h = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+document.addEventListener('click', async (ev) => {
+  const c = ev.target.closest('[data-copy]');
+  if (c) {
+    const text = c.dataset.copy;
+    try { await navigator.clipboard.writeText(text); toast('Link copied'); }
+    catch { const sel = window.getSelection(), code = c.closest('.linkbox').querySelector('code'); const range = document.createRange(); range.selectNodeContents(code); sel.removeAllRanges(); sel.addRange(range); toast('Press Copy to copy the selected link'); }
+    return;
+  }
+  if (!G.join || !/^#join\//.test(location.hash)) return;
+  const t = G.join.t, ui = joinUI(t);
+  let b;
+  if ((b = ev.target.closest('[data-who]'))) { G.joinUI[G.join.token] = freshJoinUI(t, b.dataset.who); renderJoinKeep(); return; }
+  if ((b = ev.target.closest('[data-jtv]'))) { ui.travelers = Math.max(1, Math.min(9, ui.travelers + Number(b.dataset.jtv))); renderJoinKeep(); return; }
+  if ((b = ev.target.closest('[data-jap]'))) { if (b.dataset.jap !== ui.airport) { ui.airport = b.dataset.jap; ui.flight = null; renderJoinKeep(); } return; }
+  if ((b = ev.target.closest('[data-jfl]'))) { const list = G.joinFlights[`${ui.home}|${ui.airport}`]; const f = Array.isArray(list) && list[Number(b.dataset.jfl)]; if (f) { ui.flight = f; renderJoinKeep(); } return; }
+  if ((b = ev.target.closest('[data-jho]'))) { ui.stay = 'h:' + b.dataset.jho; renderJoinKeep(); }
 });
 
 init();
