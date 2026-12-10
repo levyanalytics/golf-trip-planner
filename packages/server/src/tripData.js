@@ -56,6 +56,8 @@ function leg(l) {
   };
 }
 
+const isNonstop = (f) => f.out.stops === 0 && (!f.back || f.back.stops === 0);
+
 export async function searchFares(q = {}, headers = {}) {
   const key = process.env.IGNAV_API_KEY;
   if (!key) return notConfigured('Live flight prices', 'IGNAV_API_KEY');
@@ -92,7 +94,9 @@ export async function searchFares(q = {}, headers = {}) {
         back: leg(it.inbound),
       }))
       .filter((f) => f.id && f.out && Number.isFinite(f.price))
-      .sort((a, b) => a.price - b.price)
+      // Nonstop both ways first, then flights with a layover; cheapest first
+      // within each. Sorted before the cut so a pricier nonstop isn't dropped.
+      .sort((a, b) => isNonstop(b) - isNonstop(a) || a.price - b.price)
       .slice(0, 12);
 
     return { status: 200, body: { flights, observedAt: data.observed_at || null, source: 'ignav' } };

@@ -611,7 +611,7 @@ function flightListHtml(r) {
       <div class="acts"><a class="btn go small" href="${link}" target="_blank" rel="noopener">Book on ${esc(name)} ↗</a><button type="button" class="btn small" data-fl="${i}">${chosen ? '✓ Booked this' : 'I booked this'}</button></div>
     </div>`;
   }).join('')}</div>
-  <p class="fine">Round trip, per person, as of the latest search. The airline's site shows the final fare${trip.travelers === 2 ? ' for both travelers' : trip.travelers > 2 ? ` for all ${trip.travelers} travelers` : ''}. <a href="${gf}" target="_blank" rel="noopener">Compare on Google Flights ↗</a></p>`;
+  <p class="fine">Nonstops first, then flights with a layover, cheapest first in each. Round trip, per person, as of the latest search. The airline's site shows the final fare${trip.travelers === 2 ? ' for both travelers' : trip.travelers > 2 ? ` for all ${trip.travelers} travelers` : ''}. <a href="${gf}" target="_blank" rel="noopener">Compare on Google Flights ↗</a></p>`;
 }
 
 function hotelListHtml(r, place) {
