@@ -8,7 +8,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const read = (p) => readFile(new URL('../' + p, import.meta.url), 'utf8');
 
-const CORE = ['geo.js', 'filters.js', 'cost.js', 'pipeline.js'];
+const CORE = ['geo.js', 'filters.js', 'cost.js', 'pipeline.js', 'booking.js'];
 const parts = [];
 for (const f of CORE) {
   let src = await read('packages/core/src/' + f);
