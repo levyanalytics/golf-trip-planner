@@ -23,7 +23,7 @@ import {
 export const stayType = pgEnum("stay_type", ["hotel", "rental"]);
 export const stayChoice = pgEnum("stay_choice", ["group", "other"]);
 export const golfSlot = pgEnum("golf_slot", ["am", "pm", "cant"]);
-export const emailKind = pgEnum("email_kind", ["invite", "response", "opt_out", "itinerary"]);
+export const emailKind = pgEnum("email_kind", ["invite", "response", "opt_out", "itinerary", "decline", "rejoin", "spot_removed"]);
 export const emailStatus = pgEnum("email_status", ["queued", "sent", "failed"]);
 
 const timestamptz = (name: string) => timestamp(name, { withTimezone: true });

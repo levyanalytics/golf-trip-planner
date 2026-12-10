@@ -1810,8 +1810,8 @@ function renderTrip(r) {
     <div class="row2"><label class="f">Your name<input type="text" id="oName" value="${esc(trip.name)}" placeholder="Alex" autocomplete="name"></label><label class="f">Your email<input type="email" id="oEmail" value="${esc(trip.email)}" placeholder="you@example.com" autocomplete="email"></label></div>
     <label class="f" style="margin-top:12px">Friends' emails<textarea id="oFriends" placeholder="sam@example.com, jordan@example.com, chris@example.com">${esc(trip.friends)}</textarea></label>
     <div class="err" id="saveErr" hidden></div>
-    <button type="button" class="btn go big" id="saveTrip" style="margin-top:16px">Save trip</button>
-    <p class="fine">Emailing invites starts in the next update. For now, saving gives you a link to send your friends.</p>
+    <button type="button" class="btn go big" id="saveTrip" style="margin-top:16px">Save trip &amp; send invites</button>
+    <p class="fine">Each friend gets an email with their Join trip link. You get one with your private organizer link.</p>
     <div id="saved">${trip.saved ? savedHtml() : ''}</div>
   </section>
   </div>
@@ -1823,8 +1823,11 @@ function renderTrip(r) {
 function savedHtml() {
   const base = `${location.origin}${location.pathname}`;
   const join = `${base}#join/${trip.saved.friendToken}`, mine = `${base}#manage/${trip.saved.organizerToken}`;
-  return `<div class="done"><h3>Trip saved.</h3>
-    <div class="linkbox"><b>Your friends' link</b> Send this to everyone you invited.<code>${esc(join)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(join)}">Copy link</button><a class="btn small" href="#join/${trip.saved.friendToken}">Open as a friend →</a></div></div>
+  const n = trip.saved.invited ? trip.saved.invited.length : 0, e = trip.saved.emailed || { sent: 0, failed: 0 };
+  const head = e.failed ? `Trip saved, but the invite emails didn't send.` : `Trip saved. Invites sent to ${n} ${n === 1 ? 'friend' : 'friends'}.`;
+  const note = e.failed ? `<p class="err" style="margin:0 0 8px">Send your friends the link below yourself, and keep your organizer link somewhere safe.</p>` : `<p style="margin:0 0 8px;color:var(--ink2);font-size:14px">We also emailed you your private organizer link.</p>`;
+  return `<div class="done"><h3>${head}</h3>${note}
+    <div class="linkbox"><b>Your friends' link</b> The same link that's in their invite.<code>${esc(join)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(join)}">Copy link</button><a class="btn small" href="#join/${trip.saved.friendToken}">Open as a friend →</a></div></div>
     <div class="linkbox" style="margin-top:14px"><b>Your private organizer link</b> Keep this one to yourself: it's how you see everyone's answers.<code>${esc(mine)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(mine)}">Copy link</button><a class="btn small go" href="#manage/${trip.saved.organizerToken}">Open your organizer page →</a></div></div></div>`;
 }
 
@@ -1842,7 +1845,7 @@ async function saveTrip(r) {
   if (badOnes.length) missing.push(`fix ${badOnes.join(', ')}`);
   if (trip.flight && (!trip.arrive || !trip.depart)) missing.push("set the group's arrival and departure times");
   if (missing.length) { err.hidden = false; err.textContent = 'Before saving: ' + missing.join(', ') + '.'; return; }
-  err.hidden = true; btn.disabled = true; btn.textContent = 'Saving…';
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Saving and sending…';
   const stay = trip.stayMode === 'rental'
     ? { type: 'rental', name: trip.rental.title.trim(), url: trip.rental.url.trim(), bedrooms: +trip.rental.bedrooms || null, totalCost: +trip.rental.cost, lat: r.lat, lon: r.lon }
     : { type: 'hotel', name: trip.hotel.name, url: trip.hotel.url, nightlyRate: trip.hotel.rate, lat: trip.hotel.lat, lon: trip.hotel.lon };
@@ -1851,7 +1854,7 @@ async function saveTrip(r) {
     destinationId: r.id, destinationName: r.name, start: state.start, end: state.end, groupSize: state.groupSize, budget: state.budget,
     homeAirport: state.origin, arrivalAirport: trip.airport, arrive: trip.arrive, depart: trip.depart, flight: trip.flight, stay,
   });
-  if (!res.ok) { btn.disabled = false; btn.textContent = 'Save trip'; err.hidden = false; err.textContent = res.data.detail || "Couldn't save the trip. Try again."; return; }
+  if (!res.ok) { btn.disabled = false; btn.textContent = 'Save trip & send invites'; err.hidden = false; err.textContent = res.data.detail || "Couldn't save the trip. Try again."; return; }
   trip.saved = res.data;
   btn.textContent = '✓ Trip saved';
   $('saved').innerHTML = savedHtml();
@@ -2222,7 +2225,7 @@ function renderJoin() {
   </section>
 
   <section class="sec" aria-labelledby="jh-sd"><h2 id="jh-sd"><i>4</i>Send your answers</h2>
-    <p class="lede">${esc(t.organizer)} sees your choices on their trip page. You can come back to this link and change them anytime.</p>
+    <p class="lede">${esc(t.organizer)} gets an email with your choices. You can come back to this link and change them anytime.</p>
     <div class="err" id="joinErr" hidden></div>
     <button type="button" class="btn go big" id="sendAnswers">Send my answers to ${esc(t.organizer)}</button>
   </section>
@@ -2444,9 +2447,9 @@ function renderManage() {
   const declRow = (f) => {
     const n = esc(nm(f.email));
     const body = M.rep === f.id
-      ? `<div class="rep"><p>Who's taking ${n}'s spot?</p><input type="email" id="repEmail" placeholder="new@example.com" aria-label="Email of the person taking ${n}'s spot"><button type="button" class="btn go small" id="repSend">Add to the trip</button><button type="button" class="btn link" data-mcancel>Cancel</button><div class="err" id="repErr" hidden></div></div>`
+      ? `<div class="rep"><p>Who's taking ${n}'s spot? They get the same invite email.</p><input type="email" id="repEmail" placeholder="new@example.com" aria-label="Email of the person taking ${n}'s spot"><button type="button" class="btn go small" id="repSend">Send invite</button><button type="button" class="btn link" data-mcancel>Cancel</button><div class="err" id="repErr" hidden></div></div>`
       : M.rem === f.id
-        ? `<div class="rep"><p>Remove ${n}'s spot?${rental ? ` The rental is split ${Math.max(1, N - (f.extra ? 0 : 1))} ways instead of ${N}.` : ''}</p><button type="button" class="btn go small" id="remYes">Remove spot</button><button type="button" class="btn link" data-mcancel>Cancel</button></div>`
+        ? `<div class="rep"><p>Remove ${n}'s spot?${rental ? ` The rental is split ${Math.max(1, N - (f.extra ? 0 : 1))} ways instead of ${N}, and everyone staying there gets an email with the new cost.` : ''}</p><button type="button" class="btn go small" id="remYes">Remove spot</button><button type="button" class="btn link" data-mcancel>Cancel</button></div>`
         : `<div class="acts2"><button type="button" class="btn small" data-replace="${f.id}">Replace</button><button type="button" class="btn small" data-remove="${f.id}">Remove spot</button></div>`;
     return `<tr class="decl"><td><b>${n}</b>${tagOf(f)}</td><td colspan="4"><span class="cell-x">Can't make it</span>${f.note ? ` <span class="cell-q">“${esc(f.note)}”</span>` : ''}${body}</td></tr>`;
   };
@@ -2462,7 +2465,7 @@ function renderManage() {
 
   $('tripMain').innerHTML = `<div class="in grid one">
   <section class="sec"><h2><i>✓</i>Your friends' link</h2>
-    <p class="lede">Everyone you invited uses this one link. Invites by email start in the next update, so for now send it to them yourself.</p>
+    <p class="lede">Everyone you invited got this link by email. Share it yourself if someone can't find their invite.</p>
     <div class="linkbox"><code id="joinLinkText">${esc(joinLink)}</code><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-copy="${esc(joinLink)}">Copy link</button><a class="btn small" href="#join/${t.friendToken}">Open as a friend →</a></div></div>
     <p class="fine">Keep this page's own link to yourself: it's how you get back here.</p>
   </section>
@@ -2473,8 +2476,8 @@ function renderManage() {
     </tbody></table></div>
     ${rental && t.stay.totalCost ? `<p class="fine">Rental: ${ins} of ${N} in · ${money(t.stay.totalCost / N)} per person right now.${open ? ` ${open === 1 ? '1 open spot is' : open + ' open spots are'} held in the split until you replace or remove ${open === 1 ? 'it' : 'them'}.` : ''}</p>` : ''}
     <div class="more"><h3>Invite more</h3>
-      <p class="fine" style="margin-top:0">They use the same friends' link.${rental ? ' They join the rental split once they opt in.' : ''}</p>
-      <div class="rep"><input type="email" id="moreEmail" placeholder="friend@example.com, another@example.com" aria-label="Emails to invite"><button type="button" class="btn small" id="moreSend">Add to the trip</button></div>
+      <p class="fine" style="margin-top:0">They get the same invite email.${rental ? ' They join the rental split once they opt in.' : ''}</p>
+      <div class="rep"><input type="email" id="moreEmail" placeholder="friend@example.com, another@example.com" aria-label="Emails to invite"><button type="button" class="btn small" id="moreSend">Send invite</button></div>
       <div class="err" id="moreErr" hidden></div></div>
   </section>
   <section class="sec"><h2><i>2</i>When people can golf</h2>
@@ -2489,8 +2492,8 @@ function renderManage() {
   </section>
   <section class="sec"><h2><i>3</i>Itinerary</h2>
     <p class="lede">Emails to the whole group automatically once everyone has responded, and 7 days before the trip with whoever has. Or send it now.</p>
-    <button type="button" class="btn go" disabled>Send itinerary now</button>
-    <p class="fine">Emails start in the next update.</p>
+    <button type="button" class="btn go" id="sendNow">Send itinerary now</button>
+    <p class="fine">${t.itinerarySentAt ? `Last sent ${new Date(t.itinerarySentAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}. Sending again sends the latest version.` : 'Not sent yet.'}</p>
   </section></div>`;
   bindManage(token, t);
 }
@@ -2506,7 +2509,7 @@ function bindManage(token, t) {
     $('repSend').disabled = true;
     const r = await api(`/api/manage/${token}/invite`, { emails: [e], replaces: M.rep });
     if (!r.ok) { $('repSend').disabled = false; $('repErr').hidden = false; $('repErr').textContent = r.data.detail || "Couldn't add them. Try again."; return; }
-    M.rep = null; await re(); toast(`${nm(e)} added. Send them your friends' link.`);
+    M.rep = null; await re(); toast(r.data.emailed && r.data.emailed.failed ? `${nm(e)} added, but the email didn't send. Share your friends' link with them.` : `Invite sent to ${nm(e)}`);
   };
   if ($('remYes')) $('remYes').onclick = async () => {
     $('remYes').disabled = true;
@@ -2515,6 +2518,12 @@ function bindManage(token, t) {
     if (!r.ok) { toast(r.data.detail || "Couldn't remove that spot. Try again."); }
     await re();
   };
+  $('sendNow').onclick = async () => {
+    $('sendNow').disabled = true; $('sendNow').textContent = 'Sending…';
+    const r = await api(`/api/manage/${token}/itinerary`, {});
+    await re();
+    toast(!r.ok || (r.data.emailed && r.data.emailed.failed) ? "The itinerary didn't send. Try again in a minute." : 'Itinerary sent to the group');
+  };
   $('moreSend').onclick = async () => {
     const list = $('moreEmail').value.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean), err = $('moreErr');
     const badOnes = list.filter((x) => !emailOk(x));
@@ -2522,7 +2531,7 @@ function bindManage(token, t) {
     $('moreSend').disabled = true;
     const r = await api(`/api/manage/${token}/invite`, { emails: list });
     if (!r.ok) { $('moreSend').disabled = false; err.hidden = false; err.textContent = r.data.detail || "Couldn't add them. Try again."; return; }
-    await re(); toast(`Added ${list.length === 1 ? nm(list[0]) : list.length + ' people'}. Send them your friends' link.`);
+    await re(); toast(r.data.emailed && r.data.emailed.failed ? "Added, but the emails didn't send. Share your friends' link with them." : `Invite sent to ${list.length === 1 ? nm(list[0]) : list.length + ' people'}`);
   };
 }
 
