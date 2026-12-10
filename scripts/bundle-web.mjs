@@ -39,12 +39,34 @@ const content = body.trimEnd() + '\n' + script + '\n';
 await mkdir('dist', { recursive: true });
 await writeFile(new URL('../dist/artifact.html', import.meta.url), content);
 
+// Link previews (iMessage, Slack, social): absolute URLs for this deploy, so a
+// deploy preview shows its own share image and the live site shows the live one.
+const SITE = (process.env.CONTEXT === 'production' ? process.env.URL : process.env.DEPLOY_PRIME_URL) || 'https://fourball.levyanalytics.com';
+const SHARE_TITLE = 'FourBall — Plan the trip. Skip the group chat.';
+const SHARE_DESC = 'Four guys. Four cities. FourBall plans it all.';
+const shareTags = `<meta name="description" content="${SHARE_DESC}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FourBall">
+<meta property="og:title" content="${SHARE_TITLE}">
+<meta property="og:description" content="${SHARE_DESC}">
+<meta property="og:url" content="${SITE}/">
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FourBall logo. Less Hassle. More Golf.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${SHARE_TITLE}">
+<meta name="twitter:description" content="${SHARE_DESC}">
+<meta name="twitter:image" content="${SITE}/og.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+
 const full = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+${shareTags}
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)">
 </head>
@@ -59,6 +81,9 @@ await mkdir(new URL('../public', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/index.html', import.meta.url), full);
 
 await writeFile(new URL('../public/favicon.svg', import.meta.url), await read('packages/web/src/favicon.svg'));
+for (const f of ['og.png', 'apple-touch-icon.png']) {
+  await writeFile(new URL('../public/' + f, import.meta.url), await readFile(new URL('../packages/web/src/' + f, import.meta.url)));
+}
 
 // One page serves every path: the cover (/), the search (/book), How It Works and Contact Us.
 await writeFile(new URL('../public/_redirects', import.meta.url), [
