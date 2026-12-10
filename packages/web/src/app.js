@@ -149,21 +149,23 @@ function renderBinding() {}
 
 /* Contour lines of a green, drawn behind the hero. Colors come from CSS variables
    so the map follows light and dark mode. */
-function renderMap(id = 'map') {
+function renderMap(id = 'map', o = {}) {
   const svg = $(id);
   if (!svg) return;
+  const cx = o.cx ?? 930, cy = o.cy ?? 200, rings = o.rings ?? 14, step = o.step ?? 34;
   let out = '';
-  for (let i = 1; i <= 14; i++) {
-    const r = i * 34, pts = [];
+  for (let i = 1; i <= rings; i++) {
+    const r = i * step, pts = [];
     for (let a = 0; a <= 64; a++) {
       const t = a / 64 * Math.PI * 2, w = 1 + 0.08 * Math.sin(t * 3 + i) + 0.05 * Math.cos(t * 5 - i * 0.7);
-      pts.push(`${(930 + Math.cos(t) * r * 1.5 * w).toFixed(1)},${(200 + Math.sin(t) * r * w).toFixed(1)}`);
+      pts.push(`${(cx + Math.cos(t) * r * 1.5 * w).toFixed(1)},${(cy + Math.sin(t) * r * w).toFixed(1)}`);
     }
     out += `<polyline points="${pts.join(' ')}" fill="none" style="stroke:${i < 4 ? 'var(--accent)' : 'var(--ring)'}" stroke-opacity="${i < 4 ? 0.55 - i * 0.1 : 0.9}" stroke-width="1"/>`;
   }
-  svg.innerHTML = out + '<circle cx="930" cy="200" r="5" style="fill:var(--accent)"/>'
-    + '<line x1="930" y1="200" x2="930" y2="150" style="stroke:var(--pole)" stroke-width="2"/>'
-    + '<path d="M930 150 l22 8 l-22 8z" style="fill:var(--accent)"/>';
+  if (o.pin === false) { svg.innerHTML = out; return; }
+  svg.innerHTML = out + `<circle cx="${cx}" cy="${cy}" r="5" style="fill:var(--accent)"/>`
+    + `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 50}" style="stroke:var(--pole)" stroke-width="2"/>`
+    + `<path d="M${cx} ${cy - 50} l22 8 l-22 8z" style="fill:var(--accent)"/>`;
 }
 
 function renderFunnel() {
@@ -474,8 +476,13 @@ let searchScrollY = 0;
 
 /* ---------- routing ---------- */
 function route() {
+  closeMenus();
   const g = /^#(join|cant|manage)\/([\w-]+)$/.exec(location.hash);
   if (g) return groupRoute(g[1], g[2]);
+  const page = sitePage();
+  if (page === 'cover' && /^#trip\//.test(location.hash)) { location.replace('/book/' + location.hash); return; }
+  if (page !== 'book') return showSite(page);
+  hideSite();
   const m = /^#trip\/([\w-]+)$/.exec(location.hash);
   const r = m && findDest(m[1]);
   if (m && !r) { history.replaceState(null, '', location.pathname); }
@@ -483,7 +490,7 @@ function route() {
     const wasTrip = !$('tripView').hidden;
     $('tripView').hidden = true;
     $('searchView').hidden = false;
-    document.title = 'Fourball — Golf trips your group can book';
+    document.title = 'FourBall — Golf trips your group can book';
     if (wasTrip) window.scrollTo(0, searchScrollY);
     return;
   }
@@ -492,7 +499,7 @@ function route() {
   window.scrollTo(0, 0);
   // New destination, or the search's airport or dates changed: start over.
   if (trip.key !== tripKey(r.id)) { trip = freshTrip(r.id); trip.airport = r.airports[0].iata; }
-  document.title = `${r.name} · Fourball`;
+  document.title = `${r.name} · FourBall`;
   renderTrip(r);
   if (!trip.flights) loadFlights(r);
   if (!trip.hotels) loadHotels(r);
@@ -546,7 +553,7 @@ function renderTrip(r) {
       ${trip.hotel ? `<div class="pin"><div class="tag">${PIN}The group's hotel</div><h3>${esc(trip.hotel.name)}</h3><p>${trip.hotel.rate ? `From ${money(trip.hotel.rate)} a night` : "Rate on the resort's site"}${trip.hotel.miles != null ? ` · ${trip.hotel.miles} mi from ${esc(r.name)}` : ''}</p></div>` : ''}
       <div id="hotelList">${hotelListHtml(r, place)}</div>`
     : `
-      <p class="lede">Paste the listing link and Fourball fills in what it can. Add the total cost. Friends see it as the group's stay, with their share of the cost.</p>
+      <p class="lede">Paste the listing link and FourBall fills in what it can. Add the total cost. Friends see it as the group's stay, with their share of the cost.</p>
       <label class="f">Listing link<input type="url" id="rUrl" placeholder="https://www.airbnb.com/rooms/…" value="${esc(trip.rental.url)}"></label>
       <p class="fine" id="rRead" role="status" style="margin-top:6px">${readNote()}</p>
       <div class="row2" style="margin-top:12px">
@@ -564,7 +571,7 @@ function renderTrip(r) {
   </section>
 
   <section class="sec" aria-labelledby="h-sv"><h2 id="h-sv"><i>4</i>Save trip &amp; invite</h2>
-    <p class="lede">Send this once your flight and the group's stay are set. Fourball emails each friend a Join trip link.</p>
+    <p class="lede">Send this once your flight and the group's stay are set. FourBall emails each friend a Join trip link.</p>
     <div class="row2"><label class="f">Your name<input type="text" id="oName" value="${esc(trip.name)}" placeholder="Alex" autocomplete="name"></label><label class="f">Your email<input type="email" id="oEmail" value="${esc(trip.email)}" placeholder="you@example.com" autocomplete="email"></label></div>
     <label class="f" style="margin-top:12px">Friends' emails<textarea id="oFriends" placeholder="sam@example.com, jordan@example.com, chris@example.com">${esc(trip.friends)}</textarea></label>
     <div class="err" id="saveErr" hidden></div>
@@ -626,7 +633,7 @@ function rentalPinHtml() {
   return `<div class="pin" style="margin-top:16px;margin-bottom:0"><div class="tag">${PIN}The group's stay</div>${listingPhotoHtml(R.photo)}<h3>${esc(R.title)}</h3><p>${[beds, cost > 0 ? `${money(cost)} total · ${money(cost / n)} per person for ${n}` : 'Add the total cost'].filter(Boolean).join(' · ')}</p></div>`;
 }
 
-/** The listing photo, or the Fourball contour graphic when there isn't one. */
+/** The listing photo, or the FourBall contour graphic when there isn't one. */
 function listingPhotoHtml(url) {
   if (url && /^https:\/\//.test(url)) return `<div class="lphoto"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()"></div>`;
   return '<div class="lphoto ph" aria-hidden="true"></div>';
@@ -930,7 +937,7 @@ const G = { join: null, manage: null, joinUI: {}, mUI: { rep: null, rem: null },
 async function api(path, body) {
   const opt = body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
   let res, data = null;
-  try { res = await fetch(path, opt); data = await res.json().catch(() => null); } catch { return { ok: false, status: 0, data: { detail: "Couldn't reach Fourball. Check your connection and try again." } }; }
+  try { res = await fetch(path, opt); data = await res.json().catch(() => null); } catch { return { ok: false, status: 0, data: { detail: "Couldn't reach FourBall. Check your connection and try again." } }; }
   return { ok: res.ok, status: res.status, data: data || {} };
 }
 
@@ -971,9 +978,12 @@ function estimateFor(t) {
 function setLogoClickable(on) {
   const l = $('tripLogo');
   l.style.pointerEvents = on ? '' : 'none';
-  if (on) { l.removeAttribute('aria-disabled'); l.href = '#'; } else { l.setAttribute('aria-disabled', 'true'); l.removeAttribute('href'); }
+  if (on) { l.removeAttribute('aria-disabled'); l.href = '/'; } else { l.setAttribute('aria-disabled', 'true'); l.removeAttribute('href'); }
+  // Join trip and can't-make-it pages have no way back to the site.
+  document.body.classList.toggle('no-nav', !on);
 }
 function showTripView() {
+  hideSite();
   if (!$('searchView').hidden) searchScrollY = window.scrollY;
   $('searchView').hidden = true;
   $('tripView').hidden = false;
@@ -987,18 +997,18 @@ function groupRoute(kind, token) {
   return openManage(token);
 }
 /** A link that doesn't open: the trip was deleted (30 days after it ended) or never existed,
-    or Fourball couldn't be reached. */
+    or FourBall couldn't be reached. */
 function linkInvalid(what, res) {
   if (res && res.status === 404) return tripEnded();
   $('tripHero').innerHTML = `<h1>Couldn't open this ${what ? what + ' ' : ''}link</h1><p class="tmeta">${esc((res && res.data && res.data.detail) || 'Something went wrong. Try again in a minute.')}</p>`;
   $('tripMain').innerHTML = '';
-  document.title = 'Fourball';
+  document.title = 'FourBall';
 }
 function tripEnded() {
   setLogoClickable(true);
-  $('tripHero').innerHTML = `<h1>This trip has ended</h1><p class="tmeta">It's no longer available on Fourball.</p>`;
-  $('tripMain').innerHTML = `<div class="in grid one"><section class="sec"><p class="lede">Planning the next one?</p><a class="btn go" href="#">Plan a new trip →</a></section></div>`;
-  document.title = 'Trip ended · Fourball';
+  $('tripHero').innerHTML = `<h1>This trip has ended</h1><p class="tmeta">It's no longer available on FourBall.</p>`;
+  $('tripMain').innerHTML = `<div class="in grid one"><section class="sec"><p class="lede">Planning the next one?</p><a class="btn go" href="/book/">Plan a new trip →</a></section></div>`;
+  document.title = 'Trip ended · FourBall';
 }
 const loadingHero = () => { $('tripHero').innerHTML = '<p class="tmeta">Loading the trip…</p>'; $('tripMain').innerHTML = ''; };
 
@@ -1033,7 +1043,7 @@ function renderJoin() {
       stay: a.stay || null, courses: Object.fromEntries((a.courses || []).map((c) => [c, true])), avail: JSON.parse(JSON.stringify(a.avail || {})) });
     ui.loaded = true;
   }
-  document.title = `${t.destinationName} golf trip · Fourball`;
+  document.title = `${t.destinationName} golf trip · FourBall`;
   const st = t.stay;
   $('tripHero').innerHTML = `<div class="eyebrow">${esc(t.organizer)} invited you</div><h1>${esc(t.destinationName)} golf trip</h1>
     <div class="facts"><div class="fact">Dates<b>${longRange(t.start, t.end)}</b></div><div class="fact">Group lands<b>${esc(t.airport)} · ${fmtShort(t.start)} ${hm12(t.arrive)}</b></div><div class="fact">Group leaves<b>${fmtShort(t.end)} ${hm12(t.depart)}</b></div><div class="fact">Staying at<b>${esc(st.name)}</b></div></div>
@@ -1303,7 +1313,7 @@ async function openCant(arg) {
   if (!r.ok) return linkInvalid('', r);
   const p = r.data;
   const org = esc(p.organizer), when = `${esc(p.destinationName)} · ${longRange(p.start, p.end)}`;
-  document.title = `${p.destinationName} golf trip · Fourball`;
+  document.title = `${p.destinationName} golf trip · FourBall`;
   if (p.filled) {
     $('tripHero').innerHTML = `<div class="eyebrow">${when}</div><h1>This spot has been filled</h1><p class="tmeta">Contact ${org} if your plans change.</p>`;
     $('tripMain').innerHTML = '';
@@ -1352,7 +1362,7 @@ function renderManage() {
   const answered = L.filter((f) => f.answers || f.declined).length;
   const days = tripDays(t.start, t.end);
   const joinLink = `${location.origin}${location.pathname}#join/${t.friendToken}`;
-  document.title = `Your trip: ${t.destinationName} · Fourball`;
+  document.title = `Your trip: ${t.destinationName} · FourBall`;
   $('tripHero').innerHTML = `<div class="eyebrow">Your organizer page · private</div><h1>${esc(t.destinationName)} · ${shortRange(t.start, t.end)}</h1>
     <div class="facts"><div class="fact">Responses<b>${answered} of ${L.length}</b></div><div class="fact">Group lands<b>${esc(t.airport)} · ${fmtShort(t.start)} ${hm12(t.arrive)}</b></div><div class="fact">Group leaves<b>${fmtShort(t.end)} ${hm12(t.depart)}</b></div><div class="fact">Staying at<b>${esc(t.stay.name)}</b></div></div>`;
   const cell = (a) => (a.no ? '<span class="cell-x">Can\'t</span>' : a.am && a.pm ? '<span class="cell-ok">AM · PM</span>' : a.am ? '<span class="cell-ok">AM</span>' : a.pm ? '<span class="cell-ok">PM</span>' : '<span class="cell-q">No answer</span>');
@@ -1413,7 +1423,7 @@ function renderManage() {
     ${autoLineHtml(t.autoItinerary)}
     <button type="button" class="btn go" id="sendNow">Send itinerary now</button>
     <p class="fine">${t.itinerarySentAt ? `Last sent ${new Date(t.itinerarySentAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}. Sending again sends the latest version.` : 'Not sent yet.'}</p>
-    ${t.deleteAfter ? `<p class="fine">Fourball deletes this trip and everyone's answers on ${fmtDay(t.deleteAfter)}, 30 days after it ends.</p>` : ''}
+    ${t.deleteAfter ? `<p class="fine">FourBall deletes this trip and everyone's answers on ${fmtDay(t.deleteAfter)}, 30 days after it ends.</p>` : ''}
     ${t.testJobs ? `<div class="linkbox" style="margin-top:16px"><b>Preview only: test the daily jobs</b> These buttons don't exist on the live site.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn small" id="testWeek">Send the 7-day email now</button><button type="button" class="btn small" id="testDel">Delete this trip now</button></div></div>` : ''}
   </section></div>`;
   bindManage(token, t);
@@ -1513,6 +1523,196 @@ document.addEventListener('click', async (ev) => {
   if ((b = ev.target.closest('[data-jho]'))) { ui.stay = 'h:' + b.dataset.jho; renderJoinKeep(); }
 });
 
+/* ================= Site pages: cover (/), How It Works, Contact Us =================
+   One page serves every path; Netlify rewrites /book, /how-it-works and /contact to it.
+   Invite, organizer and can't-make-it links (#join, #manage, #cant) work on any path. */
+
+function sitePage() {
+  const p = location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+  if (p === '') return 'cover';
+  if (p === '/how-it-works') return 'how';
+  if (p === '/contact') return 'contact';
+  return 'book';
+}
+
+let logoN = 0;
+/** The logo, with its clip path renamed so each copy draws on its own. */
+function logoHtml() {
+  const src = document.querySelector('#searchView .logo');
+  const n = ++logoN;
+  return src ? src.innerHTML.replace(/logoclip/g, 'sitelogo' + n) : 'FourBall';
+}
+function navHtml(current) {
+  const cur = (k) => (k === current ? ' aria-current="page"' : '');
+  return `<div class="sitenav"><button type="button" class="menubtn" aria-label="Menu" aria-expanded="false">☰</button>
+    <div class="navlinks"><a href="/how-it-works"${cur('how')}>How It Works</a><a href="/contact"${cur('contact')}>Contact Us</a><a class="navbook" href="/book/"${cur('book')}>Book Now</a></div></div>`;
+}
+function barHtml(current) {
+  return `<header class="sitebar sitewrap"><a class="logo" href="/">${logoHtml()}</a>${navHtml(current)}</header>`;
+}
+function closeMenus() { document.querySelectorAll('.sitenav.open').forEach((n) => { n.classList.remove('open'); n.querySelector('.menubtn').setAttribute('aria-expanded', 'false'); }); }
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('.menubtn');
+  if (b) { const nav = b.closest('.sitenav'); const open = !nav.classList.contains('open'); closeMenus(); nav.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); return; }
+  if (!ev.target.closest('.navlinks')) closeMenus();
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenus(); });
+
+/** Put the nav on the search and trip pages, next to their logos. */
+function addSiteNav() {
+  const top = document.querySelector('#searchView .topnav');
+  if (top && !top.querySelector('.sitenav')) top.insertAdjacentHTML('beforeend', navHtml('book'));
+  const tn = document.querySelector('#tripView nav');
+  if (tn && !tn.querySelector('.sitenav')) tn.insertAdjacentHTML('beforeend', navHtml('book'));
+}
+
+function hideSite() {
+  $('siteView').hidden = true;
+  document.body.classList.remove('is-cover', 'no-nav');
+}
+function showSite(page) {
+  $('searchView').hidden = true;
+  $('tripView').hidden = true;
+  const v = $('siteView');
+  v.hidden = false;
+  document.body.classList.remove('no-nav');
+  document.body.classList.toggle('is-cover', page === 'cover');
+  window.scrollTo(0, 0);
+  if (page === 'cover') renderCover(v);
+  else if (page === 'how') renderHow(v);
+  else renderContact(v);
+}
+
+const PIN_SVG = '<svg class="cover-pin" viewBox="0 0 56 56" aria-hidden="true"><line x1="22" y1="48" x2="22" y2="10" style="stroke:var(--pole)" stroke-width="2.6" stroke-linecap="round"/><path d="M23 10 l20 7.5 l-20 7.5z" style="fill:var(--accent)"/><circle cx="22" cy="48" r="4" style="fill:var(--accent)"/></svg>';
+
+function renderCover(v) {
+  document.title = 'FourBall — Plan the trip. Skip the group chat.';
+  v.innerHTML = `<section class="cover">
+    <svg class="map" id="coverMap" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    ${barHtml('cover')}
+    <div class="cover-body">
+      ${PIN_SVG}
+      <h1>Plan the Trip. <span class="hl">Skip The Group Chat</span></h1>
+      <p>Four guys. Four cities. FourBall plans it all.</p>
+      <a class="sbtn" href="/book/">Book Now</a>
+    </div></section>`;
+  renderMap('coverMap', { cx: 600, cy: 400, rings: 16, step: 40, pin: false });
+}
+
+function renderHow(v) {
+  document.title = 'How It Works · FourBall';
+  const contours = [70, 150, 230, 310, 390, 470, 550, 630].map((rx) => `<ellipse cx="960" cy="200" rx="${rx}" ry="${Math.round(rx * 0.572)}"/>`).join('');
+  v.innerHTML = `<div class="fb">
+<section class="hero">
+<svg class="contours" aria-hidden="true" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-width="1.4">${contours}</g></svg>
+${barHtml('how')}
+<div class="wrap hero-in">
+<p class="eyebrow">How it works</p>
+<h1>Plan the trip. <span class="hl">Skip the group chat.</span></h1>
+<p class="lede">FourBall finds golf trips your group can actually get to, lines up flights, hotels and tee times, and turns everyone’s plans into one itinerary. You book direct. FourBall never takes a payment.</p>
+<div class="cta-row"><a class="btn go big" href="/book/">Book Now</a><button type="button" class="btn big" id="toSteps">See the five steps</button></div>
+</div>
+</section>
+
+<main class="wrap" id="steps">
+
+<section class="step">
+<div class="copy"><p class="num">01 · Find</p><h2>Start with the golf.</h2><p>Browse ranked courses near a real airport, so every trip on the list is one your group can reach. Filter out the courses that only book by phone, and choose between staying at the resort or nearby.</p></div>
+<div class="card"><div class="chips"><span class="chip on">Book online</span><span class="chip">Call the pro shop</span><span class="chip on">Stay on-resort</span><span class="chip">Nearby hotels</span></div>
+<div class="li"><span class="rank">01</span><div><b>Whistling Straits</b><div class="tags"><span class="tag ok">Book online</span><span class="tag">On-resort lodging</span></div></div></div>
+<div class="li"><span class="rank">02</span><div><b>Erin Hills</b><div class="tags"><span class="tag ok">Book online</span><span class="tag">On-resort lodging</span></div></div></div>
+<div class="li"><span class="rank">03</span><div><b>Pinehurst No. 2</b><div class="tags"><span class="tag ok">Book online</span><span class="tag">On-resort lodging</span></div></div></div></div>
+</section>
+
+<section class="step flip">
+<div class="copy"><p class="num">02 · Plan</p><h2>One trip page for the whole thing.</h2><p>Pick a destination and FourBall breaks the trip down: live flights with nonstops first, hotels by distance from the first tee with starting rates, and the courses. Every result opens the airline, hotel or course’s own site with your search already filled in.</p></div>
+<div class="card"><p class="sect">Flights · nonstops first</p>
+<div class="row"><div><b>DFW → MKE</b> <span class="tag ok">Nonstop</span><small>Live fares, sorted by price</small></div><span class="ext">Book on airline ↗</span></div>
+<div class="row"><div><b>DFW → MKE</b> <span class="tag">1 stop</span></div><span class="ext">Book on airline ↗</span></div>
+<p class="sect">Hotels · by distance</p>
+<div class="row"><div><b>Closest to the first tee</b><small>Starting rate shown up front</small></div><span class="ext">Book direct ↗</span></div>
+<p class="sect">Courses</p>
+<div class="row"><div><b>Tee times you picked</b></div><span class="ext">Book with course ↗</span></div></div>
+</section>
+
+<section class="step">
+<div class="copy"><p class="num">03 · Invite</p><h2>Send one link, not forty texts.</h2><p>Save the trip and FourBall emails the crew a Join Trip link. Each person picks the courses they want to play and when they’re free each day: morning, afternoon or both.</p></div>
+<div class="card"><p class="sect mint">Join trip</p><p class="big">You’re invited. Pick your rounds.</p>
+<div class="check on">Whistling Straits</div><div class="check">Erin Hills</div>
+<div class="day"><b>Friday</b><span class="pills"><span class="chip">AM</span><span class="chip on">PM</span><span class="chip">Both</span></span></div>
+<div class="day"><b>Saturday</b><span class="pills"><span class="chip">AM</span><span class="chip">PM</span><span class="chip on">Both</span></span></div></div>
+</section>
+
+<section class="step flip">
+<div class="copy"><p class="num">04 · The house</p><h2>Keep the group under one roof.</h2><p>The organizer pins a rental for the group and FourBall splits the cost evenly. Everyone sees who’s in. Opting out is allowed, but the whole group gets an email with the new split. Enjoy the roast.</p></div>
+<div class="card"><div class="photo">${HOW_PHOTO ? `<img src="${HOW_PHOTO}" alt="Desert rental home on a hilltop above private putting greens in Scottsdale, Arizona">` : '<div class="lphoto ph" style="width:100%;height:100%;border-radius:0;margin:0"></div>'}<span class="loc">Scottsdale, AZ</span></div>
+<div class="who"><span class="avs"><span class="av">Y</span><span class="av">R</span><span class="av">J</span><span class="av off">?</span></span><b><span class="hl">3 of 4</span> in</b></div>
+<span class="btn go big">Opt in</span><span class="quiet">I can’t stay with the group</span></div>
+</section>
+
+<section class="step">
+<div class="copy"><p class="num">05 · One itinerary</p><h2>Everyone gets the same plan.</h2><p>As friends lock in their choices, FourBall combines everyone’s flights, arrival times and lodging into one itinerary and emails it to the group. Nobody has to scroll back through the chat to find out who lands when.</p></div>
+<div class="card"><p class="sect">trips@levyanalytics.com</p><p class="big">Your trip itinerary</p>
+<div class="person"><span class="pav">Y</span><div><b>You</b><small>Lands Thu 4:10 PM · The house</small></div></div>
+<div class="person"><span class="pav">R</span><div><b>Ryan</b><small>Lands Thu 5:35 PM · The house</small></div></div>
+<div class="person"><span class="pav">J</span><div><b>Jake</b><small>Lands Fri 9:20 AM · The house</small></div></div>
+<div class="person"><span class="pav">C</span><div><b>Chris</b><small>Lands Fri 11:05 AM · Hotel nearby (roasted)</small></div></div></div>
+</section>
+
+<section class="invitee">
+<p class="eyebrow">For the guys you invite</p>
+<h2>Got a Join Trip link? Here’s the deal.</h2>
+<div class="grid3">
+<div class="mini"><b>No account needed</b><p>FourBall emails you the link. Open it on your phone and you’re in.</p></div>
+<div class="mini"><b>Pick your rounds</b><p>Check the courses you want to play and set when you’re free each day.</p></div>
+<div class="mini"><b>Opt in to the house</b><p>One tap to stay with the group. Your share is shown before you commit.</p></div>
+</div>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<div class="qa"><b>Does FourBall take payments?</b><p>No. You book flights, hotels and tee times on the airline, hotel or course’s own site. No money changes hands in FourBall.</p></div>
+<div class="qa"><b>Do my friends need an account?</b><p>No. Your Join Trip link is all they need to pick courses, set their days and opt in.</p></div>
+<div class="qa"><b>What happens to our trip info?</b><p>FourBall keeps only what the trip needs, like names and email addresses, and deletes it about 30 days after the trip ends.</p></div>
+</section>
+
+<section class="end"><h2>Plan the trip. <span class="hl">Skip the group chat.</span></h2><a class="btn go big" href="/book/">Book Now</a></section>
+</main>
+</div>`;
+  $('toSteps').onclick = () => $('steps').scrollIntoView({ behavior: 'smooth' });
+}
+/** The house photo for How It Works, once it's added to the site (public/img). */
+const HOW_PHOTO = '';
+
+function renderContact(v) {
+  document.title = 'Contact Us · FourBall';
+  v.innerHTML = `${barHtml('contact')}<main class="sitewrap contact">
+    <h1>Contact Us</h1>
+    <p class="sub">Questions, ideas, or a course we should add? Send a note and we’ll get back to you.</p>
+    <form class="cform" id="cform" novalidate>
+      <label>Your name<input type="text" id="cName" autocomplete="name" maxlength="80" required></label>
+      <label>Your email<input type="email" id="cEmail" autocomplete="email" maxlength="254" required></label>
+      <label>Message<textarea id="cMsg" maxlength="5000" required></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Company<input type="text" id="cCo" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" id="cErr" role="alert" hidden></p>
+      <button type="submit" class="sbtn" id="cSend">Send message</button>
+    </form></main>`;
+  $('cform').onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $('cName').value.trim(), email = $('cEmail').value.trim(), message = $('cMsg').value.trim(), err = $('cErr');
+    const missing = [];
+    if (!name) missing.push('your name');
+    if (!emailOk(email)) missing.push('a valid email');
+    if (!message) missing.push('a message');
+    if (missing.length) { err.hidden = false; err.textContent = 'Please add ' + missing.join(', ') + '.'; return; }
+    err.hidden = true; $('cSend').disabled = true; $('cSend').textContent = 'Sending…';
+    const r = await api('/api/contact', { name, email, message, company: $('cCo').value });
+    if (!r.ok) { $('cSend').disabled = false; $('cSend').textContent = 'Send message'; err.hidden = false; err.textContent = r.data.detail || "Couldn't send that. Try again in a minute."; return; }
+    $('cform').outerHTML = `<div class="csent" role="status"><b>Thanks, ${esc(name.split(' ')[0])}.</b><p>Your message is on its way. We’ll reply to ${esc(email)}.</p></div>`;
+  };
+}
+
 init();
+addSiteNav();
 renderMap('tripMap');
 route();

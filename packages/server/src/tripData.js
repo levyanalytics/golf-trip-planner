@@ -9,7 +9,7 @@
 // reach the browser. With a key missing, the endpoint answers 503
 // not_configured and the page falls back to pre-filled search links.
 //
-// Fourball never books or takes payment: every result hands off to the
+// FourBall never books or takes payment: every result hands off to the
 // airline's or hotel's own site.
 
 import { checkLimit, callerKey } from './rateLimit.js';

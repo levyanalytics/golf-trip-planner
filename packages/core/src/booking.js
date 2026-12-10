@@ -1,6 +1,6 @@
 // Booking hand-off links.
 //
-// Fourball never takes a booking or a payment. Each function here builds a
+// FourBall never takes a booking or a payment. Each function here builds a
 // URL that opens the airline's or hotel brand's own search with the trip
 // already filled in; the user books and pays on that site.
 //

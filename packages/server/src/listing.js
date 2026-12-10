@@ -1,7 +1,7 @@
 // Reads an Airbnb or VRBO listing link for the organizer's rental: title,
 // photo and number of bedrooms, from the page's preview tags. These sites
 // often block automated reads; then the answer is { blocked: true } and the
-// organizer fills the fields in by hand. Fourball never reads the price.
+// organizer fills the fields in by hand. FourBall never reads the price.
 
 const MAX_BYTES = 1_500_000;
 const TIMEOUT_MS = 7000;
