@@ -162,7 +162,9 @@ export function spotRemovedEmail(t, inv, before, after, recipients) {
 }
 
 /** The combined itinerary for the whole group. `people` are the invitees still on the trip. */
-export function itineraryEmail(t, people, why, origin) {
+/** opts.onlyResponded: send to the organizer and people who have answered (the 7-day email).
+    opts.subject: override the subject line. */
+export function itineraryEmail(t, people, why, origin, opts = {}) {
   const L = links(origin, t);
   const lines = [
     `Group lands at ${t.arrival_airport} around ${clock(t.group_arrive_local)} on ${day(t.start_date)} and leaves around ${clock(t.group_depart_local)} on ${day(t.end_date)}.`,
@@ -175,10 +177,10 @@ export function itineraryEmail(t, people, why, origin) {
     if (!p.responded_at) { lines.push("  Hasn't responded yet", ''); continue; }
     lines.push(`  Flight: ${flightText(p.flight)}`, `  Stay: ${p.stay === 'group' ? t.stay_name : p.other_stay_name || 'Elsewhere'}`, '');
   }
-  const going = people.filter((p) => !p.declined_at).map((p) => p.email);
+  const going = people.filter((p) => !p.declined_at && (!opts.onlyResponded || p.responded_at)).map((p) => p.email);
   return {
     kind: 'itinerary', to: [t.organizer_email, ...going], replyTo: t.organizer_email,
-    subject: `Your ${t.destination_name} trip itinerary`,
+    subject: opts.subject || `Your ${t.destination_name} trip itinerary`,
     title: `${t.destination_name} · ${rangeText(t)}`,
     paras: [`Here's who's flying in when and where everyone's staying. ${why}`],
     block: lines.join('\n').trim(),

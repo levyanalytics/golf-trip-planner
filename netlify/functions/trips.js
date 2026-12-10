@@ -1,6 +1,6 @@
 import { getDatabase } from '@netlify/database';
 import {
-  createTrip, getJoin, getPerson, getManage, saveAnswers, decline, rejoin, invite, removeSpot, sendItinerary,
+  createTrip, getJoin, getPerson, getManage, saveAnswers, decline, rejoin, invite, removeSpot, sendItinerary, setAutoItinerary, testJob,
 } from '../../packages/server/src/trips.js';
 import { sendTripEmails } from '../../packages/server/src/email.js';
 
@@ -10,14 +10,20 @@ import { sendTripEmails } from '../../packages/server/src/email.js';
 //   GET  /api/trips/:friend/person/:token        "can't make it" page
 //   POST /api/trips/:friend/answers|decline|rejoin
 //   GET  /api/manage/:organizer                  organizer's private page
-//   POST /api/manage/:organizer/invite|remove|itinerary
+//   POST /api/manage/:organizer/invite|remove|itinerary|auto
+//   POST /api/manage/:organizer/test             deploy previews only: run a daily job for this trip now
 
 let db;
+/** Deploy previews and branch deploys get the test button; the live site never does. */
+const isPreview = (context) => {
+  const c = context && context.deploy && context.deploy.context;
+  return !!c && c !== 'production';
+};
 const json = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
 });
 
-export default async (req) => {
+export default async (req, context) => {
   db ||= getDatabase();
   const parts = new URL(req.url).pathname.split('/').filter(Boolean); // ['api', 'trips'|'manage', token, action?, arg?]
   const [, area, token, action, arg] = parts;
@@ -35,10 +41,15 @@ export default async (req) => {
     else if (area === 'trips' && action === 'answers' && req.method === 'POST') out = await saveAnswers(db, token, body, ctx);
     else if (area === 'trips' && action === 'decline' && req.method === 'POST') out = await decline(db, token, body, ctx);
     else if (area === 'trips' && action === 'rejoin' && req.method === 'POST') out = await rejoin(db, token, body, ctx);
-    else if (area === 'manage' && token && !action && req.method === 'GET') out = await getManage(db, token);
+    else if (area === 'manage' && token && !action && req.method === 'GET') {
+      out = await getManage(db, token);
+      if (out.status === 200) out.body.testJobs = isPreview(context);
+    }
     else if (area === 'manage' && action === 'invite' && req.method === 'POST') out = await invite(db, token, body, ctx);
     else if (area === 'manage' && action === 'remove' && req.method === 'POST') out = await removeSpot(db, token, body, ctx);
     else if (area === 'manage' && action === 'itinerary' && req.method === 'POST') out = await sendItinerary(db, token, ctx);
+    else if (area === 'manage' && action === 'auto' && req.method === 'POST') out = await setAutoItinerary(db, token, body, ctx);
+    else if (area === 'manage' && action === 'test' && req.method === 'POST' && isPreview(context)) out = await testJob(db, token, body, ctx);
     else out = { status: 404, body: { error: 'not_found' } };
     return json(out.status, out.body);
   } catch (err) {

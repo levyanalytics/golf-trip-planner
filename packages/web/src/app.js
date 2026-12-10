@@ -464,7 +464,7 @@ function freshTrip(id) {
     id, key: tripKey(id), airport: null, travelers: 1,
     flights: null, flightNote: '', flight: null, arrive: '', depart: '',
     stayMode: 'hotel', hotels: null, hotelNote: '', hotel: null, resorts: null,
-    rental: { url: '', title: '', bedrooms: '', cost: '' },
+    rental: { url: '', title: '', bedrooms: '', cost: '', photo: '', read: '', readState: '' },
     name: '', email: '', friends: '',
   };
 }
@@ -546,15 +546,16 @@ function renderTrip(r) {
       ${trip.hotel ? `<div class="pin"><div class="tag">${PIN}The group's hotel</div><h3>${esc(trip.hotel.name)}</h3><p>${trip.hotel.rate ? `From ${money(trip.hotel.rate)} a night` : "Rate on the resort's site"}${trip.hotel.miles != null ? ` · ${trip.hotel.miles} mi from ${esc(r.name)}` : ''}</p></div>` : ''}
       <div id="hotelList">${hotelListHtml(r, place)}</div>`
     : `
-      <p class="lede">Paste the listing link and fill in the details. Friends see it as the group's stay, with their share of the cost.</p>
+      <p class="lede">Paste the listing link and Fourball fills in what it can. Add the total cost. Friends see it as the group's stay, with their share of the cost.</p>
       <label class="f">Listing link<input type="url" id="rUrl" placeholder="https://www.airbnb.com/rooms/…" value="${esc(trip.rental.url)}"></label>
+      <p class="fine" id="rRead" role="status" style="margin-top:6px">${readNote()}</p>
       <div class="row2" style="margin-top:12px">
         <label class="f" style="grid-column:1/-1">Listing title<input type="text" id="rTitle" placeholder="Ocean-view home near the courses" value="${esc(trip.rental.title)}"></label>
         <label class="f">Bedrooms<input type="number" id="rBeds" min="1" value="${esc(trip.rental.bedrooms)}"></label>
         <label class="f">Total cost for the stay<input type="number" id="rCost" min="0" step="50" placeholder="e.g. 1800" value="${esc(trip.rental.cost)}"></label>
       </div>
       <div id="rentalPin">${rentalPinHtml()}</div>
-      <p class="fine">Coming in a later update: Fourball fills in the title, photo and bedrooms from the link for you.</p>`}
+`}
   </section>
 
   <section class="sec" aria-labelledby="h-co"><h2 id="h-co"><i>3</i>Courses</h2>
@@ -604,7 +605,7 @@ async function saveTrip(r) {
   if (missing.length) { err.hidden = false; err.textContent = 'Before saving: ' + missing.join(', ') + '.'; return; }
   err.hidden = true; btn.disabled = true; btn.textContent = 'Saving and sending…';
   const stay = trip.stayMode === 'rental'
-    ? { type: 'rental', name: trip.rental.title.trim(), url: trip.rental.url.trim(), bedrooms: +trip.rental.bedrooms || null, totalCost: +trip.rental.cost, lat: r.lat, lon: r.lon }
+    ? { type: 'rental', name: trip.rental.title.trim(), url: trip.rental.url.trim(), bedrooms: +trip.rental.bedrooms || null, totalCost: +trip.rental.cost, photo: trip.rental.photo || undefined, lat: r.lat, lon: r.lon }
     : { type: 'hotel', name: trip.hotel.name, url: trip.hotel.url, nightlyRate: trip.hotel.rate || undefined, lat: trip.hotel.lat, lon: trip.hotel.lon };
   const res = await api('/api/trips', {
     organizerName: trip.name.trim(), organizerEmail: trip.email.trim(), friends,
@@ -619,10 +620,62 @@ async function saveTrip(r) {
 }
 
 function rentalPinHtml() {
-  const n = state.groupSize, cost = +trip.rental.cost;
-  if (!(cost > 0 && trip.rental.title.trim())) return '';
-  return `<div class="pin" style="margin-top:16px;margin-bottom:0"><div class="tag">${PIN}The group's stay</div><h3>${esc(trip.rental.title)}</h3><p>${money(cost)} total · ${money(cost / n)} per person for ${n}</p></div>`;
+  const n = state.groupSize, cost = +trip.rental.cost, R = trip.rental;
+  if (!R.title.trim()) return '';
+  const beds = +R.bedrooms > 0 ? `${+R.bedrooms} bedroom${+R.bedrooms === 1 ? '' : 's'}` : '';
+  return `<div class="pin" style="margin-top:16px;margin-bottom:0"><div class="tag">${PIN}The group's stay</div>${listingPhotoHtml(R.photo)}<h3>${esc(R.title)}</h3><p>${[beds, cost > 0 ? `${money(cost)} total · ${money(cost / n)} per person for ${n}` : 'Add the total cost'].filter(Boolean).join(' · ')}</p></div>`;
 }
+
+/** The listing photo, or the Fourball contour graphic when there isn't one. */
+function listingPhotoHtml(url) {
+  if (url && /^https:\/\//.test(url)) return `<div class="lphoto"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.remove()"></div>`;
+  return '<div class="lphoto ph" aria-hidden="true"></div>';
+}
+
+const READ_NOTES = {
+  reading: 'Reading listing…',
+  filled: 'Filled in from the listing. Check the details below.',
+  blocked: "Couldn't read this listing — add the details below.",
+};
+const readNote = () => READ_NOTES[trip.rental.readState] || '';
+
+/** Read an Airbnb or VRBO link once it's pasted, and fill what we can. */
+let readTimer = null;
+function queueListingRead() {
+  clearTimeout(readTimer);
+  const url = trip.rental.url.trim();
+  if (!/^https:\/\/[^\s]+\.[^\s]+/.test(url) || url === trip.rental.read) return;
+  readTimer = setTimeout(() => readListing(url), 350);
+}
+async function readListing(url) {
+  const R = trip.rental, keyBefore = trip.key;
+  R.read = url; R.readState = 'reading'; showReadNote();
+  let data = null;
+  try { const res = await fetch('/api/listing?url=' + encodeURIComponent(url)); if (res.ok) data = await res.json(); } catch { /* treated as blocked */ }
+  if (trip.key !== keyBefore || trip.rental !== R || R.url.trim() !== url) return; // they moved on
+  if (!data || data.blocked) {
+    R.readState = 'blocked'; R.photo = '';
+    // Clear what an earlier link filled in; keep anything typed by hand.
+    if (R.autoTitle && R.title === R.autoTitle) R.title = '';
+    if (R.autoBeds && R.bedrooms === R.autoBeds) R.bedrooms = '';
+    R.autoTitle = R.autoBeds = '';
+  }
+  else {
+    R.readState = 'filled';
+    // Fill only fields that are empty or were filled from an earlier link.
+    if (data.title && (!R.title.trim() || R.autoTitle === R.title)) { R.title = data.title; R.autoTitle = data.title; }
+    if (data.bedrooms > 0 && (!R.bedrooms || R.autoBeds === R.bedrooms)) { R.bedrooms = String(data.bedrooms); R.autoBeds = R.bedrooms; }
+    R.photo = data.photo || '';
+  }
+  if ($('rTitle')) {
+    if (document.activeElement !== $('rTitle')) $('rTitle').value = R.title;
+    if (document.activeElement !== $('rBeds')) $('rBeds').value = R.bedrooms;
+    $('rentalPin').innerHTML = rentalPinHtml();
+    showReadNote();
+    const r = currentDest(); if (r) renderTripCost(r);
+  }
+}
+function showReadNote() { const el = $('rRead'); if (el) el.textContent = readNote(); }
 
 function flightPin() {
   const f = trip.flight;
@@ -816,8 +869,12 @@ function bindTrip() {
   if ($('saveTrip')) { if (trip.saved) { $('saveTrip').disabled = true; $('saveTrip').textContent = '✓ Trip saved'; } $('saveTrip').onclick = () => { const r = currentDest(); if (r) saveTrip(r); }; }
   if ($('gArr')) { $('gArr').oninput = (e) => { trip.arrive = e.target.value; }; $('gDep').oninput = (e) => { trip.depart = e.target.value; }; }
   if ($('rUrl')) {
-    $('rUrl').oninput = (e) => { trip.rental.url = e.target.value; };
-    $('rBeds').oninput = (e) => { trip.rental.bedrooms = e.target.value; };
+    $('rUrl').oninput = (e) => {
+      trip.rental.url = e.target.value;
+      if (!e.target.value.trim()) { trip.rental.readState = ''; trip.rental.read = ''; trip.rental.photo = ''; showReadNote(); $('rentalPin').innerHTML = rentalPinHtml(); }
+      queueListingRead();
+    };
+    $('rBeds').oninput = (e) => { trip.rental.bedrooms = e.target.value; $('rentalPin').innerHTML = rentalPinHtml(); };
     // Title and cost update the pin and the cost card as you type, without
     // redrawing the form (which would take you out of the field).
     for (const [elId, key] of [['rTitle', 'title'], ['rCost', 'cost']]) {
@@ -929,10 +986,19 @@ function groupRoute(kind, token) {
   if (kind === 'cant') return openCant(token);
   return openManage(token);
 }
-function linkInvalid(what) {
-  $('tripHero').innerHTML = `<h1>This ${what} link isn't valid</h1><p class="tmeta">Ask the organizer to send it again.</p>`;
+/** A link that doesn't open: the trip was deleted (30 days after it ended) or never existed,
+    or Fourball couldn't be reached. */
+function linkInvalid(what, res) {
+  if (res && res.status === 404) return tripEnded();
+  $('tripHero').innerHTML = `<h1>Couldn't open this ${what ? what + ' ' : ''}link</h1><p class="tmeta">${esc((res && res.data && res.data.detail) || 'Something went wrong. Try again in a minute.')}</p>`;
   $('tripMain').innerHTML = '';
   document.title = 'Fourball';
+}
+function tripEnded() {
+  setLogoClickable(true);
+  $('tripHero').innerHTML = `<h1>This trip has ended</h1><p class="tmeta">It's no longer available on Fourball.</p>`;
+  $('tripMain').innerHTML = `<div class="in grid one"><section class="sec"><p class="lede">Planning the next one?</p><a class="btn go" href="#">Plan a new trip →</a></section></div>`;
+  document.title = 'Trip ended · Fourball';
 }
 const loadingHero = () => { $('tripHero').innerHTML = '<p class="tmeta">Loading the trip…</p>'; $('tripMain').innerHTML = ''; };
 
@@ -942,7 +1008,7 @@ async function openJoin(token, keepScroll) {
   if (!keepScroll) loadingHero();
   const res = await api(`/api/trips/${token}`);
   if (location.hash !== '#join/' + token) return;
-  if (!res.ok) return linkInvalid('trip');
+  if (!res.ok) return linkInvalid('trip', res);
   G.join = { token, t: res.data };
   renderJoin();
 }
@@ -1038,7 +1104,7 @@ function renderJoin() {
   <section class="sec" aria-labelledby="jh-st"><h2 id="jh-st"><i>2</i>Where you're staying</h2>
     ${st.type === 'rental' ? `
       <div class="pin"><div class="tag">${PIN}The group is staying here</div>
-        <h3>${esc(st.name)}</h3><p>${st.bedrooms ? `${st.bedrooms} bedrooms · ` : ''}${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">View listing ↗</a>` : ''}</p>
+        ${listingPhotoHtml(st.photo)}<h3>${esc(st.name)}</h3><p>${st.bedrooms ? `${st.bedrooms} bedrooms · ` : ''}${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">View listing ↗</a>` : ''}</p>
         <div class="ledger" style="margin-top:10px"><div><span>Total for the stay</span><span>${money(st.totalCost)}</span></div><div><span>Your share (÷ ${nSplit})</span><span>${money(share)}</span></div></div>
         <p style="margin-top:10px"><span class="pill">${inCount} of ${t.split} in</span> <span class="m" style="color:var(--muted);font-size:13px">${esc(t.organizer)}${ins.map((f) => ', ' + esc(whoName(f))).join('')}</span></p>
         <div style="margin-top:14px">${ui.stay === 'in' ? `<div class="btn go big" role="status" style="cursor:default">✓ You're in</div>` : `<button type="button" class="btn go big" id="optIn">Opt in: stay with the group</button>`}</div>
@@ -1234,7 +1300,7 @@ async function openCant(arg) {
   loadingHero();
   const r = await api(`/api/trips/${ft}/person/${tok}`);
   if (location.hash !== '#cant/' + arg) return;
-  if (!r.ok) return linkInvalid('');
+  if (!r.ok) return linkInvalid('', r);
   const p = r.data;
   const org = esc(p.organizer), when = `${esc(p.destinationName)} · ${longRange(p.start, p.end)}`;
   document.title = `${p.destinationName} golf trip · Fourball`;
@@ -1275,7 +1341,7 @@ async function openManage(token, keep) {
   if (!keep) loadingHero();
   const r = await api(`/api/manage/${token}`);
   if (location.hash !== '#manage/' + token) return;
-  if (!r.ok) return linkInvalid('organizer');
+  if (!r.ok) return linkInvalid('organizer', r);
   G.manage = { token, t: r.data };
   const y = window.scrollY; renderManage(); if (keep) window.scrollTo(0, y);
 }
@@ -1343,14 +1409,47 @@ function renderManage() {
     </details>`).join('')}
   </section>
   <section class="sec"><h2><i>3</i>Itinerary</h2>
-    <p class="lede">Emails to the whole group automatically once everyone has responded, and 7 days before the trip with whoever has. Or send it now.</p>
+    <p class="lede">Emails to the whole group automatically once everyone has responded, and 7 days before the trip to everyone who has. Or send it now.</p>
+    ${autoLineHtml(t.autoItinerary)}
     <button type="button" class="btn go" id="sendNow">Send itinerary now</button>
     <p class="fine">${t.itinerarySentAt ? `Last sent ${new Date(t.itinerarySentAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}. Sending again sends the latest version.` : 'Not sent yet.'}</p>
+    ${t.deleteAfter ? `<p class="fine">Fourball deletes this trip and everyone's answers on ${fmtDay(t.deleteAfter)}, 30 days after it ends.</p>` : ''}
+    ${t.testJobs ? `<div class="linkbox" style="margin-top:16px"><b>Preview only: test the daily jobs</b> These buttons don't exist on the live site.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn small" id="testWeek">Send the 7-day email now</button><button type="button" class="btn small" id="testDel">Delete this trip now</button></div></div>` : ''}
   </section></div>`;
   bindManage(token, t);
 }
 
+/** "Itinerary auto-sends Thu, Mar 5 at 9 AM" with an on/off switch. */
+function autoLineHtml(a) {
+  if (!a) return '';
+  const when = `${fmtDay(a.date)} at 9 AM Central`;
+  if (a.state === 'sent') return `<p class="fine" style="margin-bottom:12px">7-day itinerary sent ${new Date(a.sentAt).toLocaleString('en-US', { month: 'short', day: 'numeric' })}.</p>`;
+  if (a.state === 'passed') return `<p class="fine" style="margin-bottom:12px">Auto-send passed. Use Send itinerary now.</p>`;
+  return `<label class="autoline" style="display:flex;gap:10px;align-items:center;margin:0 0 14px;font-size:14px;cursor:pointer">
+    <input type="checkbox" id="autoOn" ${a.enabled ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--btn)">
+    <span>${a.enabled ? `Itinerary auto-sends ${when}` : `Auto-send is off (would have sent ${when})`}</span></label>`;
+}
+
 function bindManage(token, t) {
+  if ($('autoOn')) $('autoOn').onchange = async (e) => {
+    e.target.disabled = true;
+    const r = await api(`/api/manage/${token}/auto`, { on: e.target.checked });
+    await openManage(token, true);
+    toast(!r.ok ? "Couldn't change that. Try again." : e.target.checked ? 'The 7-day itinerary is on' : 'The 7-day itinerary is off');
+  };
+  if ($('testWeek')) $('testWeek').onclick = async () => {
+    $('testWeek').disabled = true;
+    const r = await api(`/api/manage/${token}/test`, { job: 'week-out' });
+    await openManage(token, true);
+    toast(!r.ok ? (r.data.detail || 'Test failed.') : r.data.emailed && r.data.emailed.failed ? "The 7-day email didn't send." : '7-day email sent to you and everyone who has responded');
+  };
+  if ($('testDel')) $('testDel').onclick = async () => {
+    if (!confirm('Delete this test trip and all its answers now?')) return;
+    $('testDel').disabled = true;
+    const r = await api(`/api/manage/${token}/test`, { job: 'delete' });
+    if (!r.ok) { $('testDel').disabled = false; toast(r.data.detail || 'Test failed.'); return; }
+    openManage(token);
+  };
   const M = G.mUI, re = () => openManage(token, true);
   document.querySelectorAll('[data-replace]').forEach((b) => { b.onclick = () => { M.rep = b.dataset.replace; M.rem = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); $('repEmail').focus(); }; });
   document.querySelectorAll('[data-remove]').forEach((b) => { b.onclick = () => { M.rem = b.dataset.remove; M.rep = null; const y = window.scrollY; renderManage(); window.scrollTo(0, y); }; });
